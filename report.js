@@ -1,7 +1,7 @@
 /* Автоматичне надсилання результатів учителю (Google Таблиця). © Ясна школа, 2026. */
 (function () {
   // Адреса веб-застосунку Google Apps Script, який записує рядки в таблицю вчителя.
-  var URL = '';
+  var URL = 'https://script.google.com/macros/s/AKfycbz_zp8qaUAz3wNt0T-x7rWmoYH_A2HSkiPCHDbb4_Op7W31geWbbhaPueZ9Hp76zL6-fg/exec';
   var Q = 'yasna-report-queue-v1';
   function load() { try { return JSON.parse(localStorage.getItem(Q)) || []; } catch (e) { return []; } }
   function store(a) { try { localStorage.setItem(Q, JSON.stringify(a.slice(-300))); } catch (e) {} }
