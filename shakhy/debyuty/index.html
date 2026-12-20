@@ -2098,7 +2098,7 @@ function render(){header();
  if(!S.name&&V.view!=='setup')return setup();
  ({home,module:modView,play:()=>{},badges:badgesView,report:reportView,setup})[V.view]()}
 
-function setup(){const NICKS=[];const other=!NICKS.length||(S.name&&!NICKS.includes(S.name));
+function setup(){const NICKS=['GOLDA3000','Bloxxer15','FUDFA','RaabbitLover','ChibiKitten'];const other=S.name&&!NICKS.includes(S.name);
  app.innerHTML='<div class="sec" style="max-width:460px"><h2>Давай знайомитись</h2><p class="mut">Обери свій нік на chess.com, щоб тренер бачив твої результати у звіті.</p>'+
  '<form id="sf"><p><label for="nm">Твій нік на chess.com</label><select id="nm" style="font-size:16px;width:100%;min-height:48px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)"><option value="">— обери зі списку —</option>'+NICKS.map(n=>'<option'+(n===S.name?' selected':'')+'>'+esc(n)+'</option>').join('')+'<option value="*"'+(other?' selected':'')+'>Мене немає в списку…</option></select></p>'+
  '<p id="ow" class="'+(other?'':'hide')+'"><label for="nm2">Напиши свій нік</label><input id="nm2" value="'+esc(other?S.name:'')+'"></p><button class="pri" type="submit">Почати</button></form>'+
