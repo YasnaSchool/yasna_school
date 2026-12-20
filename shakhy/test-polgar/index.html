@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<script src="../../report.js"></script>
 <script src="../../gate.js" data-scope="shakhy"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тест Полгар</title>
@@ -1991,6 +1992,7 @@ function decode(c){const m=c.trim().match(/^PT-([A-Za-z0-9_-]+)-([0-9a-z]{1,4})$
  try{let s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
 async function finish(){
  const o={v:1,u:T.u,l:T.l,w:T.w,a:T.a,d:T.d,ts:Date.now(),r:T.res};
+ window.ysReport?.({subject:'chess',nick:o.u,grade:'',trainer:'Тест Полгар',section:(LV[o.l]&&LV[o.l].name||o.l)+' · тиждень '+o.w+' · спроба '+o.a,score:o.r.reduce((t,x)=>t+x[1],0),max:o.r.length});
  const code=encode(o); T=null; show('done');
  $('#code').value=code; $('#codebox').hidden=false; $('#saved').textContent='';
  const ok=await saveAttempt(o,false);

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<script src="../../report.js"></script>
 <script src="../../gate.js" data-scope="shakhy"></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2225,6 +2226,7 @@ function finish(){if(!P||P.done)return;P.done=true;markDay();
  if(P.mode!=='view'){const x=pr(P.id);x.n++;x.mi+=P.mist;x.last=today();
   if(P.mode==='catch'||P.mode==='avoid'){x.m[P.mode]=Math.max(x.m[P.mode]||0,s);x.st=Math.min(x.m.catch||0,x.m.avoid||0)}else x.st=Math.max(x.st,s);
   const srs=(P.l.trapper?Math.min(s,x.st||s):s);x.bx=srs===3?Math.min(x.bx+1,4):srs===2?Math.max(1,Math.min(x.bx,2)):0;x.due=addDays(today(),[1,2,4,7,14][x.bx]);store();checkBadges()}
+ if(P.mode!=='view')window.ysReport?.({subject:'chess',nick:S.name,grade:'',trainer:'Дебюти',section:P.l.title+' · '+({train:'Тренування',catch:'Злови',avoid:'Не попадись',quiz:'Задачі',game:'Гра з позиції'}[P.mode]||P.mode),score:s,max:3});
  P.res=s;drawPlay()}
 
 function drawPlay(){if(!P)return;const l=P.l;const mtitle={view:'Перегляд',train:'Тренування',catch:'Злови',avoid:'Не попадись',quiz:'Задачі',game:'Гра з позиції'}[P.mode];
