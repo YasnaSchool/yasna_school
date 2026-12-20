@@ -7,6 +7,7 @@
   var CODES = {
     '270702d4c98eb325667611933b7581d82648a616e4ce9a2afb109f04e8c4e614': ['5'],
     'ab724914f886e2fdf7a0cd3aac93f4fa2ed0f2833f6f2b6cd7dddd859ddf0a02': ['6'],
+    '20f81fab303db13569da8a3c13216cb5ac80938546bc662f685fefb0a81afb86': ['shakhy'],
     '0261bdb3c3dd1de65d68e19f6a59d9c4984af373320746caa7bb5638ddc994c0': ['all']
   };
   function granted() {

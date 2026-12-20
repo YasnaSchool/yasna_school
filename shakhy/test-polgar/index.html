@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="../../gate.js" data-scope="shakhy"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тест Полгар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ef,#14120f);--ink:light-dark(#1d1a16,#efe9df);--mut:light-dark(#6b645a,#a39a8c);--card:light-dark(#fff,#1f1c18);--line:light-dark(#e3dccf,#36312a);--acc:#b3261e;--acc2:light-dark(#8a1c16,#e0574e);--l:#f0d9b5;--d:#b58863;--ok:light-dark(#1d6b3a,#6cc58f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.05;margin:0}
+header{background:var(--acc);color:#fff}
+header div{max-width:1100px;margin:auto;padding:18px 16px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+header p{margin:0;opacity:.9}
+main{max-width:1100px;margin:auto;padding:20px 16px 48px}
+h2{font-size:24px;margin:22px 0 12px}
+.muted,small{color:var(--mut)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.pill{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:17px}
+.pill.on,.lv.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.lv{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:76px}
+.lv b{display:block;font-family:Rubik;font-size:19px}.lv span{font-size:14px;opacity:.85}
+.big{margin-top:24px;min-height:56px;padding:12px 26px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:700 19px Rubik;width:100%;max-width:560px}
+.big:disabled{background:var(--line);color:var(--mut);cursor:default}
+.rules{margin-top:26px;padding:16px 18px;border-left:4px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0}
+.rules ul{margin:6px 0 0;padding-left:20px}
+#test .wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){#test .wrap{grid-template-columns:minmax(0,1fr)}}
+.bw{position:relative}
+#board{max-width:min(100%,calc(100vh - 160px));min-width:280px;margin:auto;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:6px solid #5b3a24;border-radius:6px;user-select:none;touch-action:manipulation}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1}
+.sq.l{background:var(--l)}.sq.d{background:var(--d)}
+.sq.last{box-shadow:inset 0 0 0 100px rgba(255,214,0,.35)}
+.sq.sel{box-shadow:inset 0 0 0 100px rgba(179,38,30,.45)}
+.sq.tg::after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.28)}
+.sq.cap{box-shadow:inset 0 0 0 5px rgba(179,38,30,.75)}
+.sq i{position:absolute;font:600 11px "Noto Sans";font-style:normal;color:#5b3a24;opacity:.8}
+.sq .rk{top:2px;left:3px}.sq .fl{bottom:1px;right:4px}
+.pc{font-size:calc(min(100vw - 48px,100vh - 172px,560px)/9.6);line-height:1;font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols 2",serif;cursor:pointer}
+.pc.w{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.pc.b{color:#111;text-shadow:0 0 1px #fff8}
+#promo{position:absolute;inset:35% 10% auto;display:flex;justify-content:center;gap:8px;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 30px #0006}
+#promo button{width:64px;height:64px;border:2px solid var(--line);border-radius:10px;background:var(--l)}
+.panel h2{margin-top:0;font-size:clamp(26px,3.4vw,36px)}
+#cnt{font-weight:600;color:var(--acc2)}
+#clock{font:800 48px Rubik;margin:14px 0 6px}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+#bar{height:100%;background:var(--acc);transition:width .25s linear}#bar.low{background:#e0a400}
+#note{min-height:26px;margin-top:12px;font-weight:600}
+.ghost{margin-top:18px;min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid var(--line);background:transparent}
+textarea{width:100%;font:15px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.card h3{font-size:22px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13px;margin:1px 0}
+.ids span{display:inline-block;font-size:12.5px;margin:1px 4px 1px 0;white-space:nowrap}.ids .y{color:var(--ok)}.ids .n{color:var(--acc2)}
+.prog{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:end;margin:8px 0 14px}
+.prog span{font-weight:600;font-size:14px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px;overflow-x:auto}
+.b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:42px;flex:none}
+.b i{width:26px;background:var(--acc);border-radius:4px 4px 0 0;order:2}.b em{font-style:normal;font-size:12px;font-weight:600;order:1}.b small{font-size:11px;order:3}
+.del{font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;min-height:32px}
+footer{max-width:1100px;margin:auto;padding:0 16px 30px;font-size:14px}
+footer a{color:var(--mut)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.prog{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div><h1>Тест Полгар</h1><p>Перевірка рівня: задачі з книжки «5334 задачі, комбінації та партії»</p></div></header>
+<main>
+<section id="start">
+ <h2>1. Хто ти?</h2><div class="row" id="who"></div>
+ <h2>2. Обери рівень</h2><div class="lvgrid" id="lvls"></div>
+ <button class="big" id="go" disabled>Впиши нік і обери рівень</button>
+ <div class="rules"><b>Як проходить тест</b><ul>
+  <li>На кожну задачу є обмежений час. Коли час вийшов, задача не зараховується.</li>
+  <li>Підказок немає, і під час тесту не видно, правильно чи ні. Результат отримає тренер.</li>
+  <li>Щоб походити, натисни на фігуру, а потім на клітинку. Суперник відповідатиме сам.</li>
+  <li>Якщо не знаєш відповіді, натисни «Пропустити».</li>
+  <li>У кінці скопіюй код результату і надішли його тренеру.</li></ul></div>
+ <p class="muted" id="pool"></p>
+</section>
+<section id="test" hidden><div class="wrap">
+ <div class="bw"><div id="board"></div><div id="promo" hidden></div></div>
+ <div class="panel"><div id="cnt"></div><h2 id="ask"></h2><p id="need" class="muted"></p>
+  <div id="clock">0:00</div><div class="track"><div id="bar"></div></div>
+  <div id="note"></div><button class="ghost" id="skip">Пропустити задачу</button></div>
+</div></section>
+<section id="done" hidden>
+ <h2>Тест завершено. Молодець!</h2>
+ <p id="saved" class="muted"></p>
+ <div id="codebox"><p><b>Скопіюй цей код і надішли тренеру</b> (у Telegram, Viber або іншим зручним способом):</p>
+ <textarea id="code" rows="4" readonly></textarea>
+ <div class="row"><button class="big" id="copy" style="max-width:300px">Скопіювати код</button></div></div>
+ <button class="ghost" id="again">На початок</button>
+</section>
+<section id="teacher" hidden>
+ <h2 style="font-size:34px">Звіт для тренера</h2>
+ <p class="muted" id="tstat"></p><p id="weekinfo"></p>
+ <div class="card"><h3>Додати результати учнів</h3><p class="muted">Вставте один або кілька кодів, які надіслали учні (кожен з нового рядка).</p>
+ <textarea id="codes" rows="4" placeholder="PT-..."></textarea>
+ <div class="row" style="align-items:center"><button class="big" id="imp" style="max-width:260px;margin-top:10px">Додати</button><span id="impres"></span></div></div>
+ <h2>Загальна картина</h2><div id="sum"></div>
+ <h2>По кожному учню</h2><div id="per"></div>
+</section>
+</main>
+<footer><a href="#">Тест</a> · <a href="#vchytel">Для тренера</a></footer>
+<script>/*
+ * Copyright (c) 2020, Jeff Hlywa (jhlywa@gmail.com)
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ *
+ *----------------------------------------------------------------------------*/
+
+/* minified license below  */
+
+/* @license
+ * Copyright (c) 2018, Jeff Hlywa (jhlywa@gmail.com)
+ * Released under the BSD license
+ * https://github.com/jhlywa/chess.js/blob/master/LICENSE
+ */
+
+var Chess = function(fen) {
+  var BLACK = 'b'
+  var WHITE = 'w'
+
+  var EMPTY = -1
+
+  var PAWN = 'p'
+  var KNIGHT = 'n'
+  var BISHOP = 'b'
+  var ROOK = 'r'
+  var QUEEN = 'q'
+  var KING = 'k'
+
+  var SYMBOLS = 'pnbrqkPNBRQK'
+
+  var DEFAULT_POSITION =
+    'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+
+  var POSSIBLE_RESULTS = ['1-0', '0-1', '1/2-1/2', '*']
+
+  var PAWN_OFFSETS = {
+    b: [16, 32, 17, 15],
+    w: [-16, -32, -17, -15]
+  }
+
+  var PIECE_OFFSETS = {
+    n: [-18, -33, -31, -14, 18, 33, 31, 14],
+    b: [-17, -15, 17, 15],
+    r: [-16, 1, 16, -1],
+    q: [-17, -16, -15, 1, 17, 16, 15, -1],
+    k: [-17, -16, -15, 1, 17, 16, 15, -1]
+  }
+
+  // prettier-ignore
+  var ATTACKS = [
+    20, 0, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0, 0,20, 0,
+     0,20, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0,20, 0, 0,
+     0, 0,20, 0, 0, 0, 0, 24,  0, 0, 0, 0,20, 0, 0, 0,
+     0, 0, 0,20, 0, 0, 0, 24,  0, 0, 0,20, 0, 0, 0, 0,
+     0, 0, 0, 0,20, 0, 0, 24,  0, 0,20, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0,20, 2, 24,  2,20, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0, 2,53, 56, 53, 2, 0, 0, 0, 0, 0, 0,
+    24,24,24,24,24,24,56,  0, 56,24,24,24,24,24,24, 0,
+     0, 0, 0, 0, 0, 2,53, 56, 53, 2, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0,20, 2, 24,  2,20, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0,20, 0, 0, 24,  0, 0,20, 0, 0, 0, 0, 0,
+     0, 0, 0,20, 0, 0, 0, 24,  0, 0, 0,20, 0, 0, 0, 0,
+     0, 0,20, 0, 0, 0, 0, 24,  0, 0, 0, 0,20, 0, 0, 0,
+     0,20, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0,20, 0, 0,
+    20, 0, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0, 0,20
+  ];
+
+  // prettier-ignore
+  var RAYS = [
+     17,  0,  0,  0,  0,  0,  0, 16,  0,  0,  0,  0,  0,  0, 15, 0,
+      0, 17,  0,  0,  0,  0,  0, 16,  0,  0,  0,  0,  0, 15,  0, 0,
+      0,  0, 17,  0,  0,  0,  0, 16,  0,  0,  0,  0, 15,  0,  0, 0,
+      0,  0,  0, 17,  0,  0,  0, 16,  0,  0,  0, 15,  0,  0,  0, 0,
+      0,  0,  0,  0, 17,  0,  0, 16,  0,  0, 15,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0, 17,  0, 16,  0, 15,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0,  0, 17, 16, 15,  0,  0,  0,  0,  0,  0, 0,
+      1,  1,  1,  1,  1,  1,  1,  0, -1, -1,  -1,-1, -1, -1, -1, 0,
+      0,  0,  0,  0,  0,  0,-15,-16,-17,  0,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0,-15,  0,-16,  0,-17,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,-15,  0,  0,-16,  0,  0,-17,  0,  0,  0,  0, 0,
+      0,  0,  0,-15,  0,  0,  0,-16,  0,  0,  0,-17,  0,  0,  0, 0,
+      0,  0,-15,  0,  0,  0,  0,-16,  0,  0,  0,  0,-17,  0,  0, 0,
+      0,-15,  0,  0,  0,  0,  0,-16,  0,  0,  0,  0,  0,-17,  0, 0,
+    -15,  0,  0,  0,  0,  0,  0,-16,  0,  0,  0,  0,  0,  0,-17
+  ];
+
+  var SHIFTS = { p: 0, n: 1, b: 2, r: 3, q: 4, k: 5 }
+
+  var FLAGS = {
+    NORMAL: 'n',
+    CAPTURE: 'c',
+    BIG_PAWN: 'b',
+    EP_CAPTURE: 'e',
+    PROMOTION: 'p',
+    KSIDE_CASTLE: 'k',
+    QSIDE_CASTLE: 'q'
+  }
+
+  var BITS = {
+    NORMAL: 1,
+    CAPTURE: 2,
+    BIG_PAWN: 4,
+    EP_CAPTURE: 8,
+    PROMOTION: 16,
+    KSIDE_CASTLE: 32,
+    QSIDE_CASTLE: 64
+  }
+
+  var RANK_1 = 7
+  var RANK_2 = 6
+  var RANK_3 = 5
+  var RANK_4 = 4
+  var RANK_5 = 3
+  var RANK_6 = 2
+  var RANK_7 = 1
+  var RANK_8 = 0
+
+  // prettier-ignore
+  var SQUARES = {
+    a8:   0, b8:   1, c8:   2, d8:   3, e8:   4, f8:   5, g8:   6, h8:   7,
+    a7:  16, b7:  17, c7:  18, d7:  19, e7:  20, f7:  21, g7:  22, h7:  23,
+    a6:  32, b6:  33, c6:  34, d6:  35, e6:  36, f6:  37, g6:  38, h6:  39,
+    a5:  48, b5:  49, c5:  50, d5:  51, e5:  52, f5:  53, g5:  54, h5:  55,
+    a4:  64, b4:  65, c4:  66, d4:  67, e4:  68, f4:  69, g4:  70, h4:  71,
+    a3:  80, b3:  81, c3:  82, d3:  83, e3:  84, f3:  85, g3:  86, h3:  87,
+    a2:  96, b2:  97, c2:  98, d2:  99, e2: 100, f2: 101, g2: 102, h2: 103,
+    a1: 112, b1: 113, c1: 114, d1: 115, e1: 116, f1: 117, g1: 118, h1: 119
+  };
+
+  var ROOKS = {
+    w: [
+      { square: SQUARES.a1, flag: BITS.QSIDE_CASTLE },
+      { square: SQUARES.h1, flag: BITS.KSIDE_CASTLE }
+    ],
+    b: [
+      { square: SQUARES.a8, flag: BITS.QSIDE_CASTLE },
+      { square: SQUARES.h8, flag: BITS.KSIDE_CASTLE }
+    ]
+  }
+
+  var board = new Array(128)
+  var kings = { w: EMPTY, b: EMPTY }
+  var turn = WHITE
+  var castling = { w: 0, b: 0 }
+  var ep_square = EMPTY
+  var half_moves = 0
+  var move_number = 1
+  var history = []
+  var header = {}
+
+  /* if the user passes in a fen string, load it, else default to
+   * starting position
+   */
+  if (typeof fen === 'undefined') {
+    load(DEFAULT_POSITION)
+  } else {
+    load(fen)
+  }
+
+  function clear(keep_headers) {
+    if (typeof keep_headers === 'undefined') {
+      keep_headers = false
+    }
+
+    board = new Array(128)
+    kings = { w: EMPTY, b: EMPTY }
+    turn = WHITE
+    castling = { w: 0, b: 0 }
+    ep_square = EMPTY
+    half_moves = 0
+    move_number = 1
+    history = []
+    if (!keep_headers) header = {}
+    update_setup(generate_fen())
+  }
+
+  function reset() {
+    load(DEFAULT_POSITION)
+  }
+
+  function load(fen, keep_headers) {
+    if (typeof keep_headers === 'undefined') {
+      keep_headers = false
+    }
+
+    var tokens = fen.split(/\s+/)
+    var position = tokens[0]
+    var square = 0
+
+    if (!validate_fen(fen).valid) {
+      return false
+    }
+
+    clear(keep_headers)
+
+    for (var i = 0; i < position.length; i++) {
+      var piece = position.charAt(i)
+
+      if (piece === '/') {
+        square += 8
+      } else if (is_digit(piece)) {
+        square += parseInt(piece, 10)
+      } else {
+        var color = piece < 'a' ? WHITE : BLACK
+        put({ type: piece.toLowerCase(), color: color }, algebraic(square))
+        square++
+      }
+    }
+
+    turn = tokens[1]
+
+    if (tokens[2].indexOf('K') > -1) {
+      castling.w |= BITS.KSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('Q') > -1) {
+      castling.w |= BITS.QSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('k') > -1) {
+      castling.b |= BITS.KSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('q') > -1) {
+      castling.b |= BITS.QSIDE_CASTLE
+    }
+
+    ep_square = tokens[3] === '-' ? EMPTY : SQUARES[tokens[3]]
+    half_moves = parseInt(tokens[4], 10)
+    move_number = parseInt(tokens[5], 10)
+
+    update_setup(generate_fen())
+
+    return true
+  }
+
+  /* TODO: this function is pretty much crap - it validates structure but
+   * completely ignores content (e.g. doesn't verify that each side has a king)
+   * ... we should rewrite this, and ditch the silly error_number field while
+   * we're at it
+   */
+  function validate_fen(fen) {
+    var errors = {
+      0: 'No errors.',
+      1: 'FEN string must contain six space-delimited fields.',
+      2: '6th field (move number) must be a positive integer.',
+      3: '5th field (half move counter) must be a non-negative integer.',
+      4: '4th field (en-passant square) is invalid.',
+      5: '3rd field (castling availability) is invalid.',
+      6: '2nd field (side to move) is invalid.',
+      7: "1st field (piece positions) does not contain 8 '/'-delimited rows.",
+      8: '1st field (piece positions) is invalid [consecutive numbers].',
+      9: '1st field (piece positions) is invalid [invalid piece].',
+      10: '1st field (piece positions) is invalid [row too large].',
+      11: 'Illegal en-passant square'
+    }
+
+    /* 1st criterion: 6 space-seperated fields? */
+    var tokens = fen.split(/\s+/)
+    if (tokens.length !== 6) {
+      return { valid: false, error_number: 1, error: errors[1] }
+    }
+
+    /* 2nd criterion: move number field is a integer value > 0? */
+    if (isNaN(tokens[5]) || parseInt(tokens[5], 10) <= 0) {
+      return { valid: false, error_number: 2, error: errors[2] }
+    }
+
+    /* 3rd criterion: half move counter is an integer >= 0? */
+    if (isNaN(tokens[4]) || parseInt(tokens[4], 10) < 0) {
+      return { valid: false, error_number: 3, error: errors[3] }
+    }
+
+    /* 4th criterion: 4th field is a valid e.p.-string? */
+    if (!/^(-|[abcdefgh][36])$/.test(tokens[3])) {
+      return { valid: false, error_number: 4, error: errors[4] }
+    }
+
+    /* 5th criterion: 3th field is a valid castle-string? */
+    if (!/^(KQ?k?q?|Qk?q?|kq?|q|-)$/.test(tokens[2])) {
+      return { valid: false, error_number: 5, error: errors[5] }
+    }
+
+    /* 6th criterion: 2nd field is "w" (white) or "b" (black)? */
+    if (!/^(w|b)$/.test(tokens[1])) {
+      return { valid: false, error_number: 6, error: errors[6] }
+    }
+
+    /* 7th criterion: 1st field contains 8 rows? */
+    var rows = tokens[0].split('/')
+    if (rows.length !== 8) {
+      return { valid: false, error_number: 7, error: errors[7] }
+    }
+
+    /* 8th criterion: every row is valid? */
+    for (var i = 0; i < rows.length; i++) {
+      /* check for right sum of fields AND not two numbers in succession */
+      var sum_fields = 0
+      var previous_was_number = false
+
+      for (var k = 0; k < rows[i].length; k++) {
+        if (!isNaN(rows[i][k])) {
+          if (previous_was_number) {
+            return { valid: false, error_number: 8, error: errors[8] }
+          }
+          sum_fields += parseInt(rows[i][k], 10)
+          previous_was_number = true
+        } else {
+          if (!/^[prnbqkPRNBQK]$/.test(rows[i][k])) {
+            return { valid: false, error_number: 9, error: errors[9] }
+          }
+          sum_fields += 1
+          previous_was_number = false
+        }
+      }
+      if (sum_fields !== 8) {
+        return { valid: false, error_number: 10, error: errors[10] }
+      }
+    }
+
+    if (
+      (tokens[3][1] == '3' && tokens[1] == 'w') ||
+      (tokens[3][1] == '6' && tokens[1] == 'b')
+    ) {
+      return { valid: false, error_number: 11, error: errors[11] }
+    }
+
+    /* everything's okay! */
+    return { valid: true, error_number: 0, error: errors[0] }
+  }
+
+  function generate_fen() {
+    var empty = 0
+    var fen = ''
+
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      if (board[i] == null) {
+        empty++
+      } else {
+        if (empty > 0) {
+          fen += empty
+          empty = 0
+        }
+        var color = board[i].color
+        var piece = board[i].type
+
+        fen += color === WHITE ? piece.toUpperCase() : piece.toLowerCase()
+      }
+
+      if ((i + 1) & 0x88) {
+        if (empty > 0) {
+          fen += empty
+        }
+
+        if (i !== SQUARES.h1) {
+          fen += '/'
+        }
+
+        empty = 0
+        i += 8
+      }
+    }
+
+    var cflags = ''
+    if (castling[WHITE] & BITS.KSIDE_CASTLE) {
+      cflags += 'K'
+    }
+    if (castling[WHITE] & BITS.QSIDE_CASTLE) {
+      cflags += 'Q'
+    }
+    if (castling[BLACK] & BITS.KSIDE_CASTLE) {
+      cflags += 'k'
+    }
+    if (castling[BLACK] & BITS.QSIDE_CASTLE) {
+      cflags += 'q'
+    }
+
+    /* do we have an empty castling flag? */
+    cflags = cflags || '-'
+    var epflags = ep_square === EMPTY ? '-' : algebraic(ep_square)
+
+    return [fen, turn, cflags, epflags, half_moves, move_number].join(' ')
+  }
+
+  function set_header(args) {
+    for (var i = 0; i < args.length; i += 2) {
+      if (typeof args[i] === 'string' && typeof args[i + 1] === 'string') {
+        header[args[i]] = args[i + 1]
+      }
+    }
+    return header
+  }
+
+  /* called when the initial board setup is changed with put() or remove().
+   * modifies the SetUp and FEN properties of the header object.  if the FEN is
+   * equal to the default position, the SetUp and FEN are deleted
+   * the setup is only updated if history.length is zero, ie moves haven't been
+   * made.
+   */
+  function update_setup(fen) {
+    if (history.length > 0) return
+
+    if (fen !== DEFAULT_POSITION) {
+      header['SetUp'] = '1'
+      header['FEN'] = fen
+    } else {
+      delete header['SetUp']
+      delete header['FEN']
+    }
+  }
+
+  function get(square) {
+    var piece = board[SQUARES[square]]
+    return piece ? { type: piece.type, color: piece.color } : null
+  }
+
+  function put(piece, square) {
+    /* check for valid piece object */
+    if (!('type' in piece && 'color' in piece)) {
+      return false
+    }
+
+    /* check for piece */
+    if (SYMBOLS.indexOf(piece.type.toLowerCase()) === -1) {
+      return false
+    }
+
+    /* check for valid square */
+    if (!(square in SQUARES)) {
+      return false
+    }
+
+    var sq = SQUARES[square]
+
+    /* don't let the user place more than one king */
+    if (
+      piece.type == KING &&
+      !(kings[piece.color] == EMPTY || kings[piece.color] == sq)
+    ) {
+      return false
+    }
+
+    board[sq] = { type: piece.type, color: piece.color }
+    if (piece.type === KING) {
+      kings[piece.color] = sq
+    }
+
+    update_setup(generate_fen())
+
+    return true
+  }
+
+  function remove(square) {
+    var piece = get(square)
+    board[SQUARES[square]] = null
+    if (piece && piece.type === KING) {
+      kings[piece.color] = EMPTY
+    }
+
+    update_setup(generate_fen())
+
+    return piece
+  }
+
+  function build_move(board, from, to, flags, promotion) {
+    var move = {
+      color: turn,
+      from: from,
+      to: to,
+      flags: flags,
+      piece: board[from].type
+    }
+
+    if (promotion) {
+      move.flags |= BITS.PROMOTION
+      move.promotion = promotion
+    }
+
+    if (board[to]) {
+      move.captured = board[to].type
+    } else if (flags & BITS.EP_CAPTURE) {
+      move.captured = PAWN
+    }
+    return move
+  }
+
+  function generate_moves(options) {
+    function add_move(board, moves, from, to, flags) {
+      /* if pawn promotion */
+      if (
+        board[from].type === PAWN &&
+        (rank(to) === RANK_8 || rank(to) === RANK_1)
+      ) {
+        var pieces = [QUEEN, ROOK, BISHOP, KNIGHT]
+        for (var i = 0, len = pieces.length; i < len; i++) {
+          moves.push(build_move(board, from, to, flags, pieces[i]))
+        }
+      } else {
+        moves.push(build_move(board, from, to, flags))
+      }
+    }
+
+    var moves = []
+    var us = turn
+    var them = swap_color(us)
+    var second_rank = { b: RANK_7, w: RANK_2 }
+
+    var first_sq = SQUARES.a8
+    var last_sq = SQUARES.h1
+    var single_square = false
+
+    /* do we want legal moves? */
+    var legal =
+      typeof options !== 'undefined' && 'legal' in options
+        ? options.legal
+        : true
+
+    /* are we generating moves for a single square? */
+    if (typeof options !== 'undefined' && 'square' in options) {
+      if (options.square in SQUARES) {
+        first_sq = last_sq = SQUARES[options.square]
+        single_square = true
+      } else {
+        /* invalid square */
+        return []
+      }
+    }
+
+    for (var i = first_sq; i <= last_sq; i++) {
+      /* did we run off the end of the board */
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      var piece = board[i]
+      if (piece == null || piece.color !== us) {
+        continue
+      }
+
+      if (piece.type === PAWN) {
+        /* single square, non-capturing */
+        var square = i + PAWN_OFFSETS[us][0]
+        if (board[square] == null) {
+          add_move(board, moves, i, square, BITS.NORMAL)
+
+          /* double square */
+          var square = i + PAWN_OFFSETS[us][1]
+          if (second_rank[us] === rank(i) && board[square] == null) {
+            add_move(board, moves, i, square, BITS.BIG_PAWN)
+          }
+        }
+
+        /* pawn captures */
+        for (j = 2; j < 4; j++) {
+          var square = i + PAWN_OFFSETS[us][j]
+          if (square & 0x88) continue
+
+          if (board[square] != null && board[square].color === them) {
+            add_move(board, moves, i, square, BITS.CAPTURE)
+          } else if (square === ep_square) {
+            add_move(board, moves, i, ep_square, BITS.EP_CAPTURE)
+          }
+        }
+      } else {
+        for (var j = 0, len = PIECE_OFFSETS[piece.type].length; j < len; j++) {
+          var offset = PIECE_OFFSETS[piece.type][j]
+          var square = i
+
+          while (true) {
+            square += offset
+            if (square & 0x88) break
+
+            if (board[square] == null) {
+              add_move(board, moves, i, square, BITS.NORMAL)
+            } else {
+              if (board[square].color === us) break
+              add_move(board, moves, i, square, BITS.CAPTURE)
+              break
+            }
+
+            /* break, if knight or king */
+            if (piece.type === 'n' || piece.type === 'k') break
+          }
+        }
+      }
+    }
+
+    /* check for castling if: a) we're generating all moves, or b) we're doing
+     * single square move generation on the king's square
+     */
+    if (!single_square || last_sq === kings[us]) {
+      /* king-side castling */
+      if (castling[us] & BITS.KSIDE_CASTLE) {
+        var castling_from = kings[us]
+        var castling_to = castling_from + 2
+
+        if (
+          board[castling_from + 1] == null &&
+          board[castling_to] == null &&
+          !attacked(them, kings[us]) &&
+          !attacked(them, castling_from + 1) &&
+          !attacked(them, castling_to)
+        ) {
+          add_move(board, moves, kings[us], castling_to, BITS.KSIDE_CASTLE)
+        }
+      }
+
+      /* queen-side castling */
+      if (castling[us] & BITS.QSIDE_CASTLE) {
+        var castling_from = kings[us]
+        var castling_to = castling_from - 2
+
+        if (
+          board[castling_from - 1] == null &&
+          board[castling_from - 2] == null &&
+          board[castling_from - 3] == null &&
+          !attacked(them, kings[us]) &&
+          !attacked(them, castling_from - 1) &&
+          !attacked(them, castling_to)
+        ) {
+          add_move(board, moves, kings[us], castling_to, BITS.QSIDE_CASTLE)
+        }
+      }
+    }
+
+    /* return all pseudo-legal moves (this includes moves that allow the king
+     * to be captured)
+     */
+    if (!legal) {
+      return moves
+    }
+
+    /* filter out illegal moves */
+    var legal_moves = []
+    for (var i = 0, len = moves.length; i < len; i++) {
+      make_move(moves[i])
+      if (!king_attacked(us)) {
+        legal_moves.push(moves[i])
+      }
+      undo_move()
+    }
+
+    return legal_moves
+  }
+
+  /* convert a move from 0x88 coordinates to Standard Algebraic Notation
+   * (SAN)
+   *
+   * @param {boolean} sloppy Use the sloppy SAN generator to work around over
+   * disambiguation bugs in Fritz and Chessbase.  See below:
+   *
+   * r1bqkbnr/ppp2ppp/2n5/1B1pP3/4P3/8/PPPP2PP/RNBQK1NR b KQkq - 2 4
+   * 4. ... Nge7 is overly disambiguated because the knight on c6 is pinned
+   * 4. ... Ne7 is technically the valid SAN
+   */
+  function move_to_san(move, sloppy) {
+    var output = ''
+
+    if (move.flags & BITS.KSIDE_CASTLE) {
+      output = 'O-O'
+    } else if (move.flags & BITS.QSIDE_CASTLE) {
+      output = 'O-O-O'
+    } else {
+      var disambiguator = get_disambiguator(move, sloppy)
+
+      if (move.piece !== PAWN) {
+        output += move.piece.toUpperCase() + disambiguator
+      }
+
+      if (move.flags & (BITS.CAPTURE | BITS.EP_CAPTURE)) {
+        if (move.piece === PAWN) {
+          output += algebraic(move.from)[0]
+        }
+        output += 'x'
+      }
+
+      output += algebraic(move.to)
+
+      if (move.flags & BITS.PROMOTION) {
+        output += '=' + move.promotion.toUpperCase()
+      }
+    }
+
+    make_move(move)
+    if (in_check()) {
+      if (in_checkmate()) {
+        output += '#'
+      } else {
+        output += '+'
+      }
+    }
+    undo_move()
+
+    return output
+  }
+
+  // parses all of the decorators out of a SAN string
+  function stripped_san(move) {
+    return move.replace(/=/, '').replace(/[+#]?[?!]*$/, '')
+  }
+
+  function attacked(color, square) {
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      /* did we run off the end of the board */
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      /* if empty square or wrong color */
+      if (board[i] == null || board[i].color !== color) continue
+
+      var piece = board[i]
+      var difference = i - square
+      var index = difference + 119
+
+      if (ATTACKS[index] & (1 << SHIFTS[piece.type])) {
+        if (piece.type === PAWN) {
+          if (difference > 0) {
+            if (piece.color === WHITE) return true
+          } else {
+            if (piece.color === BLACK) return true
+          }
+          continue
+        }
+
+        /* if the piece is a knight or a king */
+        if (piece.type === 'n' || piece.type === 'k') return true
+
+        var offset = RAYS[index]
+        var j = i + offset
+
+        var blocked = false
+        while (j !== square) {
+          if (board[j] != null) {
+            blocked = true
+            break
+          }
+          j += offset
+        }
+
+        if (!blocked) return true
+      }
+    }
+
+    return false
+  }
+
+  function king_attacked(color) {
+    return attacked(swap_color(color), kings[color])
+  }
+
+  function in_check() {
+    return king_attacked(turn)
+  }
+
+  function in_checkmate() {
+    return in_check() && generate_moves().length === 0
+  }
+
+  function in_stalemate() {
+    return !in_check() && generate_moves().length === 0
+  }
+
+  function insufficient_material() {
+    var pieces = {}
+    var bishops = []
+    var num_pieces = 0
+    var sq_color = 0
+
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      sq_color = (sq_color + 1) % 2
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      var piece = board[i]
+      if (piece) {
+        pieces[piece.type] = piece.type in pieces ? pieces[piece.type] + 1 : 1
+        if (piece.type === BISHOP) {
+          bishops.push(sq_color)
+        }
+        num_pieces++
+      }
+    }
+
+    /* k vs. k */
+    if (num_pieces === 2) {
+      return true
+    } else if (
+      /* k vs. kn .... or .... k vs. kb */
+      num_pieces === 3 &&
+      (pieces[BISHOP] === 1 || pieces[KNIGHT] === 1)
+    ) {
+      return true
+    } else if (num_pieces === pieces[BISHOP] + 2) {
+      /* kb vs. kb where any number of bishops are all on the same color */
+      var sum = 0
+      var len = bishops.length
+      for (var i = 0; i < len; i++) {
+        sum += bishops[i]
+      }
+      if (sum === 0 || sum === len) {
+        return true
+      }
+    }
+
+    return false
+  }
+
+  function in_threefold_repetition() {
+    /* TODO: while this function is fine for casual use, a better
+     * implementation would use a Zobrist key (instead of FEN). the
+     * Zobrist key would be maintained in the make_move/undo_move functions,
+     * avoiding the costly that we do below.
+     */
+    var moves = []
+    var positions = {}
+    var repetition = false
+
+    while (true) {
+      var move = undo_move()
+      if (!move) break
+      moves.push(move)
+    }
+
+    while (true) {
+      /* remove the last two fields in the FEN string, they're not needed
+       * when checking for draw by rep */
+      var fen = generate_fen()
+        .split(' ')
+        .slice(0, 4)
+        .join(' ')
+
+      /* has the position occurred three or move times */
+      positions[fen] = fen in positions ? positions[fen] + 1 : 1
+      if (positions[fen] >= 3) {
+        repetition = true
+      }
+
+      if (!moves.length) {
+        break
+      }
+      make_move(moves.pop())
+    }
+
+    return repetition
+  }
+
+  function push(move) {
+    history.push({
+      move: move,
+      kings: { b: kings.b, w: kings.w },
+      turn: turn,
+      castling: { b: castling.b, w: castling.w },
+      ep_square: ep_square,
+      half_moves: half_moves,
+      move_number: move_number
+    })
+  }
+
+  function make_move(move) {
+    var us = turn
+    var them = swap_color(us)
+    push(move)
+
+    board[move.to] = board[move.from]
+    board[move.from] = null
+
+    /* if ep capture, remove the captured pawn */
+    if (move.flags & BITS.EP_CAPTURE) {
+      if (turn === BLACK) {
+        board[move.to - 16] = null
+      } else {
+        board[move.to + 16] = null
+      }
+    }
+
+    /* if pawn promotion, replace with new piece */
+    if (move.flags & BITS.PROMOTION) {
+      board[move.to] = { type: move.promotion, color: us }
+    }
+
+    /* if we moved the king */
+    if (board[move.to].type === KING) {
+      kings[board[move.to].color] = move.to
+
+      /* if we castled, move the rook next to the king */
+      if (move.flags & BITS.KSIDE_CASTLE) {
+        var castling_to = move.to - 1
+        var castling_from = move.to + 1
+        board[castling_to] = board[castling_from]
+        board[castling_from] = null
+      } else if (move.flags & BITS.QSIDE_CASTLE) {
+        var castling_to = move.to + 1
+        var castling_from = move.to - 2
+        board[castling_to] = board[castling_from]
+        board[castling_from] = null
+      }
+
+      /* turn off castling */
+      castling[us] = ''
+    }
+
+    /* turn off castling if we move a rook */
+    if (castling[us]) {
+      for (var i = 0, len = ROOKS[us].length; i < len; i++) {
+        if (
+          move.from === ROOKS[us][i].square &&
+          castling[us] & ROOKS[us][i].flag
+        ) {
+          castling[us] ^= ROOKS[us][i].flag
+          break
+        }
+      }
+    }
+
+    /* turn off castling if we capture a rook */
+    if (castling[them]) {
+      for (var i = 0, len = ROOKS[them].length; i < len; i++) {
+        if (
+          move.to === ROOKS[them][i].square &&
+          castling[them] & ROOKS[them][i].flag
+        ) {
+          castling[them] ^= ROOKS[them][i].flag
+          break
+        }
+      }
+    }
+
+    /* if big pawn move, update the en passant square */
+    if (move.flags & BITS.BIG_PAWN) {
+      if (turn === 'b') {
+        ep_square = move.to - 16
+      } else {
+        ep_square = move.to + 16
+      }
+    } else {
+      ep_square = EMPTY
+    }
+
+    /* reset the 50 move counter if a pawn is moved or a piece is captured */
+    if (move.piece === PAWN) {
+      half_moves = 0
+    } else if (move.flags & (BITS.CAPTURE | BITS.EP_CAPTURE)) {
+      half_moves = 0
+    } else {
+      half_moves++
+    }
+
+    if (turn === BLACK) {
+      move_number++
+    }
+    turn = swap_color(turn)
+  }
+
+  function undo_move() {
+    var old = history.pop()
+    if (old == null) {
+      return null
+    }
+
+    var move = old.move
+    kings = old.kings
+    turn = old.turn
+    castling = old.castling
+    ep_square = old.ep_square
+    half_moves = old.half_moves
+    move_number = old.move_number
+
+    var us = turn
+    var them = swap_color(turn)
+
+    board[move.from] = board[move.to]
+    board[move.from].type = move.piece // to undo any promotions
+    board[move.to] = null
+
+    if (move.flags & BITS.CAPTURE) {
+      board[move.to] = { type: move.captured, color: them }
+    } else if (move.flags & BITS.EP_CAPTURE) {
+      var index
+      if (us === BLACK) {
+        index = move.to - 16
+      } else {
+        index = move.to + 16
+      }
+      board[index] = { type: PAWN, color: them }
+    }
+
+    if (move.flags & (BITS.KSIDE_CASTLE | BITS.QSIDE_CASTLE)) {
+      var castling_to, castling_from
+      if (move.flags & BITS.KSIDE_CASTLE) {
+        castling_to = move.to + 1
+        castling_from = move.to - 1
+      } else if (move.flags & BITS.QSIDE_CASTLE) {
+        castling_to = move.to - 2
+        castling_from = move.to + 1
+      }
+
+      board[castling_to] = board[castling_from]
+      board[castling_from] = null
+    }
+
+    return move
+  }
+
+  /* this function is used to uniquely identify ambiguous moves */
+  function get_disambiguator(move, sloppy) {
+    var moves = generate_moves({ legal: !sloppy })
+
+    var from = move.from
+    var to = move.to
+    var piece = move.piece
+
+    var ambiguities = 0
+    var same_rank = 0
+    var same_file = 0
+
+    for (var i = 0, len = moves.length; i < len; i++) {
+      var ambig_from = moves[i].from
+      var ambig_to = moves[i].to
+      var ambig_piece = moves[i].piece
+
+      /* if a move of the same piece type ends on the same to square, we'll
+       * need to add a disambiguator to the algebraic notation
+       */
+      if (piece === ambig_piece && from !== ambig_from && to === ambig_to) {
+        ambiguities++
+
+        if (rank(from) === rank(ambig_from)) {
+          same_rank++
+        }
+
+        if (file(from) === file(ambig_from)) {
+          same_file++
+        }
+      }
+    }
+
+    if (ambiguities > 0) {
+      /* if there exists a similar moving piece on the same rank and file as
+       * the move in question, use the square as the disambiguator
+       */
+      if (same_rank > 0 && same_file > 0) {
+        return algebraic(from)
+      } else if (same_file > 0) {
+        /* if the moving piece rests on the same file, use the rank symbol as the
+         * disambiguator
+         */
+        return algebraic(from).charAt(1)
+      } else {
+        /* else use the file symbol */
+        return algebraic(from).charAt(0)
+      }
+    }
+
+    return ''
+  }
+
+  function ascii() {
+    var s = '   +------------------------+\n'
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      /* display the rank */
+      if (file(i) === 0) {
+        s += ' ' + '87654321'[rank(i)] + ' |'
+      }
+
+      /* empty piece */
+      if (board[i] == null) {
+        s += ' . '
+      } else {
+        var piece = board[i].type
+        var color = board[i].color
+        var symbol = color === WHITE ? piece.toUpperCase() : piece.toLowerCase()
+        s += ' ' + symbol + ' '
+      }
+
+      if ((i + 1) & 0x88) {
+        s += '|\n'
+        i += 8
+      }
+    }
+    s += '   +------------------------+\n'
+    s += '     a  b  c  d  e  f  g  h\n'
+
+    return s
+  }
+
+  // convert a move from Standard Algebraic Notation (SAN) to 0x88 coordinates
+  function move_from_san(move, sloppy) {
+    // strip off any move decorations: e.g Nf3+?!
+    var clean_move = stripped_san(move)
+
+    // if we're using the sloppy parser run a regex to grab piece, to, and from
+    // this should parse invalid SAN like: Pe2-e4, Rc1c4, Qf3xf7
+    if (sloppy) {
+      var matches = clean_move.match(
+        /([pnbrqkPNBRQK])?([a-h][1-8])x?-?([a-h][1-8])([qrbnQRBN])?/
+      )
+      if (matches) {
+        var piece = matches[1]
+        var from = matches[2]
+        var to = matches[3]
+        var promotion = matches[4]
+      }
+    }
+
+    var moves = generate_moves()
+    for (var i = 0, len = moves.length; i < len; i++) {
+      // try the strict parser first, then the sloppy parser if requested
+      // by the user
+      if (
+        clean_move === stripped_san(move_to_san(moves[i])) ||
+        (sloppy && clean_move === stripped_san(move_to_san(moves[i], true)))
+      ) {
+        return moves[i]
+      } else {
+        if (
+          matches &&
+          (!piece || piece.toLowerCase() == moves[i].piece) &&
+          SQUARES[from] == moves[i].from &&
+          SQUARES[to] == moves[i].to &&
+          (!promotion || promotion.toLowerCase() == moves[i].promotion)
+        ) {
+          return moves[i]
+        }
+      }
+    }
+
+    return null
+  }
+
+  /*****************************************************************************
+   * UTILITY FUNCTIONS
+   ****************************************************************************/
+  function rank(i) {
+    return i >> 4
+  }
+
+  function file(i) {
+    return i & 15
+  }
+
+  function algebraic(i) {
+    var f = file(i),
+      r = rank(i)
+    return 'abcdefgh'.substring(f, f + 1) + '87654321'.substring(r, r + 1)
+  }
+
+  function swap_color(c) {
+    return c === WHITE ? BLACK : WHITE
+  }
+
+  function is_digit(c) {
+    return '0123456789'.indexOf(c) !== -1
+  }
+
+  /* pretty = external move object */
+  function make_pretty(ugly_move) {
+    var move = clone(ugly_move)
+    move.san = move_to_san(move, false)
+    move.to = algebraic(move.to)
+    move.from = algebraic(move.from)
+
+    var flags = ''
+
+    for (var flag in BITS) {
+      if (BITS[flag] & move.flags) {
+        flags += FLAGS[flag]
+      }
+    }
+    move.flags = flags
+
+    return move
+  }
+
+  function clone(obj) {
+    var dupe = obj instanceof Array ? [] : {}
+
+    for (var property in obj) {
+      if (typeof property === 'object') {
+        dupe[property] = clone(obj[property])
+      } else {
+        dupe[property] = obj[property]
+      }
+    }
+
+    return dupe
+  }
+
+  function trim(str) {
+    return str.replace(/^\s+|\s+$/g, '')
+  }
+
+  /*****************************************************************************
+   * DEBUGGING UTILITIES
+   ****************************************************************************/
+  function perft(depth) {
+    var moves = generate_moves({ legal: false })
+    var nodes = 0
+    var color = turn
+
+    for (var i = 0, len = moves.length; i < len; i++) {
+      make_move(moves[i])
+      if (!king_attacked(color)) {
+        if (depth - 1 > 0) {
+          var child_nodes = perft(depth - 1)
+          nodes += child_nodes
+        } else {
+          nodes++
+        }
+      }
+      undo_move()
+    }
+
+    return nodes
+  }
+
+  return {
+    /***************************************************************************
+     * PUBLIC CONSTANTS (is there a better way to do this?)
+     **************************************************************************/
+    WHITE: WHITE,
+    BLACK: BLACK,
+    PAWN: PAWN,
+    KNIGHT: KNIGHT,
+    BISHOP: BISHOP,
+    ROOK: ROOK,
+    QUEEN: QUEEN,
+    KING: KING,
+    SQUARES: (function() {
+      /* from the ECMA-262 spec (section 12.6.4):
+       * "The mechanics of enumerating the properties ... is
+       * implementation dependent"
+       * so: for (var sq in SQUARES) { keys.push(sq); } might not be
+       * ordered correctly
+       */
+      var keys = []
+      for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+        if (i & 0x88) {
+          i += 7
+          continue
+        }
+        keys.push(algebraic(i))
+      }
+      return keys
+    })(),
+    FLAGS: FLAGS,
+
+    /***************************************************************************
+     * PUBLIC API
+     **************************************************************************/
+    load: function(fen) {
+      return load(fen)
+    },
+
+    reset: function() {
+      return reset()
+    },
+
+    moves: function(options) {
+      /* The internal representation of a chess move is in 0x88 format, and
+       * not meant to be human-readable.  The code below converts the 0x88
+       * square coordinates to algebraic coordinates.  It also prunes an
+       * unnecessary move keys resulting from a verbose call.
+       */
+
+      var ugly_moves = generate_moves(options)
+      var moves = []
+
+      for (var i = 0, len = ugly_moves.length; i < len; i++) {
+        /* does the user want a full move object (most likely not), or just
+         * SAN
+         */
+        if (
+          typeof options !== 'undefined' &&
+          'verbose' in options &&
+          options.verbose
+        ) {
+          moves.push(make_pretty(ugly_moves[i]))
+        } else {
+          moves.push(move_to_san(ugly_moves[i], false))
+        }
+      }
+
+      return moves
+    },
+
+    in_check: function() {
+      return in_check()
+    },
+
+    in_checkmate: function() {
+      return in_checkmate()
+    },
+
+    in_stalemate: function() {
+      return in_stalemate()
+    },
+
+    in_draw: function() {
+      return (
+        half_moves >= 100 ||
+        in_stalemate() ||
+        insufficient_material() ||
+        in_threefold_repetition()
+      )
+    },
+
+    insufficient_material: function() {
+      return insufficient_material()
+    },
+
+    in_threefold_repetition: function() {
+      return in_threefold_repetition()
+    },
+
+    game_over: function() {
+      return (
+        half_moves >= 100 ||
+        in_checkmate() ||
+        in_stalemate() ||
+        insufficient_material() ||
+        in_threefold_repetition()
+      )
+    },
+
+    validate_fen: function(fen) {
+      return validate_fen(fen)
+    },
+
+    fen: function() {
+      return generate_fen()
+    },
+
+    board: function() {
+      var output = [],
+        row = []
+
+      for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+        if (board[i] == null) {
+          row.push(null)
+        } else {
+          row.push({ type: board[i].type, color: board[i].color })
+        }
+        if ((i + 1) & 0x88) {
+          output.push(row)
+          row = []
+          i += 8
+        }
+      }
+
+      return output
+    },
+
+    pgn: function(options) {
+      /* using the specification from http://www.chessclub.com/help/PGN-spec
+       * example for html usage: .pgn({ max_width: 72, newline_char: "<br />" })
+       */
+      var newline =
+        typeof options === 'object' && typeof options.newline_char === 'string'
+          ? options.newline_char
+          : '\n'
+      var max_width =
+        typeof options === 'object' && typeof options.max_width === 'number'
+          ? options.max_width
+          : 0
+      var result = []
+      var header_exists = false
+
+      /* add the PGN header headerrmation */
+      for (var i in header) {
+        /* TODO: order of enumerated properties in header object is not
+         * guaranteed, see ECMA-262 spec (section 12.6.4)
+         */
+        result.push('[' + i + ' "' + header[i] + '"]' + newline)
+        header_exists = true
+      }
+
+      if (header_exists && history.length) {
+        result.push(newline)
+      }
+
+      /* pop all of history onto reversed_history */
+      var reversed_history = []
+      while (history.length > 0) {
+        reversed_history.push(undo_move())
+      }
+
+      var moves = []
+      var move_string = ''
+
+      /* build the list of moves.  a move_string looks like: "3. e3 e6" */
+      while (reversed_history.length > 0) {
+        var move = reversed_history.pop()
+
+        /* if the position started with black to move, start PGN with 1. ... */
+        if (!history.length && move.color === 'b') {
+          move_string = move_number + '. ...'
+        } else if (move.color === 'w') {
+          /* store the previous generated move_string if we have one */
+          if (move_string.length) {
+            moves.push(move_string)
+          }
+          move_string = move_number + '.'
+        }
+
+        move_string = move_string + ' ' + move_to_san(move, false)
+        make_move(move)
+      }
+
+      /* are there any other leftover moves? */
+      if (move_string.length) {
+        moves.push(move_string)
+      }
+
+      /* is there a result? */
+      if (typeof header.Result !== 'undefined') {
+        moves.push(header.Result)
+      }
+
+      /* history should be back to what is was before we started generating PGN,
+       * so join together moves
+       */
+      if (max_width === 0) {
+        return result.join('') + moves.join(' ')
+      }
+
+      /* wrap the PGN output at max_width */
+      var current_width = 0
+      for (var i = 0; i < moves.length; i++) {
+        /* if the current move will push past max_width */
+        if (current_width + moves[i].length > max_width && i !== 0) {
+          /* don't end the line with whitespace */
+          if (result[result.length - 1] === ' ') {
+            result.pop()
+          }
+
+          result.push(newline)
+          current_width = 0
+        } else if (i !== 0) {
+          result.push(' ')
+          current_width++
+        }
+        result.push(moves[i])
+        current_width += moves[i].length
+      }
+
+      return result.join('')
+    },
+
+    load_pgn: function(pgn, options) {
+      // allow the user to specify the sloppy move parser to work around over
+      // disambiguation bugs in Fritz and Chessbase
+      var sloppy =
+        typeof options !== 'undefined' && 'sloppy' in options
+          ? options.sloppy
+          : false
+
+      function mask(str) {
+        return str.replace(/\\/g, '\\')
+      }
+
+      function has_keys(object) {
+        for (var key in object) {
+          return true
+        }
+        return false
+      }
+
+      function parse_pgn_header(header, options) {
+        var newline_char =
+          typeof options === 'object' &&
+          typeof options.newline_char === 'string'
+            ? options.newline_char
+            : '\r?\n'
+        var header_obj = {}
+        var headers = header.split(new RegExp(mask(newline_char)))
+        var key = ''
+        var value = ''
+
+        for (var i = 0; i < headers.length; i++) {
+          key = headers[i].replace(/^\[([A-Z][A-Za-z]*)\s.*\]$/, '$1')
+          value = headers[i].replace(/^\[[A-Za-z]+\s"(.*)"\]$/, '$1')
+          if (trim(key).length > 0) {
+            header_obj[key] = value
+          }
+        }
+
+        return header_obj
+      }
+
+      var newline_char =
+        typeof options === 'object' && typeof options.newline_char === 'string'
+          ? options.newline_char
+          : '\r?\n'
+
+      // RegExp to split header. Takes advantage of the fact that header and movetext
+      // will always have a blank line between them (ie, two newline_char's).
+      // With default newline_char, will equal: /^(\[((?:\r?\n)|.)*\])(?:\r?\n){2}/
+      var header_regex = new RegExp(
+        '^(\\[((?:' +
+          mask(newline_char) +
+          ')|.)*\\])' +
+          '(?:' +
+          mask(newline_char) +
+          '){2}'
+      )
+
+      // If no header given, begin with moves.
+      var header_string = header_regex.test(pgn)
+        ? header_regex.exec(pgn)[1]
+        : ''
+
+      // Put the board in the starting position
+      reset()
+
+      /* parse PGN header */
+      var headers = parse_pgn_header(header_string, options)
+      for (var key in headers) {
+        set_header([key, headers[key]])
+      }
+
+      /* load the starting position indicated by [Setup '1'] and
+       * [FEN position] */
+      if (headers['SetUp'] === '1') {
+        if (!('FEN' in headers && load(headers['FEN'], true))) {
+          // second argument to load: don't clear the headers
+          return false
+        }
+      }
+
+      /* delete header to get the moves */
+      var ms = pgn
+        .replace(header_string, '')
+        .replace(new RegExp(mask(newline_char), 'g'), ' ')
+
+      /* delete comments */
+      ms = ms.replace(/(\{[^}]+\})+?/g, '')
+
+      /* delete recursive annotation variations */
+      var rav_regex = /(\([^\(\)]+\))+?/g
+      while (rav_regex.test(ms)) {
+        ms = ms.replace(rav_regex, '')
+      }
+
+      /* delete move numbers */
+      ms = ms.replace(/\d+\.(\.\.)?/g, '')
+
+      /* delete ... indicating black to move */
+      ms = ms.replace(/\.\.\./g, '')
+
+      /* delete numeric annotation glyphs */
+      ms = ms.replace(/\$\d+/g, '')
+
+      /* trim and get array of moves */
+      var moves = trim(ms).split(new RegExp(/\s+/))
+
+      /* delete empty entries */
+      moves = moves
+        .join(',')
+        .replace(/,,+/g, ',')
+        .split(',')
+      var move = ''
+
+      for (var half_move = 0; half_move < moves.length - 1; half_move++) {
+        move = move_from_san(moves[half_move], sloppy)
+
+        /* move not possible! (don't clear the board to examine to show the
+         * latest valid position)
+         */
+        if (move == null) {
+          return false
+        } else {
+          make_move(move)
+        }
+      }
+
+      /* examine last move */
+      move = moves[moves.length - 1]
+      if (POSSIBLE_RESULTS.indexOf(move) > -1) {
+        if (has_keys(header) && typeof header.Result === 'undefined') {
+          set_header(['Result', move])
+        }
+      } else {
+        move = move_from_san(move, sloppy)
+        if (move == null) {
+          return false
+        } else {
+          make_move(move)
+        }
+      }
+      return true
+    },
+
+    header: function() {
+      return set_header(arguments)
+    },
+
+    ascii: function() {
+      return ascii()
+    },
+
+    turn: function() {
+      return turn
+    },
+
+    move: function(move, options) {
+      /* The move function can be called with in the following parameters:
+       *
+       * .move('Nxb7')      <- where 'move' is a case-sensitive SAN string
+       *
+       * .move({ from: 'h7', <- where the 'move' is a move object (additional
+       *         to :'h8',      fields are ignored)
+       *         promotion: 'q',
+       *      })
+       */
+
+      // allow the user to specify the sloppy move parser to work around over
+      // disambiguation bugs in Fritz and Chessbase
+      var sloppy =
+        typeof options !== 'undefined' && 'sloppy' in options
+          ? options.sloppy
+          : false
+
+      var move_obj = null
+
+      if (typeof move === 'string') {
+        move_obj = move_from_san(move, sloppy)
+      } else if (typeof move === 'object') {
+        var moves = generate_moves()
+
+        /* convert the pretty move object to an ugly move object */
+        for (var i = 0, len = moves.length; i < len; i++) {
+          if (
+            move.from === algebraic(moves[i].from) &&
+            move.to === algebraic(moves[i].to) &&
+            (!('promotion' in moves[i]) ||
+              move.promotion === moves[i].promotion)
+          ) {
+            move_obj = moves[i]
+            break
+          }
+        }
+      }
+
+      /* failed to find move */
+      if (!move_obj) {
+        return null
+      }
+
+      /* need to make a copy of move because we can't generate SAN after the
+       * move is made
+       */
+      var pretty_move = make_pretty(move_obj)
+
+      make_move(move_obj)
+
+      return pretty_move
+    },
+
+    undo: function() {
+      var move = undo_move()
+      return move ? make_pretty(move) : null
+    },
+
+    clear: function() {
+      return clear()
+    },
+
+    put: function(piece, square) {
+      return put(piece, square)
+    },
+
+    get: function(square) {
+      return get(square)
+    },
+
+    remove: function(square) {
+      return remove(square)
+    },
+
+    perft: function(depth) {
+      return perft(depth)
+    },
+
+    square_color: function(square) {
+      if (square in SQUARES) {
+        var sq_0x88 = SQUARES[square]
+        return (rank(sq_0x88) + file(sq_0x88)) % 2 === 0 ? 'light' : 'dark'
+      }
+
+      return null
+    },
+
+    history: function(options) {
+      var reversed_history = []
+      var move_history = []
+      var verbose =
+        typeof options !== 'undefined' &&
+        'verbose' in options &&
+        options.verbose
+
+      while (history.length > 0) {
+        reversed_history.push(undo_move())
+      }
+
+      while (reversed_history.length > 0) {
+        var move = reversed_history.pop()
+        if (verbose) {
+          move_history.push(make_pretty(move))
+        } else {
+          move_history.push(move_to_san(move))
+        }
+        make_move(move)
+      }
+
+      return move_history
+    }
+  }
+}
+
+/* export Chess object if using node or any other CommonJS compatible
+ * environment */
+if (typeof exports !== 'undefined') exports.Chess = Chess
+/* export Chess object for any RequireJS compatible environment */
+if (typeof define !== 'undefined')
+  define(function() {
+    return Chess
+  })
+</script>
+<script>window.PUZ=[{"id":49,"s":"m1","f":"4Q3/8/8/5N1N/6k1/8/6P1/6K1 w - -"},{"id":50,"s":"m1","f":"8/8/8/1k6/b7/1N1P4/8/5K1Q w - -"},{"id":51,"s":"m1","f":"8/8/2Q3N1/5p1p/6k1/8/8/6K1 w - -"},{"id":52,"s":"m1","f":"8/8/R7/3k4/3PN3/2K5/8/8 w - -"},{"id":53,"s":"m1","f":"5n2/2PPk1PR/8/4K3/8/8/8/8 w - -"},{"id":54,"s":"m1","f":"5r2/6k1/5r2/8/7Q/8/2B5/6K1 w - -"},{"id":55,"s":"m1","f":"4k3/4P3/3PK3/8/8/8/8/8 w - -"},{"id":56,"s":"m1","f":"kn6/n7/1PP5/8/8/8/8/7K w - -"},{"id":57,"s":"m1","f":"4K3/4B3/4k3/8/8/8/8/1Q6 w - -"},{"id":58,"s":"m1","f":"8/8/6k1/6B1/8/6N1/Q7/7K w - -"},{"id":59,"s":"m1","f":"8/8/8/8/8/4k3/4P3/Q3K3 w - -"},{"id":60,"s":"m1","f":"8/8/8/8/6k1/5N1N/6P1/1Q4K1 w - -"},{"id":61,"s":"m1","f":"k1K1N3/8/8/8/8/8/8/6B1 w - -"},{"id":62,"s":"m1","f":"k7/8/P1N5/8/N7/8/8/5K2 w - -"},{"id":63,"s":"m1","f":"1k6/1Pp5/P7/8/3N4/8/8/5K2 w - -"},{"id":64,"s":"m1","f":"k2N4/8/1PN5/8/8/8/8/7K w - -"},{"id":65,"s":"m1","f":"k7/1p6/2N5/8/2N5/8/8/7K w - -"},{"id":66,"s":"m1","f":"kr6/pp6/8/3N4/8/8/8/7K w - -"},{"id":67,"s":"m1","f":"7k/1K5B/8/8/8/8/1R6/B7 w - -"},{"id":68,"s":"m1","f":"7k/8/5KB1/8/8/8/8/B7 w - -"},{"id":69,"s":"m1","f":"8/6K1/8/7k/8/5RB1/8/3B4 w - -"},{"id":70,"s":"m1","f":"k7/3N4/8/1N6/8/8/8/3B3K w - -"},{"id":72,"s":"m1","f":"2K5/k1N5/8/8/8/8/8/B7 w - -"},{"id":73,"s":"m1","f":"1k6/7R/KN6/8/8/8/8/8 w - -"},{"id":74,"s":"m1","f":"7k/R7/5N2/8/8/8/8/7K w - -"},{"id":75,"s":"m1","f":"7k/8/5N2/8/8/8/8/6RK w - -"},{"id":76,"s":"m1","f":"8/8/R7/3N4/3rk3/4N3/4P3/K7 w - -"},{"id":77,"s":"m1","f":"8/3Np2R/4k3/2R2N2/8/8/8/K7 w - -"},{"id":78,"s":"m1","f":"8/3N4/7R/8/2pkp3/8/3P4/7K w - -"},{"id":79,"s":"m1","f":"8/8/8/8/2R5/3k3B/8/2B4K w - -"},{"id":80,"s":"m1","f":"2R5/3k4/5P2/4P2K/8/8/8/1B6 w - -"},{"id":81,"s":"m1","f":"8/8/8/8/2R5/3kb2B/3p4/7K w - -"},{"id":82,"s":"m1","f":"8/8/1kP5/R2P4/7B/8/8/7K w - -"},{"id":83,"s":"m1","f":"8/6p1/5pk1/7R/B7/8/8/7K w - -"},{"id":84,"s":"m1","f":"3k4/8/8/3NN3/8/8/8/R6K w - -"},{"id":85,"s":"m1","f":"7R/5p2/6k1/5p2/8/8/8/1KQ5 w - -"},{"id":86,"s":"m1","f":"8/4p3/3pk3/6K1/8/8/8/1Q6 w - -"},{"id":87,"s":"m1","f":"8/8/5k2/4p1p1/8/1Q6/B7/6K1 w - -"},{"id":88,"s":"m1","f":"8/8/8/8/4k3/4P3/Q3P3/7K w - -"},{"id":89,"s":"m1","f":"6k1/R7/8/8/8/8/8/1R4K1 w - -"},{"id":90,"s":"m1","f":"3k4/8/3BB3/8/8/8/8/R6K w - -"},{"id":91,"s":"m1","f":"8/8/8/8/4k3/3N4/2N3K1/3Q4 w - -"},{"id":92,"s":"m1","f":"8/3N4/8/1N6/4k3/8/6K1/3Q4 w - -"},{"id":93,"s":"m1","f":"R7/4k3/8/4P3/Q7/8/8/4K3 w - -"},{"id":94,"s":"m1","f":"7R/4k3/8/2P3P1/Q7/8/8/4K3 w - -"},{"id":95,"s":"m1","f":"8/8/2Pk4/1P3K2/8/8/8/Q7 w - -"},{"id":96,"s":"m1","f":"8/5p1p/6k1/Q7/7P/8/8/6K1 w - -"},{"id":97,"s":"m1","f":"5Q2/8/8/8/6p1/8/2NNk3/2K5 w - -"},{"id":98,"s":"m1","f":"1Q6/8/2K5/3N4/4k3/5N2/6P1/8 w - -"},{"id":99,"s":"m1","f":"K7/8/6N1/5n2/4k3/3n4/2N5/Q7 w - -"},{"id":100,"s":"m1","f":"8/8/8/8/8/3NkN2/Q7/4K3 w - -"},{"id":101,"s":"m1","f":"8/8/8/1N5Q/8/3Nk3/8/4K3 w - -"},{"id":102,"s":"m1","f":"5Q2/8/8/8/4k3/1N1N4/6K1/8 w - -"},{"id":103,"s":"m1","f":"1K1k4/8/8/3N4/8/7Q/8/8 w - -"},{"id":104,"s":"m1","f":"6N1/8/4k3/2K5/8/8/8/7Q w - -"},{"id":105,"s":"m1","f":"K7/8/8/4kN2/4p3/Q3N3/8/8 w - -"},{"id":106,"s":"m1","f":"K7/8/Q7/5N2/4p3/4Nk2/8/8 w - -"},{"id":107,"s":"m1","f":"K7/8/Q7/5Nk1/4p3/4N3/8/8 w - -"},{"id":108,"s":"m1","f":"K7/8/8/5N2/4p3/4N3/5k2/Q7 w - -"},{"id":109,"s":"m1","f":"6Bk/Q6P/8/8/K7/8/8/8 w - -"},{"id":110,"s":"m1","f":"3k4/8/8/3NN3/8/8/8/4K2Q w - -"},{"id":111,"s":"m1","f":"4k3/8/8/3NN3/8/8/8/4K2Q w - -"},{"id":112,"s":"m1","f":"5k2/8/8/3NN3/8/8/8/4K2Q w - -"},{"id":113,"s":"m1","f":"2N5/8/8/2k5/8/2K5/8/5Q2 w - -"},{"id":114,"s":"m1","f":"5N2/5N2/8/5k2/8/8/8/3Q1K2 w - -"},{"id":115,"s":"m1","f":"2K1k3/8/4B3/8/7Q/8/8/8 w - -"},{"id":116,"s":"m1","f":"4B3/4B3/4k3/8/K7/8/8/1Q6 w - -"},{"id":117,"s":"m1","f":"8/8/8/8/Q7/8/4k3/2K3B1 w - -"},{"id":118,"s":"m1","f":"8/8/7k/K4Q2/8/B7/8/8 w - -"},{"id":119,"s":"m1","f":"8/5B2/5kP1/3K4/8/8/7Q/8 w - -"},{"id":121,"s":"m1","f":"R7/4k3/8/4K3/7P/7Q/8/8 w - -"},{"id":122,"s":"m1","f":"6R1/5k2/8/3K4/8/7Q/8/8 w - -"},{"id":123,"s":"m1","f":"1Qn5/5p2/5k2/6R1/5K2/8/8/8 w - -"},{"id":124,"s":"m1","f":"2R5/3k4/5P2/4P2K/8/8/8/6Q1 w - -"},{"id":125,"s":"m1","f":"2R5/3kp2R/3p4/8/7K/8/8/3Q4 w - -"},{"id":126,"s":"m1","f":"4B3/8/4k3/8/4K3/8/8/Q7 w - -"},{"id":127,"s":"m1","f":"3rkr2/7Q/4K3/8/8/8/8/8 w - -"},{"id":128,"s":"m1","f":"k7/rp6/8/8/8/8/8/4KQ2 w - -"},{"id":129,"s":"m1","f":"2Q5/4k3/8/K7/8/8/Q7/8 w - -"},{"id":130,"s":"m1","f":"8/5k2/8/K3Q3/Q7/8/8/8 w - -"},{"id":131,"s":"m1","f":"4Q3/8/5k2/K7/8/8/7Q/8 w - -"},{"id":132,"s":"m1","f":"Q7/4k3/8/4K3/8/8/8/R7 w - -"},{"id":133,"s":"m1","f":"5K1k/7p/8/8/8/8/7B/8 w - -"},{"id":134,"s":"m1","f":"7k/7B/7K/8/7B/8/8/8 w - -"},{"id":135,"s":"m1","f":"7k/8/7K/3B4/8/8/8/6B1 w - -"},{"id":136,"s":"m1","f":"5K1k/7p/3N4/8/8/8/8/8 w - -"},{"id":137,"s":"m1","f":"2K1k3/8/6N1/1N6/8/8/8/8 w - -"},{"id":138,"s":"m1","f":"4k3/8/4K3/8/P7/Q7/8/8 w - -"},{"id":139,"s":"m1","f":"4k3/8/4K3/8/8/8/8/R7 w - -"},{"id":140,"s":"m1","f":"R7/4k3/8/4K3/8/8/8/7R w - -"},{"id":141,"s":"m1","f":"8/8/4NN2/8/8/5k2/8/R4K2 w - -"},{"id":142,"s":"m1","f":"8/8/4N3/8/4p3/4k3/8/4K2R w - -"},{"id":143,"s":"m1","f":"8/8/8/3BB3/8/4k3/8/R3K3 w - -"},{"id":144,"s":"m1","f":"4K3/8/4k3/8/3PP3/8/8/R7 w - -"},{"id":145,"s":"m1","f":"1Q6/8/4NN2/8/8/3k4/8/4K3 w - -"},{"id":146,"s":"m1","f":"8/4Q3/4NN2/8/8/4k3/8/4K3 w - -"},{"id":147,"s":"m1","f":"8/1Q6/4N3/8/4p3/3k4/8/4K3 w - -"},{"id":148,"s":"m1","f":"8/1Q6/4N3/8/4p3/4k3/8/4K3 w - -"},{"id":149,"s":"m1","f":"8/5Q2/8/8/3pp3/3k4/8/4K3 w - -"},{"id":150,"s":"m1","f":"4K3/8/4k3/Q7/3P4/8/8/8 w - -"},{"id":151,"s":"m1","f":"4k3/8/4K3/8/4Q3/8/8/8 w - -"},{"id":152,"s":"m1","f":"2k5/8/3K4/3Q4/8/8/8/8 w - -"},{"id":153,"s":"m1","f":"R7/3k4/8/3K4/6p1/6Q1/8/8 w - -"},{"id":154,"s":"m1","f":"R7/4k3/8/3K4/3Q4/8/8/8 w - -"},{"id":155,"s":"m1","f":"8/8/1Q6/3BB3/8/3k4/8/4K3 w - -"},{"id":156,"s":"m1","f":"1Q6/8/8/3BB3/8/4k3/8/4K3 w - -"},{"id":158,"s":"m1","f":"8/1b6/2kp4/2pN4/4P1r1/8/2BK4/8 w - -"},{"id":159,"s":"m1","f":"8/3nb3/3pk3/5n2/1Q6/4P3/3NK3/B5Q1 w - -"},{"id":160,"s":"m1","f":"2r2k2/pp2b2p/3p4/2rB4/7P/8/PPP2P2/2KR2R1 w - -"},{"id":161,"s":"m1","f":"1kn5/n5p1/6P1/2N5/1p6/1P6/1K2b1B1/2R5 w - -"},{"id":162,"s":"m1","f":"7R/3k4/3pb3/2p5/P2b4/1Pn5/5rQ1/2K5 w - -"},{"id":165,"s":"m1","f":"r1bQ1r2/pppn1kbp/3p1np1/8/4QB2/2N5/PPP2PPP/3RRBK1 w - -"},{"id":167,"s":"m1","f":"2rk4/2p5/2B1P3/5r2/8/5q2/5P2/4R1K1 w - -"},{"id":168,"s":"m1","f":"q2b4/1R6/1PKP1p1k/2PB1P1p/8/7P/8/6R1 w - -"},{"id":169,"s":"m1","f":"rnb1r1kb/pppq1p2/4p2p/2B4P/6N1/2NP4/PPPQ1P2/R5RK w - -"},{"id":170,"s":"m1","f":"1kr1r3/2p1q1bp/3p2p1/p4p2/P7/3P2P1/1BPQ1PBP/1R3RK1 w - -"},{"id":171,"s":"m1","f":"rn1qkb1r/1bpp1ppp/p3P3/1p6/3P1Bn1/1BN2p2/PPP2PPP/R2QR1K1 w - -"},{"id":172,"s":"m1","f":"2r2r1k/2q1p2p/p2pbPp1/1p6/3B2PP/8/PPPQN3/1K1R3R w - -"},{"id":174,"s":"m1","f":"r3k2r/pppqBp1p/3p2p1/2nN1b2/2P5/P7/1P1Q1PPP/R3R1K1 w - -"},{"id":175,"s":"m1","f":"3r2rk/pp3pbp/4p1p1/2pqN3/8/1P1P3P/PBP2PP1/3QR1K1 w - -"},{"id":176,"s":"m1","f":"bk6/p1p5/Pp3p2/5nq1/8/8/1P2QPP1/2R3K1 w - -"},{"id":177,"s":"m1","f":"2kr1b1r/p2nq1pp/1p6/3p1b2/3Q1B2/4PN2/PPP1BPPP/R3K2R w - -"},{"id":178,"s":"m1","f":"3rr1kb/ppQ2p2/2p3NB/4p2P/4B3/8/PPP1Q3/2K3R1 w - -"},{"id":179,"s":"m1","f":"r4bk1/pbp2p2/1pQ1p3/4Q3/2P5/1P4P1/PB2NP1P/3R2K1 w - -"},{"id":180,"s":"m1","f":"2krr3/1p3ppp/p4n2/5b2/1bN1pB2/2N4P/PPP2PP1/3R1RK1 w - -"},{"id":181,"s":"m1","f":"r4r1k/ppp2pp1/2n4p/2b3N1/3q4/2N5/PPQ2PPP/R3R1K1 w - -"},{"id":182,"s":"m1","f":"r2qkb1r/pp1bn1pp/2n5/4pp2/4N3/1P3N2/PBPPBPPP/R2Q1RK1 w - -"},{"id":183,"s":"m1","f":"6k1/5pp1/2r4p/8/6nq/3Q4/1B3PPP/4R1K1 w - -"},{"id":184,"s":"m1","f":"4rkn1/1p3p2/2pP3P/8/3B4/8/P4PP1/2R3K1 w - -"},{"id":185,"s":"m1","f":"3r1rk1/1Q3p2/4p3/p3P3/1pqn1P2/5P2/PPPR4/1K5R w - -"},{"id":186,"s":"m1","f":"rnbq3r/1pp1b1pp/p2k4/5Q2/6P1/2N4P/PPPP1P2/R1B2RK1 w - -"},{"id":188,"s":"m1","f":"1r1Q1rk1/4p1p1/p1bpP2p/1p6/5n2/2PQ4/PPB2PPP/R3R1K1 w - -"},{"id":190,"s":"m1","f":"1nkr2r1/2pn1p2/p7/8/P1NP2q1/6Pp/1P1Q1P1P/1BR1R1K1 w - -"},{"id":192,"s":"m1","f":"4rk2/1bp3p1/5p2/p7/2B1rN2/1P4P1/P4P1P/3R2K1 w - -"},{"id":193,"s":"m1","f":"5rkr/8/8/8/8/8/8/1Q4K1 w - -"},{"id":194,"s":"m1","f":"3bkr2/R7/8/7N/8/8/8/7K w - -"},{"id":198,"s":"m1","f":"1r1Q1r1k/6pp/5p2/4N3/2B5/8/1PP5/2K4R w - -"},{"id":199,"s":"m1","f":"6k1/6pn/6N1/8/8/5BP1/6KP/8 w - -"},{"id":200,"s":"m1","f":"rn1qkbnr/ppp2ppp/8/8/4Np2/5b2/PPPPQ1PP/R1B1KB1R w - -"},{"id":201,"s":"m1","f":"5nkr/5ppp/8/3N4/8/8/5PPP/6K1 w - -"},{"id":202,"s":"m1","f":"3qkb1r/3pn1pp/8/5N2/8/8/5PPP/4KB1R w - -"},{"id":203,"s":"m1","f":"r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w - -"},{"id":204,"s":"m1","f":"r1bQ2nr/pppnb1pp/3p1k2/7Q/4P3/8/PPP2PPP/RNB1K2R w - -"},{"id":205,"s":"m1","f":"1k3br1/p1p2p1p/2P5/8/8/8/5P2/3R1K2 w - -"},{"id":206,"s":"m1","f":"3B1r1k/5p1p/4b2N/8/8/4n3/6PP/3R3K w - -"},{"id":207,"s":"m1","f":"5rk1/5p1p/5Bn1/8/6N1/8/7P/7K w - -"},{"id":208,"s":"m1","f":"r3kb1r/1p3ppp/8/3np1B1/1p6/3B4/PP3PPP/R3K2R w - -"},{"id":209,"s":"m1","f":"5qk1/6np/8/5nN1/8/7Q/7P/7K w - -"},{"id":210,"s":"m1","f":"6k1/6np/6N1/5N2/8/8/7P/7K w - -"},{"id":211,"s":"m1","f":"r4r1k/5p1p/8/8/7B/8/7P/6RK w - -"},{"id":213,"s":"m1","f":"6k1/5p1p/5p1B/8/8/r7/2PP3r/3KR3 w - -"},{"id":214,"s":"m1","f":"5k2/3r1ppp/8/3q4/8/8/PPP1R3/1K2R3 w - -"},{"id":216,"s":"m1","f":"5kr1/5p1p/5P1p/8/8/4B3/PP4r1/1K2R3 w - -"},{"id":217,"s":"m1","f":"r1bq1knr/ppp3pp/2n5/3p3Q/3P1B2/2N5/PPP3PP/R4RK1 w - -"},{"id":218,"s":"m1","f":"nkq1rr2/1bp1n1pp/p7/1pB1p3/8/2NBQ3/PPP2PPP/R4RK1 w - -"},{"id":219,"s":"m1","f":"2r3r1/pp3p1k/1bn1qP2/3pN3/3R4/8/PPPQ2PP/2K2R2 w - -"},{"id":221,"s":"m1","f":"r2qkr2/pbppP1pp/1p3B2/3P2b1/2P2p2/1P6/P4PPP/3RR1K1 w - -"},{"id":222,"s":"m1","f":"r2Q1rk1/pb1p1n1p/1b1Np1P1/2n1Bp2/7P/8/PPP1QP2/2KR2R1 w - -"},{"id":223,"s":"m1","f":"8/3B1k2/2Pb3K/8/5p2/5q2/8/Q7 w - -"},{"id":224,"s":"m1","f":"rr6/pk6/p3b1p1/P3Bp2/4nP2/4P2p/1K5P/2R4R w - -"},{"id":225,"s":"m1","f":"4R3/6p1/4QpPk/3q1P1p/1p6/1P3P1K/2p5/3r4 w - -"},{"id":226,"s":"m1","f":"1r6/k1p2p2/6p1/2N4p/1PNn2nP/5bP1/KP3P2/R7 w - -"},{"id":228,"s":"m1","f":"6kb/1p5p/1p5B/r1pK3P/P1B5/6n1/2P3P1/1R6 w - -"},{"id":229,"s":"m1","f":"r2r1k2/1p4RR/p1b1pP2/2n5/8/2Np4/PP4PP/6K1 w - -"},{"id":230,"s":"m1","f":"3r1bk1/1p6/p4Pp1/6N1/1P6/P2p3P/2r3P1/B2R2K1 w - -"},{"id":232,"s":"m1","f":"3k1r2/6R1/p2N3p/Pp1P2bP/1Pn5/4pP1B/4K3/8 w - -"},{"id":233,"s":"m1","f":"2kr3r/2pb3p/p4np1/1N1Pp3/4Pp2/7P/P1P2PP1/1R3RK1 w - -"},{"id":234,"s":"m1","f":"r3k2r/pp1b3p/1qnP2p1/5pN1/2p1p3/2Q3P1/PPP2P1P/R4RK1 w - -"},{"id":235,"s":"m1","f":"4r3/1p3p2/p1nq2kp/P3p1n1/1PBr4/5Q2/4NP1P/2R3RK w - -"},{"id":236,"s":"m1","f":"r3r2k/2p4p/pp2b3/5p2/P2R2p1/1PB5/2P2PPP/3R2K1 w - -"},{"id":237,"s":"m1","f":"4N1rb/1p2p3/2n1R1Pk/2P5/7K/3B4/8/8 w - -"},{"id":238,"s":"m1","f":"r2q1rk1/1p5p/p1n1b1p1/3p1N2/8/1P6/PBPQ1PPP/R2R2K1 w - -"},{"id":239,"s":"m1","f":"1kb3r1/5p2/1pP5/1P5p/3p2rP/B2P2P1/6K1/R3R3 w - -"},{"id":240,"s":"m1","f":"5K1k/7b/8/8/pr6/2P5/1B4p1/7R w - -"},{"id":241,"s":"m1","f":"4r3/7p/p5bP/6R1/k7/3p4/1KP5/3B4 w - -"},{"id":242,"s":"m1","f":"5r2/7p/p5bP/6R1/k7/8/1KP2r2/3BB3 w - -"},{"id":243,"s":"m1","f":"8/8/p5p1/q6p/kb1p1P1P/8/1KP2Q2/3B4 w - -"},{"id":244,"s":"m1","f":"3R4/r4pk1/8/r4PP1/1p6/8/PKB5/8 w - -"},{"id":247,"s":"m1","f":"r5k1/2p4p/p3P1p1/8/5b2/1BB2P2/PP4rP/1K2R3 w - -"},{"id":248,"s":"m1","f":"1kb3r1/2R2p2/1p2p3/pN2B2p/5nq1/8/PP1Q2P1/6K1 w - -"},{"id":249,"s":"m1","f":"5n1r/7k/1p5p/p1p4P/P1B2p2/5P2/1P2R1P1/2K5 w - -"},{"id":250,"s":"m1","f":"1r4n1/4Bk2/5P1p/5P2/2P5/p2K1B2/1p6/1R6 w - -"},{"id":251,"s":"m1","f":"6R1/ppkb3p/2pb4/5p1q/8/1PN3P1/P1Q2PKP/4r3 w - -"},{"id":252,"s":"m1","f":"5r2/p7/8/7R/1k6/1P3p2/PK6/8 w - -"},{"id":253,"s":"m1","f":"8/p6r/P1RN2bk/7p/5K2/6P1/8/8 w - -"},{"id":254,"s":"m1","f":"8/p5br/P1RN2bk/8/6P1/6K1/8/8 w - -"},{"id":255,"s":"m1","f":"4r3/p3r3/k5b1/b5p1/2P2nP1/5Q1P/1P2B3/R4K2 w - -"},{"id":256,"s":"m1","f":"4r3/p3r3/k6p/b5pP/2PP1q2/4pQN1/1P2B1P1/3K3R w - -"},{"id":258,"s":"m1","f":"3r1r1b/pppq1pkp/2n1p1P1/4P3/4B3/3P1p2/PPPQ1P1P/2KR2R1 w - -"},{"id":259,"s":"m1","f":"3k1r2/1p1pn1p1/r5qp/2p3B1/2Nb4/3P2Q1/1PP3PP/1K1R3R w - -"},{"id":260,"s":"m1","f":"r1bqk1r1/pp1pn1pp/2p5/5p2/2QP4/2N2N1P/PPP2PP1/R1B1R1K1 w - -"},{"id":262,"s":"m1","f":"8/8/p7/kb6/8/1K4B1/1P6/8 w - -"},{"id":263,"s":"m1","f":"8/8/7p/R2B2nk/6p1/2r3P1/6K1/8 w - -"},{"id":264,"s":"m1","f":"4r3/p5p1/kb6/3N3R/5Pn1/2P5/1PK3B1/8 w - -"},{"id":265,"s":"m1","f":"1r3r2/2q2p1k/4pP2/4n2B/p3P3/8/1PPQ4/1K1R3R w - -"},{"id":266,"s":"m1","f":"r4rk1/p5bn/3p2Np/5Np1/6P1/8/PP5P/2KR1R2 w - -"},{"id":268,"s":"m1","f":"2rr4/2pk1Bp1/1p6/1PP5/1B1p1p2/5P2/5K2/6R1 w - -"},{"id":269,"s":"m1","f":"2r1b1r1/2p2k1p/2N1p3/3qB1pP/p3NP2/2P2R2/1PK3P1/8 w - -"},{"id":270,"s":"m1","f":"3rr3/2pnk2p/1p1p4/p2P1p2/4p2q/PPQ5/2P2PBP/3R1R1K w - -"},{"id":271,"s":"m1","f":"2n3r1/k4p1p/b4q2/p1p5/P2p1B2/3P4/2PQ1PB1/1R4K1 w - -"},{"id":273,"s":"m1","f":"5r2/2p5/3k4/1p1P2b1/2PK4/7B/8/4R3 w - -"},{"id":274,"s":"m1","f":"8/7p/6pk/1p6/2p3PP/2Br1BK1/1P6/8 w - -"},{"id":275,"s":"m1","f":"6R1/2p1kp1p/5n2/2PPK3/p4P1r/B7/8/8 w - -"},{"id":276,"s":"m1","f":"R7/2pk4/1pN3p1/1Pn3P1/2Q3bP/5q2/1P2r3/2K5 w - -"},{"id":277,"s":"m1","f":"4rq2/pp2r2P/1k4p1/n2P1pP1/3K3R/3B2B1/2PQ4/7R w - -"},{"id":278,"s":"m1","f":"3r1nr1/1pqb1p1k/pn2p1p1/R7/8/1P1B1N1P/1BP2PP1/3QR1K1 w - -"},{"id":279,"s":"m1","f":"8/8/3B1rp1/2P2kb1/7p/1p1K4/1P4B1/8 w - -"},{"id":281,"s":"m1","f":"1k2r3/p2nq1pp/BpP2b2/8/2R5/5Q1P/P2N1PP1/6K1 w - -"},{"id":282,"s":"m1","f":"1k6/pq6/4Np2/4bP2/2p2B2/P1P3P1/KQ4r1/7R w - -"},{"id":283,"s":"m1","f":"8/3p2p1/p1p1k1P1/P3N1P1/2PKR1P1/7r/8/5b2 w - -"},{"id":284,"s":"m1","f":"QR4rk/6p1/4q1p1/5p2/p7/P7/1P6/K7 w - -"},{"id":285,"s":"m1","f":"6br/1p2P1k1/2p3Pp/2Br1P2/8/1NK5/2P5/8 w - -"},{"id":286,"s":"m1","f":"3r2bk/p5qp/1p6/2p1NpN1/2P1nP2/1P6/PB4P1/K6R w - -"},{"id":287,"s":"m1","f":"6k1/1p2Pp1r/2b2P1Q/2p5/P7/5qP1/1P6/2R3K1 w - -"},{"id":288,"s":"m1","f":"6b1/5P1k/3K3p/8/3B4/8/6p1/8 w - -"},{"id":289,"s":"m1","f":"2r5/5Knk/3p3B/3Pp3/4P3/1Pp5/8/7R w - -"},{"id":290,"s":"m1","f":"2r4r/1k6/b2p2q1/pp1Pp2p/4Pp2/PP3P2/1K1R1QP1/6BR w - -"},{"id":291,"s":"m1","f":"3rr1k1/2p2p2/p1q3p1/1pP2n2/1P2p3/P1B4R/2Q2PPP/3R2K1 w - -"},{"id":292,"s":"m1","f":"3rr3/pp1q1p1p/2p1b1pk/3p4/3Q2PP/1P3B2/P1P1RPK1/4R3 w - -"},{"id":293,"s":"m1","f":"1nr5/ppkn4/2p2p2/6p1/3N2Pp/4B2P/PPPR1P2/6K1 w - -"},{"id":294,"s":"m1","f":"7r/4K3/R7/4k3/4p3/5p2/4N3/8 w - -"},{"id":295,"s":"m1","f":"8/5p2/p5p1/kp3P2/4n1PB/PP6/2K5/8 w - -"},{"id":296,"s":"m1","f":"8/rn4p1/1k4P1/p2P4/Pp3N2/1K6/2R5/8 w - -"},{"id":297,"s":"m1","f":"8/3nr3/B2bkp2/4p3/1P4P1/8/2K1N3/7R w - -"},{"id":298,"s":"m1","f":"8/1R6/3bkp2/4pn2/3pK1P1/3P4/8/8 w - -"},{"id":300,"s":"m1","f":"2r2k1r/pbq1pp1p/1pn2N2/2n3B1/3p4/1P1P1PP1/P2NQ2P/1K2R2R w - -"},{"id":301,"s":"m1","f":"r1b1k2r/1ppp3p/p3pQ2/1NP5/1PK5/P3Pn1P/5P2/8 w - -"},{"id":302,"s":"m1","f":"4k3/4Pp2/3P4/8/8/5Q2/1K6/4q3 w - -"},{"id":303,"s":"m1","f":"4k3/8/5PN1/3Q4/8/5p2/4n2K/5q2 w - -"},{"id":304,"s":"m1","f":"5r2/k7/Np6/7p/1P2b1pP/4Pr2/R4PKB/8 w - -"},{"id":337,"s":"m2","f":"8/8/8/8/8/4pk1K/2Q3N1/8 w - -","k":"g2h4","r":"f3f4"},{"id":338,"s":"m2","f":"6Q1/3k4/1K1P4/8/3N4/8/8/8 w - -","k":"g8e6","r":"d7d8"},{"id":339,"s":"m2","f":"8/2p5/1pQ5/8/1k6/1N6/1K6/8 w - -","k":"b3d4","r":"b4a5"},{"id":340,"s":"m2","f":"5knQ/8/4K2p/7P/8/8/8/8 w - -","k":"h8h7","r":"g8f6"},{"id":341,"s":"m2","f":"8/4NQbk/8/8/8/8/1p6/1K6 w - -","k":"e7f5","r":"h7h8"},{"id":342,"s":"m2","f":"6N1/4N3/2B1k3/2K5/5R2/8/8/8 w - -","k":"f4f6","r":"e6e5"},{"id":343,"s":"m2","f":"8/RN1kP3/5K2/2R5/2P5/8/8/8 w - -","k":"b7a5","r":"d7e8"},{"id":344,"s":"m2","f":"8/8/8/8/8/2p3KN/R1b5/7k w - -","k":"a2a1","r":"c2b1"},{"id":345,"s":"m2","f":"8/8/1Q6/4k3/7K/3PN3/4P3/8 w - -","k":"e3g4","r":"e5f5"},{"id":346,"s":"m2","f":"8/8/8/8/4K3/1N1p4/4k1p1/6Q1 w - -","k":"g1e3","r":"e2d1"},{"id":347,"s":"m2","f":"5R2/5nK1/8/8/8/7Q/8/3N2k1 w - -","k":"h3g3","r":"g1f1"},{"id":348,"s":"m2","f":"8/8/8/2K5/8/3k4/2nB2Q1/2R5 w - -","k":"g2f3","r":"c2e3"},{"id":349,"s":"m2","f":"8/8/7p/8/5QPk/7p/7K/8 w - -","k":"f4f5","r":"h6h5"},{"id":350,"s":"m2","f":"8/8/8/6p1/6K1/2Q1N3/4k2B/8 w - -","k":"c3c2","r":"e2e3"},{"id":351,"s":"m2","f":"6B1/5p2/1Q6/4k3/8/4NK2/8/8 w - -","k":"e3g4","r":"e5f5"},{"id":352,"s":"m2","f":"3K4/3P4/1k6/8/Q1R5/2P5/8/8 w - -","k":"a4b3","r":"b6a5"},{"id":354,"s":"m2","f":"5R2/8/5Pk1/3K4/7Q/6P1/8/8 w - -","k":"h4g4","r":"g6h6"},{"id":355,"s":"m2","f":"8/8/8/5Q2/5nB1/2B1k3/8/5K2 w - -","k":"f5c5","r":"e3e4"},{"id":356,"s":"m2","f":"8/8/8/8/3p2N1/3K4/6pQ/5k2 w - -","k":"h2f4","r":"f1e1"},{"id":357,"s":"m2","f":"6R1/5Kn1/8/8/8/6R1/8/6Bk w - -","k":"g8h8","r":"g7h5"},{"id":358,"s":"m2","f":"4K3/8/2p1k3/4P3/3PQ3/8/8/8 w - -","k":"e4f3","r":"c6c5"},{"id":359,"s":"m2","f":"8/kPP5/1Rn5/2K5/8/8/8/8 w - -","k":"b7b8q","r":"c6b8"},{"id":361,"s":"m2","f":"k1KQ4/P7/8/1p6/1P6/8/8/8 w - -","k":"d8d5","r":"a8a7"},{"id":362,"s":"m2","f":"8/8/8/8/3p4/5K2/3kNN2/2R5 w - -","k":"f2e4","r":"d2d3"},{"id":363,"s":"m2","f":"8/8/4Q3/5p2/2R5/3kb3/8/3K4 w - -","k":"e6d5","r":"e3d4"},{"id":364,"s":"m2","f":"6RR/6pp/7k/5K2/6P1/8/8/8 w - -","k":"g4g5","r":"h6h5"},{"id":365,"s":"m2","f":"8/8/7k/5pR1/7K/7R/7P/8 w - -","k":"h3g3","r":"f5f4"},{"id":367,"s":"m2","f":"Rnk5/8/p2K4/N7/8/8/8/8 w - -","k":"a5c6","r":"a6a5"},{"id":368,"s":"m2","f":"2R2K2/8/4k1p1/2P3Q1/8/8/8/8 w - -","k":"c8c6","r":"e6d7"},{"id":369,"s":"m2","f":"8/k1K5/BN6/8/1N6/8/8/8 w - -","k":"b6c8","r":"a7a8"},{"id":370,"s":"m2","f":"8/8/8/7p/5K1P/7k/7p/7Q w - -","k":"h1f3","r":"h3h4"},{"id":371,"s":"m2","f":"8/8/8/5p2/3K4/3N1k2/5N2/6Q1 w - -","k":"g1h1","r":"f3e2"},{"id":372,"s":"m2","f":"K7/2NPB3/1kB5/2R5/8/8/8/8 w - -","k":"c7d5","r":"b6a6"},{"id":373,"s":"m2","f":"8/8/8/8/2p3R1/2K1p3/4k3/6Q1 w - -","k":"g1h2","r":"e2d1"},{"id":374,"s":"m2","f":"8/8/8/2RN4/k1p5/8/KP6/8 w - -","k":"d5c3","r":"a4b4"},{"id":378,"s":"m2","f":"8/8/3N4/Q3p3/3kp3/8/4K2N/8 w - -","k":"h2g4","r":"e4e3"},{"id":379,"s":"m2","f":"8/8/8/8/N1K5/k1N5/p2p4/3R4 w - -","k":"d1a1","r":"d2d1q"},{"id":380,"s":"m2","f":"8/6p1/6P1/6Q1/6p1/6k1/8/5KN1 w - -","k":"g1e2","r":"g3h3"},{"id":381,"s":"m2","f":"8/1P1k2p1/5pN1/2Q2K2/8/8/8/8 w - -","k":"c5b5","r":"d7d8"},{"id":382,"s":"m2","f":"8/8/8/8/1n6/8/3QbkBK/4N3 w - -","k":"g2f3","r":"b4a2"},{"id":383,"s":"m2","f":"3Q4/1p6/1r6/k7/1pP5/1K6/8/8 w - -","k":"c4c5","r":"a5a6"},{"id":384,"s":"m2","f":"8/8/8/6p1/6Pp/7k/5K2/5bQ1 w - -","k":"g1h1","r":"h3g4"},{"id":385,"s":"m2","f":"8/1p6/1B6/8/k1P5/p1K5/8/R7 w - -","k":"b6c5","r":"a3a2"},{"id":386,"s":"m2","f":"8/8/8/n7/K7/N1p5/k1B5/1R6 w - -","k":"a3b5","r":"a5b3"},{"id":388,"s":"m2","f":"8/8/8/p7/Q7/2Kp4/b2P4/k7 w - -","k":"a4a3","r":"a1b1"},{"id":389,"s":"m2","f":"8/8/2p5/2K5/1PQ5/4N3/3k4/6N1 w - -","k":"c4e2","r":"d2c1"},{"id":390,"s":"m2","f":"8/7N/5Np1/2K1kPQ1/8/8/8/8 w - -","k":"g5e3","r":"e5f5"},{"id":391,"s":"m2","f":"6r1/5Qnk/8/8/6N1/8/1B6/1K6 w - -","k":"g4f6","r":"h7h8"},{"id":392,"s":"m2","f":"8/7N/8/8/5p1k/5Qp1/6p1/6K1 w - -","k":"f3f4","r":"h4h3"},{"id":393,"s":"m2","f":"k7/p1Bp4/K1n5/3Q4/8/8/8/8 w - -","k":"d5g8","r":"c6b8"},{"id":394,"s":"m2","f":"8/8/8/5p2/5Q2/3p1P2/1N2k1K1/8 w - -","k":"b2c4","r":"e2d1"},{"id":395,"s":"m2","f":"8/8/8/8/6NB/6NP/6k1/4K2R w - -","k":"h1h2","r":"g2f3"},{"id":396,"s":"m2","f":"8/8/8/5N2/1R6/2p5/2k5/R3K1N1 w - -","k":"a1a2","r":"c2d3"},{"id":398,"s":"m2","f":"8/5Q2/8/N3p3/4k1N1/2p5/2K5/8 w - -","k":"f7f6","r":"e4d5"},{"id":399,"s":"m2","f":"8/4p3/4K3/8/8/2kP4/6N1/1Q1R4 w - -","k":"d1c1","r":"c3d2"},{"id":400,"s":"m2","f":"5N2/8/8/2p5/2Qpk1N1/6K1/8/8 w - -","k":"c4e2","r":"e4d5"},{"id":402,"s":"m2","f":"2N4Q/5p2/5r2/4k3/4B3/4K3/8/8 w - -","k":"h8h5","r":"e5e6"},{"id":403,"s":"m2","f":"8/8/K3p3/N1kbQ3/8/R7/8/8 w - -","k":"a5b7","r":"c5b4"},{"id":404,"s":"m2","f":"2R5/p7/K1pk4/5P2/4Q3/8/8/8 w - -","k":"c8d8","r":"d6c7"},{"id":405,"s":"m2","f":"8/8/8/8/7p/4pK1P/4p2k/4Q3 w - -","k":"e1e2","r":"h2g1"},{"id":406,"s":"m2","f":"1K6/8/2Q5/kn6/8/P7/3N4/4B3 w - -","k":"d2b1","r":"a5a4"},{"id":407,"s":"m2","f":"6QB/6P1/4p2k/4N3/5K2/8/8/8 w - -","k":"g8e6","r":"h6h5"},{"id":408,"s":"m2","f":"k7/p1K3p1/8/8/8/5b2/8/5BQ1 w - -","k":"f1g2","r":"a7a6"},{"id":409,"s":"m2","f":"2R5/kn1p4/3p4/1K1Q4/8/8/8/8 w - -","k":"c8c7","r":"a7b8"},{"id":410,"s":"m2","f":"1B4N1/8/8/2K2k2/8/4p3/8/R5Q1 w - -","k":"a1f1","r":"f5e4"},{"id":411,"s":"m2","f":"8/8/5Q2/3k4/8/N1P1Kp2/5B2/8 w - -","k":"f2g3","r":"f3f2"},{"id":413,"s":"m2","f":"8/8/8/8/8/2p2K1N/2Q1p3/4rk2 w - -","k":"c2g6","r":"e1d1"},{"id":414,"s":"m2","f":"3R3K/5k1B/3B4/4P3/4P3/8/8/8 w - -","k":"d8f8","r":"f7e6"},{"id":415,"s":"m2","f":"5R2/5KB1/8/6k1/5R2/5B2/5P2/8 w - -","k":"f4g4","r":"g5f5"},{"id":416,"s":"m2","f":"k1n5/1RKn4/P7/1N6/8/8/8/8 w - -","k":"c7d8","r":"d7c5"},{"id":417,"s":"m2","f":"k3n3/P7/NPK5/1P6/8/8/8/8 w - -","k":"b6b7","r":"a8a7"},{"id":418,"s":"m2","f":"3N4/kpK5/PN6/1P6/8/8/8/8 w - -","k":"b6c8","r":"a7a8"},{"id":420,"s":"m2","f":"8/8/8/8/1pp5/2p5/k1N5/1RK5 w - -","k":"b1a1","r":"a2b3"},{"id":421,"s":"m2","f":"r1k1N3/pR1R4/K7/5n2/8/8/8/8 w - -","k":"b7c7","r":"c8b8"},{"id":422,"s":"m2","f":"8/1N6/R1p5/1k6/1Np5/2K5/8/8 w - -","k":"b7d6","r":"b5c5"},{"id":423,"s":"m2","f":"8/8/8/5N1B/8/4p1pk/4R3/6K1 w - -","k":"e2g2","r":"e3e2"},{"id":424,"s":"m2","f":"8/2p3R1/2R1N2k/8/7p/7K/8/8 w - -","k":"c6c4","r":"c7c6"},{"id":425,"s":"m2","f":"8/7p/7Q/8/4K1kp/8/6P1/5N2 w - -","k":"f1e3","r":"g4g3"},{"id":426,"s":"m2","f":"8/3R4/1p6/1k1p4/3P4/2K5/Q7/8 w - -","k":"a2b3","r":"b5a6"},{"id":427,"s":"m2","f":"k7/B1b5/K1Pp4/3Q4/8/8/8/8 w - -","k":"d5g8","r":"c7b8"},{"id":428,"s":"m2","f":"6KR/4k2P/2Q2p2/5P2/8/8/8/8 w - -","k":"c6c7","r":"e7e8"},{"id":429,"s":"m2","f":"B7/1R3p2/2k2P2/1N6/1K6/8/8/8 w - -","k":"b7c7","r":"c6b6"},{"id":430,"s":"m2","f":"6B1/5Q2/6qp/7k/5P2/7K/8/8 w - -","k":"f7d5","r":"g6g5"},{"id":431,"s":"m2","f":"8/8/5N2/4pkPP/8/6K1/3Q4/8 w - -","k":"d2d3","r":"f5g5"},{"id":432,"s":"m2","f":"8/8/4pQ2/1K1kPN2/8/6N1/8/8 w - -","k":"f6d8","r":"d5e5"},{"id":433,"s":"m2","f":"8/6p1/4p1K1/4k3/4p3/2P5/3Q4/8 w - -","k":"g6g5","r":"g7g6"},{"id":434,"s":"m2","f":"8/7B/6p1/8/1Q2p3/3k4/5P2/3K4 w - -","k":"h7g8","r":"e4e3"},{"id":435,"s":"m2","f":"8/3p4/p2k1K2/8/2QN3n/8/8/8 w - -","k":"d4b3","r":"h4f3"},{"id":436,"s":"m2","f":"8/5p1B/6p1/Q7/2k5/4P3/2K5/8 w - -","k":"h7g8","r":"g6g5"},{"id":437,"s":"m2","f":"1k2K3/1P6/1R6/NN2n3/8/8/8/8 w - -","k":"b6a6","r":"e5d3"},{"id":438,"s":"m2","f":"8/8/7B/3KNkPR/8/8/7P/8 w - -","k":"h5h3","r":"f5f4"},{"id":440,"s":"m2","f":"5B2/6R1/2bN1k2/2N5/5K2/8/8/8 w - -","k":"d6f5","r":"c6d5"},{"id":441,"s":"m2","f":"k1K5/q7/8/2p5/Q1R5/8/8/8 w - -","k":"a4c6","r":"a7b7"},{"id":442,"s":"m2","f":"8/8/8/3p4/3K4/6Q1/6b1/5NkN w - -","k":"f1e3","r":"g1h1"},{"id":443,"s":"m2","f":"8/8/8/4B3/8/5p2/1p3k2/1B1K3Q w - -","k":"h1h2","r":"f2e3"},{"id":444,"s":"m2","f":"8/8/8/8/6K1/6B1/2p3k1/RnR5 w - -","k":"c1c2","r":"b1d2"},{"id":445,"s":"m2","f":"k7/2pN4/K7/R1P5/P7/8/8/8 w - -","k":"a5b5","r":"c7c6"},{"id":446,"s":"m2","f":"8/8/8/8/8/1Q1pN3/8/k2K4 w - -","k":"e3c4","r":"d3d2"},{"id":447,"s":"m2","f":"8/8/5p1Q/8/4P1kP/8/6K1/8 w - -","k":"h6f6","r":"g4h5"},{"id":448,"s":"m2","f":"8/8/8/8/5Q2/7K/6p1/6k1 w - -","k":"f4f3","r":"g1h1"},{"id":449,"s":"m2","f":"5R2/5b2/3P1k2/2K5/4P1Q1/8/8/8 w - -","k":"d6d7","r":"f6e5"},{"id":450,"s":"m2","f":"8/2K2PP1/2P1k3/6Q1/6P1/8/8/8 w - -","k":"g5f5","r":"e6e7"},{"id":454,"s":"m2","f":"3nq2k/1prb2rp/p2P1Qp1/4N3/Pn6/1B5R/1P3PPP/3R2K1 w - -","k":"h3h7","r":"h8h7"},{"id":457,"s":"m2","f":"4N3/3Nbp2/1n2k2p/6nP/2P5/3BKP2/8/2r4q w - -","k":"d3f5","r":"e6f5"},{"id":458,"s":"m2","f":"7r/4Ppn1/5p1r/2q4k/5P1N/8/2B3PK/8 w - -","k":"c2d1","r":"h5h4"},{"id":459,"s":"m2","f":"1b3R2/4k3/n2NP3/1ppPp3/p7/Prn5/8/K7 w - -","k":"f8f7","r":"e7d6"},{"id":460,"s":"m2","f":"7K/4r3/5N1R/6k1/4PN2/4p1r1/8/8 w - -","k":"h6h5","r":"g5f4"},{"id":461,"s":"m2","f":"8/5R2/3N3r/4r1k1/5N2/6K1/8/8 w - -","k":"f7f5","r":"e5f5"},{"id":462,"s":"m2","f":"2r1B3/1p5p/8/p3Qpk1/1bP5/8/P4KPP/2r5 w - -","k":"h2h4","r":"g5g4"},{"id":463,"s":"m2","f":"r2n1r1Q/1p2qk2/3p2p1/p2P4/Pn1BB1P1/8/5P1P/5K2 w - -","k":"e4g6","r":"f7g6"},{"id":464,"s":"m2","f":"r4rk1/1ppn1p2/1b1p1qb1/pP1PpN2/P1B5/B5PQ/5PK1/7R w - -","k":"f5e7","r":"f6e7"},{"id":465,"s":"m2","f":"r4rk1/7R/pp3pp1/4pq2/3n3Q/P7/1PP2PP1/2K4R w - -","k":"h7g7","r":"g8g7"},{"id":466,"s":"m2","f":"r5r1/k4p1p/pR3p2/Pbb1q1n1/2Q5/2P3P1/5P1P/3R2K1 w - -","k":"d1d7","r":"b5d7"},{"id":468,"s":"m2","f":"5rk1/p1n1P2p/1p5p/3pQ2B/3Pq3/8/PP4PP/6K1 w - -","k":"e5h8","r":"g8h8"},{"id":469,"s":"m2","f":"r1bk2nr/p2p1pNp/n2B1p2/1p1NP3/6P1/3P1Q1P/P1P1K3/q5b1 w - -","k":"f3f6","r":"g8f6"},{"id":470,"s":"m2","f":"rn1qkb1r/1p3ppp/p2P1nb1/3QN3/2B5/2N5/PP3PPP/R1B1K2R w - -","k":"d5f7","r":"g6f7"},{"id":471,"s":"m2","f":"rn1qkb1r/ppp1n1pp/8/3bN3/2B5/5Q2/PPP2PPP/RNB1K2R w - -","k":"f3f7","r":"d5f7"},{"id":472,"s":"m2","f":"rn1qkb2/ppp1p2r/8/4NpBp/2BPp3/8/PPP3PP/R2Q2K1 w - -","k":"d1h5","r":"h7h5"},{"id":473,"s":"m2","f":"2r1Rn1k/Qp4pp/p7/5p2/2rP4/1B4P1/P1P1QP1P/6K1 w - -","k":"e2c4","r":"c8e8"},{"id":474,"s":"m2","f":"2Q2rk1/pp2nppp/4p1q1/7n/8/8/PP3PPP/2RR2K1 w - -","k":"c8f8","r":"g8f8"},{"id":475,"s":"m2","f":"2k1r3/Qpnq3p/r4pp1/3p4/R7/BP4P1/P4P1P/2R3K1 w - -","k":"a7a8","r":"a6a8"},{"id":476,"s":"m2","f":"r1b2k1r/ppppq3/5N1p/4P2Q/4PP2/1B6/PP5P/n2K2R1 w - -","k":"h5h6","r":"h8h6"},{"id":477,"s":"m2","f":"2krr3/pp1b3p/2p1pqp1/3p4/3P1B1b/3Q2N1/P1P3PP/1R3R1K w - -","k":"d3a6","r":"b7a6"},{"id":478,"s":"m2","f":"4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w - -","k":"b3b8","r":"d7b8"},{"id":479,"s":"m2","f":"2r1b1k1/4Qr1p/Q2p2pB/3P4/1pp1P3/5R1P/P4PP1/4R1K1 w - -","k":"e7f8","r":"f7f8"},{"id":481,"s":"m2","f":"5Qrk/1p2r2p/p1np3B/4q3/2P5/8/P5PP/5RK1 w - -","k":"f8g8","r":"h8g8"},{"id":482,"s":"m2","f":"2b2r2/2p1R3/Q1Nr1n1k/pPRp1Bp1/3Q2P1/7P/1P3P2/6K1 w - -","k":"d4f6","r":"d6f6"},{"id":483,"s":"m2","f":"8/8/8/pb2q3/2nR4/Pk6/8/KB2Q3 w - -","k":"e1c3","r":"b3c3"},{"id":485,"s":"m2","f":"r2k1b1Q/pppn3p/3p4/1B5n/5pb1/5N2/PPPP1qPP/RNBKR3 w - -","k":"h8f8","r":"d7f8"},{"id":486,"s":"m2","f":"1n4k1/r5np/1p4PB/p1p5/2q3P1/2P4P/8/4QRK1 w - -","k":"e1e8","r":"g7e8"},{"id":488,"s":"m2","f":"2kr1br1/p2b1n1p/3p2q1/2pP1N2/2P1NBP1/P3QP2/1R6/2K5 w - -","k":"e3c5","r":"d6c5"},{"id":492,"s":"m2","f":"rkbb4/1p3R2/pn1N4/4p1qP/8/2Q5/PPP3P1/7K w - -","k":"c3c8","r":"b6c8"},{"id":495,"s":"m2","f":"r1b2brk/p5q1/1pp2N1p/3pPP2/8/8/PPP4P/2Q3RK w - -","k":"c1h6","r":"g7h6"},{"id":496,"s":"m2","f":"6rk/5prp/4qN1Q/8/8/6R1/5PPP/6K1 w - -","k":"h6h7","r":"g7h7"},{"id":497,"s":"m2","f":"2r1k3/3q1nr1/1p2p1N1/pp1pP3/P2P3Q/2P2R2/3B1PP1/6K1 w - -","k":"h4h8","r":"f7h8"},{"id":498,"s":"m2","f":"3r2k1/pp4pp/6N1/4p3/2p5/2Pnp1Pq/PP4QP/3K1R2 w - -","k":"g2d5","r":"d8d5"},{"id":499,"s":"m2","f":"r4nr1/5kpB/5pNp/2qb4/2p5/8/1P1Q1PPP/4R1K1 w - -","k":"d2d5","r":"c5d5"},{"id":500,"s":"m2","f":"1rb1r1k1/2Q1pp1p/p2p2pB/2pP4/1pP2Q2/1P1n4/P4PPP/2R1R1K1 w - -","k":"f4f6","r":"d3f2"},{"id":501,"s":"m2","f":"1B6/3p4/2p2Kp1/P1k3p1/P1p2np1/2P1N1N1/2bP4/8 w - -","k":"d2d4","r":"c4d3"},{"id":503,"s":"m2","f":"7k/p4b1B/1p1p2Qr/2p1R3/2P2q2/8/P5P1/6K1 w - -","k":"e5e8","r":"f7e8"},{"id":504,"s":"m2","f":"r3r1k1/pb5p/1Qp3pB/n3Q3/8/2P5/PP4PP/R3KR2 w - -","k":"f1f8","r":"e8f8"},{"id":506,"s":"m2","f":"5N2/B4n2/KR6/3krNRp/5p2/3P4/8/6nq w - -","k":"b6d6","r":"f7d6"},{"id":507,"s":"m2","f":"5B2/p3r3/NR1p4/3k1B2/bP1p1P2/3K4/8/4r3 w - -","k":"a6c7","r":"e7c7"},{"id":510,"s":"m2","f":"3r4/2N1pp2/R2bpk1K/2n5/4PPB1/2P3n1/8/8 w - -","k":"c7d5","r":"e6d5"},{"id":516,"s":"m2","f":"6k1/6pp/1p4N1/2b4P/6P1/1n3R2/r1r3B1/4K2R w - -","k":"f3f8","r":"c5f8"},{"id":517,"s":"m2","f":"r4r1k/p2n2Rp/3Npp2/P7/1p1bPP2/7q/1P2BP1P/6RK w - -","k":"g7g8","r":"f8g8"},{"id":518,"s":"m2","f":"3qk1r1/R6p/4N3/4n3/8/2P4P/6PK/5R2 w - -","k":"f1f8","r":"g8f8"},{"id":519,"s":"m2","f":"8/n7/4nK1B/3p4/4k3/rN3p2/5pb1/3R4 w - -","k":"d1d4","r":"e6d4"},{"id":520,"s":"m2","f":"8/2p2p2/1b3p2/1P3bp1/2K1k3/3N1R2/5PP1/8 w - -","k":"f3e3","r":"b6e3"},{"id":521,"s":"m2","f":"5k2/2pr4/q1p1RP2/2K1pP2/6R1/1B6/8/8 w - -","k":"e6e8","r":"f8e8"},{"id":522,"s":"m2","f":"2k5/1p1rRp2/pBp2np1/P6q/5P2/7P/3Q2PK/8 w - -","k":"d2d7","r":"f6d7"},{"id":523,"s":"m2","f":"5k2/2p4r/q1p1RP2/1pK1p3/6R1/1B6/8/8 w - -","k":"g4g8","r":"f8g8"},{"id":524,"s":"m2","f":"N1kb2R1/K7/5N2/3bR3/1q6/8/8/8 w - -","k":"g8d8","r":"c8d8"},{"id":528,"s":"m2","f":"8/8/8/3r3q/R2ppN2/2k2b1p/2P2N2/2K5 w - -","k":"f4e2","r":"f3e2"},{"id":529,"s":"m2","f":"Q5qk/4K2p/6Pp/8/4B3/8/8/8 w - -","k":"g6g7","r":"h8g7"},{"id":531,"s":"m2","f":"6nk/1R6/4NnP1/8/8/p7/r6r/1b2K2R w - -","k":"b7h7","r":"f6h7"},{"id":532,"s":"m2","f":"2B5/8/8/4ppp1/3nqk2/2n3RP/4PPP1/6K1 w - -","k":"g3g4","r":"f5g4"},{"id":534,"s":"m2","f":"k7/p1Kppq1b/1p6/3PP3/1P6/2P1Q3/6R1/7r w - -","k":"e3b6","r":"a7b6"},{"id":535,"s":"m2","f":"1r6/rpk2p2/1n5Q/nBp1p3/2P5/Q3N3/8/1K5R w - -","k":"h6b6","r":"c7b6"},{"id":536,"s":"m2","f":"2Q1b3/4k3/1K2B3/3pBp2/2q5/8/8/8 w - -","k":"c8d8","r":"e7d8"},{"id":538,"s":"m2","f":"2rn1k2/R4p1p/6pN/2b3Pq/B4n2/8/5P2/3Q2K1 w - -","k":"d1d8","r":"c8d8"},{"id":539,"s":"m2","f":"3krb2/2p1p3/2p1B3/2K2p2/3N4/1P1P4/1QP4p/6qr w - -","k":"b2a1","r":"f5f4"},{"id":540,"s":"m2","f":"r1bq3r/3n1R1p/1p2p1pk/p3P3/2pP2Q1/2P5/PPB3PP/6K1 w - -","k":"f7h7","r":"h8h7"},{"id":541,"s":"m2","f":"1Rr4n/1R5K/p5p1/1p2B3/pk6/p2B3b/7b/3n4 w - -","k":"b7b5","r":"a6b5"},{"id":543,"s":"m2","f":"6N1/1K1k1B2/pR1p1p2/1R6/1p1n2n1/3r2p1/1p4r1/3qb3 w - -","k":"b6d6","r":"d7d6"},{"id":544,"s":"m2","f":"4nqrk/r5p1/pn1p1pP1/2pPpP2/2P1P2P/1P6/2BBK3/6RR w - -","k":"g1g5","r":"f8e7"},{"id":545,"s":"m2","f":"8/2b3n1/7Q/2k1ppr1/p5p1/2KR2P1/PR6/5q2 w - -","k":"b2b5","r":"c5b5"},{"id":546,"s":"m2","f":"8/6r1/4B3/n1p1p1rb/2p1kbpR/1pR1P3/4NPP1/1K6 w - -","k":"e2g3","r":"f4g3"},{"id":547,"s":"m2","f":"r1r3q1/4R1pp/p1pk4/P7/1n1P4/6b1/1P2QPPP/4R1K1 w - -","k":"e7d7","r":"d6d7"},{"id":548,"s":"m2","f":"rn1q4/pp4p1/3p1kB1/2bP2p1/2PpQ3/6Pb/PP5P/R6K w - -","k":"a1f1","r":"h3f1"},{"id":549,"s":"m2","f":"8/3p1R1r/1p1p4/1q2kp1p/4Nn2/1BP2PR1/8/1K5b w - -","k":"f7f5","r":"e5f5"},{"id":550,"s":"m2","f":"3r4/2kP2pr/p1PN2p1/K5Qp/3N4/6b1/8/3q4 w - -","k":"d6b5","r":"a6b5"},{"id":552,"s":"m2","f":"b5rN/2B5/3p3p/1p6/1n2N1Pk/7p/4B2p/7K w - -","k":"c7d8","r":"g8d8"},{"id":553,"s":"m2","f":"5r2/3p1B2/3K1p2/5P2/6q1/NR1p4/pR1P3P/k7 w - -","k":"b2b1","r":"a2b1q"},{"id":554,"s":"m2","f":"N3k3/p3PN1p/r1r1PK2/1p6/6P1/8/8/8 w - -","k":"f7d6","r":"c6d6"},{"id":555,"s":"m2","f":"N3k3/p3PN1p/2r1PK2/1p6/8/8/2r5/8 w - -","k":"a8c7","r":"c6c7"},{"id":556,"s":"m2","f":"5Qrk/7p/5p2/4q3/3p1N2/7P/6P1/7K w - -","k":"f4g6","r":"h7g6"},{"id":557,"s":"m2","f":"2QR4/6b1/1p4pk/7p/5n1P/4rq2/5P2/5BK1 w - -","k":"d8h8","r":"g7h8"},{"id":558,"s":"m2","f":"2b2k2/4npp1/8/6Q1/8/5qPp/5P1P/2R3K1 w - -","k":"c1c8","r":"e7c8"},{"id":559,"s":"m2","f":"7k/4bp1p/5qpQ/8/8/8/6PP/3R3K w - -","k":"d1d8","r":"e7d8"},{"id":560,"s":"m2","f":"5qrk/2p3rp/1p5R/4Q3/3n3P/p1P1R1P1/P6K/8 w - -","k":"h6h7","r":"h8h7"},{"id":561,"s":"m2","f":"r1b2r1k/ppb1qp1p/2p3pQ/4n3/1PB1N3/P3P3/1B1P2PP/R6K w - -","k":"e4f6","r":"c6c5"},{"id":562,"s":"m2","f":"r2q3k/pppb1Q1p/3p1b1p/8/2B5/8/PPP2PPP/4R1K1 w - -","k":"e1e8","r":"d7e8"},{"id":563,"s":"m2","f":"5rkr/pR3p2/4N2p/6pQ/4P3/1P5P/P1q3PK/8 w - -","k":"h5g6","r":"f7g6"},{"id":564,"s":"m2","f":"r2qk2r/1p1b2bp/p4pp1/4p3/1B2Q3/3B4/PP3PPP/R4RK1 w - -","k":"e4g6","r":"h7g6"},{"id":565,"s":"m2","f":"7k/5Pbp/7p/8/8/8/7K/2B5 w - -","k":"c1b2","r":"h6h5"},{"id":566,"s":"m2","f":"2Q5/7R/2p3pp/2Pb1p1k/3PpP1q/4B2P/8/4n1K1 w - -","k":"h7h6","r":"h5h6"},{"id":569,"s":"m2","f":"8/4R3/1bkpP3/1Np5/2P5/4p3/3r3r/1R2K3 w - -","k":"e7c7","r":"b6c7"},{"id":570,"s":"m2","f":"r3r3/p2b1ppp/2pk4/2Np1n2/3N4/1P6/P2P1PPP/2R1R1K1 w - -","k":"d4b5","r":"c6b5"},{"id":571,"s":"m2","f":"rnbk2r1/pppp1pBp/2q5/8/2B3Q1/8/P5PP/R3R1K1 w - -","k":"g7f6","r":"c6f6"},{"id":572,"s":"m2","f":"r1r4k/p1q2p1p/1p3n2/4RN2/2b3R1/2Q1PP2/6PP/6K1 w - -","k":"e5e8","r":"c8e8"},{"id":573,"s":"m2","f":"Q4b2/5pkp/p4rp1/R7/8/4B1P1/1Q3PKP/8 w - -","k":"e3h6","r":"g7h6"},{"id":574,"s":"m2","f":"4rbR1/5p1k/3p1q1p/1pnP1b2/4p1Q1/2P3RP/2B2PP1/5NK1 w - -","k":"g8h8","r":"h7h8"},{"id":577,"s":"m2","f":"8/pk6/8/p1K1p3/q7/7B/4Q3/8 w - -","k":"e2a6","r":"b7a6"},{"id":578,"s":"m2","f":"r2b1r1k/p2b1p1p/q1p2npN/5NQ1/2p4B/8/1PP1KPPP/7R w - -","k":"g5f6","r":"d8f6"},{"id":579,"s":"m2","f":"2Q3bk/p7/2p2rpK/4N3/8/8/3n4/qN6 w - -","k":"c8f8","r":"a1e5"},{"id":581,"s":"m2","f":"Q7/1pR5/1pnp4/q7/1pb2N2/1PkpP3/3Np3/2K5 w - -","k":"f4d5","r":"c4d5"},{"id":582,"s":"m2","f":"7B/1p6/3bp1q1/5kp1/5rN1/3PR1PK/8/7R w - -","k":"e3e5","r":"d6e5"},{"id":583,"s":"m2","f":"N1R5/8/3p4/3k2p1/1rp1Rn2/5P2/3bB2K/1r6 w - -","k":"a8b6","r":"b4b6"},{"id":585,"s":"m2","f":"4r3/1p2p3/r3R3/Ppk5/1p3pP1/1Pp3q1/6B1/5QK1 w - -","k":"f1b5","r":"c5d4"},{"id":586,"s":"m2","f":"8/3pBB2/p2ppR2/4k1P1/2nR3N/2P1p3/5r1r/1b4K1 w - -","k":"f6f5","r":"b1f5"},{"id":587,"s":"m2","f":"4R3/2R3p1/1p1k1b1r/1Ppp4/2r4q/5Qp1/1P4P1/5NK1 w - -","k":"f3d5","r":"d6d5"},{"id":588,"s":"m2","f":"8/6K1/6Np/1N1P3Q/1P2k1pP/1p2p2b/1Pq5/8 w - -","k":"h5f5","r":"e4f5"},{"id":589,"s":"m2","f":"3r4/2p2pb1/2QP2p1/1p3kPN/1Rb2P2/7q/P4P1N/6K1 w - -","k":"c6d5","r":"c4d5"},{"id":590,"s":"m2","f":"r1b4r/ppkp1B1p/1npb3Q/4N3/3PpB2/8/PPP1KP1P/q7 w - -","k":"h6d6","r":"c7d6"},{"id":593,"s":"m2","f":"r3b3/3nbk2/1p2p1N1/p3B2B/2QP2P1/P7/1P2P1K1/3q4 w - -","k":"c4e6","r":"f7e6"},{"id":595,"s":"m2","f":"n6n/1Kpp3q/8/2pkPp1P/P5Q1/2B3p1/1PP1P1Nb/7r w - -","k":"g4c4","r":"d5c4"},{"id":596,"s":"m2","f":"5r2/4p3/B5p1/4b3/n3P3/3NR1p1/3p2Nn/1K1k4 w - -","k":"d3b2","r":"a4b2"},{"id":597,"s":"m2","f":"6n1/4p3/4R1p1/1pkp2p1/bpN3Q1/1p1p3K/5q2/4n3 w - -","k":"e6c6","r":"c5c6"},{"id":598,"s":"m2","f":"7R/5p2/3p3n/5P1k/7P/1p3P2/5q1p/Q6K w - -","k":"h8h6","r":"h5h6"},{"id":599,"s":"m2","f":"8/4Q2p/4p2b/K6k/B3P3/4P1Pb/1q1P3P/8 w - -","k":"g3g4","r":"h5g4"},{"id":601,"s":"m2","f":"r6r/pp3p2/2q1bknp/2P1pN1Q/4PP1P/8/PP4B1/2R3K1 w - -","k":"h5g5","r":"h6g5"},{"id":602,"s":"m2","f":"1Nn2b2/1R5r/6q1/kpp1Pb2/3p4/BP5P/1K6/3Q4 w - -","k":"a3b4","r":"c5b4"},{"id":603,"s":"m2","f":"8/8/p2pp1Kp/1p1bk3/3R2P1/B3P3/2rN4/8 w - -","k":"d2f3","r":"d5f3"},{"id":604,"s":"m2","f":"2b2K2/2n4B/4k3/1p1NP3/n1r2Q2/8/8/7q w - -","k":"f4f6","r":"e6d5"},{"id":605,"s":"m2","f":"8/6pk/5r2/2pQ3B/7R/5pb1/1q6/6K1 w - -","k":"h5g6","r":"h7g6"},{"id":607,"s":"m2","f":"1nK1R3/5Bpb/3k4/N1b2pB1/3pp3/5r2/8/2n5 w - -","k":"e8e5","r":"f3b3"},{"id":608,"s":"m2","f":"r3r3/2R1p2p/p3kpn1/3N4/3QP3/bP3N1P/P3q1PB/6K1 w - -","k":"d4f6","r":"e7f6"},{"id":609,"s":"m2","f":"1R6/p1p1pB2/1r5Q/3p4/1PkbP1p1/K5P1/3PP3/1q6 w - -","k":"h6c6","r":"d4c5"},{"id":610,"s":"m2","f":"r2q1b1r/1pN1n1pp/p1n3k1/4pb2/2BP4/P7/1PP3PP/2BQ1RK1 w - -","k":"d1g4","r":"f5g4"},{"id":611,"s":"m2","f":"r1b5/pp1nN1rp/3R4/6pk/4P3/6R1/PP4PP/6K1 w - -","k":"d6h6","r":"h5h6"},{"id":613,"s":"m2","f":"5k2/p1rp1ppp/1p6/8/1b6/4B2P/PP2RPP1/2r1R2K w - -","k":"e3c5","r":"c7c5"},{"id":614,"s":"m2","f":"1rk4r/ppp1nQp1/1q6/8/7b/1P3R1P/P4PP1/3R2K1 w - -","k":"f7f8","r":"h8f8"},{"id":615,"s":"m2","f":"2b2r2/1r3k2/1p1p1BR1/p1pP1Pn1/P1P2pP1/1P3pq1/8/4Q2K w - -","k":"g6g7","r":"f7f6"},{"id":616,"s":"m2","f":"3q1Nk1/4bpp1/7p/8/8/8/2Q2PPP/6K1 w - -","k":"c2h7","r":"g8f8"},{"id":617,"s":"m2","f":"r1bq3r/pp1nk2p/n1pNpp2/3pP1p1/3P1N1Q/3B4/PPP2PPP/R3K2R w - -","k":"h4h7","r":"h8h7"},{"id":618,"s":"m2","f":"4r3/2B2p2/7R/1pkp2p1/P1n1Pn1p/2P5/Q1K5/7q w - -","k":"a2c4","r":"c5c4"},{"id":620,"s":"m2","f":"7r/2B1p3/p3n1p1/1k6/Nn4r1/2R1P3/P2N3P/K6B w - -","k":"c3c5","r":"e6c5"},{"id":621,"s":"m2","f":"8/5Q2/1p1b2p1/1Pk5/p1p4p/1b1PP1q1/1R4B1/7K w - -","k":"f7c4","r":"b3c4"},{"id":622,"s":"m2","f":"8/4p3/8/3Rp1q1/4k1Bp/2P4K/br6/6Q1 w - -","k":"d5d4","r":"e5d4"},{"id":623,"s":"m2","f":"5Q2/r2pRp1q/8/1bP2p2/3k4/3P4/3K4/8 w - -","k":"e7e4","r":"f5e4"},{"id":624,"s":"m2","f":"4k3/R6R/8/K1p5/1p1N4/p1n5/5rb1/b7 w - -","k":"d4f3","r":"a3a2"},{"id":627,"s":"m2","f":"3k4/2R1N3/3NP3/nb1P2n1/8/2B1r3/1K6/4q3 w - -","k":"c7c8","r":"d8e7"},{"id":628,"s":"m2","f":"3b2rk/5Qn1/5nR1/8/8/8/8/7K w - -","k":"f7f6","r":"d8f6"},{"id":629,"s":"m2","f":"8/3Nr1b1/1Q5p/p2b2p1/P1k2n2/8/3K4/3N1q2 w - -","k":"d7e5","r":"e7e5"},{"id":631,"s":"m2","f":"2B3q1/2b2p2/7n/3kpn2/1P5Q/2p1B1p1/2P2P2/6K1 w - -","k":"h4e4","r":"d5d6"},{"id":632,"s":"m2","f":"8/2B1p1n1/2p1b3/8/K2kpN2/p3Np2/2Qp1q2/8 w - -","k":"c2c3","r":"d4c3"},{"id":633,"s":"m2","f":"3n4/p7/3k1N2/PbnPp3/q1p5/2K3N1/3P1Q2/8 w - -","k":"f2c5","r":"d6c5"},{"id":634,"s":"m2","f":"2R3nK/3B4/R4B1p/1N1k1b2/Q4q1r/4r3/2Pn4/8 w - -","k":"a4e4","r":"d2e4"},{"id":635,"s":"m2","f":"4Q3/1n2p3/pP2P1N1/P2k2P1/4N2K/1p2p3/2P1Brq1/8 w - -","k":"e8c6","r":"d5d4"},{"id":636,"s":"m2","f":"8/3p1K1p/Q7/2PR4/2brk3/4p1B1/4P3/7q w - -","k":"a6e6","r":"d7e6"},{"id":637,"s":"m2","f":"8/3R4/2k1Pp2/6b1/Kp1P4/4rp2/1qP2Q2/6B1 w - -","k":"f2f3","r":"e3f3"},{"id":638,"s":"m2","f":"4r3/1N3p2/1p2q3/3p1bP1/3k1N1R/PPRP4/rp2QP1B/n3K3 w - -","k":"e2e5","r":"d4e5"},{"id":640,"s":"m2","f":"r4nk1/p4rbR/3q1p2/2pNp3/2B1P1Q1/P6P/1PP3P1/6K1 w - -","k":"g4g7","r":"f7g7"},{"id":642,"s":"m2","f":"2Qrkr2/5p2/5R2/4p3/8/8/8/7K w - -","k":"f6e6","r":"f7e6"},{"id":643,"s":"m2","f":"4Q2r/rb4pk/2n4p/1p4p1/1qn5/8/PPP2PP1/2KR3R w - -","k":"h1h6","r":"g7h6"},{"id":644,"s":"m2","f":"3r4/p1p4p/1pb3pk/4R3/2P3B1/2Q3PP/P2q1P2/6K1 w - -","k":"e5h5","r":"g6h5"},{"id":645,"s":"m2","f":"4n1bk/8/6PK/8/7N/8/8/8 w - -","k":"g6g7","r":"e8g7"},{"id":646,"s":"m2","f":"8/8/5r2/8/1Nb5/p7/4R3/k1K5 w - -","k":"e2a2","r":"c4a2"},{"id":647,"s":"m2","f":"8/8/B5b1/8/3N4/7r/p7/k1K4n w - -","k":"a6d3","r":"h3d3"},{"id":648,"s":"m2","f":"3r1k2/1p2p1b1/p5p1/q2B3R/3B1PP1/8/PPP5/2K4R w - -","k":"h5h8","r":"g7h8"},{"id":649,"s":"m2","f":"3qbn2/3r2k1/1p1r1N1R/p4Pp1/1P6/PBBR4/6P1/6K1 w - -","k":"f6e8","r":"g7h6"},{"id":650,"s":"m2","f":"6Q1/2b5/pp1p4/k7/p7/KR6/3P4/3q4 w - -","k":"b3b5","r":"a6b5"},{"id":651,"s":"m2","f":"2r1r3/1p1Q1p2/p2P2pk/1b2QR2/n7/1N6/PP4PP/1B4K1 w - -","k":"f5h5","r":"g6h5"},{"id":653,"s":"m2","f":"7r/6r1/p2Q4/1k6/8/1P6/6q1/R3K3 w - -","k":"a1a5","r":"b5a5"},{"id":654,"s":"m2","f":"5r1k/6Rp/3p1PpN/4p1b1/4P3/8/8/7K w - -","k":"g7g8","r":"f8g8"},{"id":655,"s":"m2","f":"5nrk/5R1p/7P/p4BN1/Pb4P1/8/8/7K w - -","k":"f7h7","r":"f8h7"},{"id":656,"s":"m2","f":"2R5/1Q6/8/5q2/2nk4/3p3p/3B1Pr1/K7 w - -","k":"d2c3","r":"d4c3"},{"id":657,"s":"m2","f":"5rkr/2Q2p1p/p4Rn1/b2B2Q1/1p2P3/2PP4/PP4PP/7K w - -","k":"f6g6","r":"h7g6"},{"id":658,"s":"m2","f":"r1b4R/ppp2rk1/2Q1p1N1/n3PpB1/3P4/n1PB4/P3QPP1/R3K3 w - -","k":"g5h6","r":"g7g6"},{"id":661,"s":"m2","f":"3r1rb1/p6k/1Q1Np1pp/3nQ3/8/3R1N2/PP3PPP/2R3K1 w - -","k":"f3g5","r":"h6g5"},{"id":662,"s":"m2","f":"r2Q1r1k/6pp/8/8/2B4R/8/1P4PP/3Q3K w - -","k":"h4h7","r":"h8h7"},{"id":663,"s":"m2","f":"1r3r1k/7p/2pp1Pp1/Q3P3/p3P3/1BP2P2/P1P1N3/2KR3R w - -","k":"h1h7","r":"h8h7"},{"id":665,"s":"m2","f":"rk2r3/ppp1np1p/4B3/2N5/3Q2bq/3P4/PPP5/5RK1 w - -","k":"c5a6","r":"b7a6"},{"id":666,"s":"m2","f":"4rk1N/4q1pp/5p2/8/2B5/8/5PP1/5K1R w - -","k":"h8g6","r":"h7g6"},{"id":667,"s":"m2","f":"7k/3b2p1/p6p/1pRpR3/1P1P4/6Pq/1r5P/1B4K1 w - -","k":"c5c8","r":"d7c8"},{"id":669,"s":"m2","f":"8/4N1p1/3p1rr1/3R2b1/5kp1/3p2p1/3K2B1/8 w - -","k":"d5f5","r":"f6f5"},{"id":670,"s":"m2","f":"4r1kr/3N1p2/5p2/1p4Bp/2q3Q1/8/5PPP/6K1 w - -","k":"g5h6","r":"g8h7"},{"id":671,"s":"m2","f":"r1r1n1k1/4RRp1/1Bp3Q1/3p4/2P4p/1P4PP/Pq4B1/7K w - -","k":"f7f8","r":"g8f8"},{"id":672,"s":"m2","f":"5rk1/1p6/p1b1rPp1/2p5/2P1p2R/1P2P2P/PBQ3P1/5RK1 w - -","k":"f6f7","r":"f8f7"},{"id":674,"s":"m2","f":"2b1B3/1nBr4/1Q1P2N1/2pk1P2/K2p4/2q5/8/8 w - -","k":"b6c6","r":"d5c4"},{"id":675,"s":"m2","f":"8/1p1B1b2/Q3pP2/n1b1p3/4k1K1/r2R4/4P3/5q2 w - -","k":"a6b7","r":"a5b7"},{"id":676,"s":"m2","f":"6q1/2pp1p2/2n5/1Q3NPK/4k3/1B2npBb/1P6/7r w - -","k":"b5d5","r":"e3d5"},{"id":677,"s":"m2","f":"K7/2N1p1q1/1pP1Qn2/1Pk3N1/2p3n1/P1p1p1B1/2P3b1/3r4 w - -","k":"e6e3","r":"g4e3"},{"id":678,"s":"m2","f":"6q1/1p3p2/3N4/1Q4PK/3n1k2/1B2np1b/1P3B2/7r w - -","k":"b5e5","r":"f4e5"},{"id":679,"s":"m2","f":"r2r1b1k/1p3pp1/p3pN1p/Qb2P1Q1/8/3B2R1/PP4PP/3R2K1 w - -","k":"g5h6","r":"g7h6"},{"id":680,"s":"m2","f":"2b2r2/2n3b1/7N/5R2/2P1k2B/5NP1/1P2K3/8 w - -","k":"h4f6","r":"f8f6"},{"id":681,"s":"m2","f":"3qn1kr/pp3p1p/7B/3N4/8/8/1P4PP/4R1K1 w - -","k":"e1e8","r":"d8e8"},{"id":682,"s":"m2","f":"3B4/8/8/8/4N1r1/6bk/8/6RK w - -","k":"g1g3","r":"g4g3"},{"id":683,"s":"m2","f":"8/8/8/3N4/3P4/2r1B3/K2R4/2kn4 w - -","k":"d2c2","r":"c1c2"},{"id":684,"s":"m2","f":"3r4/R2Nn3/2k1B3/1rP5/3K4/8/8/8 w - -","k":"e6d5","r":"e7d5"},{"id":685,"s":"m2","f":"3r1k2/rq2Rp2/8/7N/2n5/B7/1P6/K7 w - -","k":"e7e8","r":"f8e8"},{"id":686,"s":"m2","f":"1rk4r/3b1pb1/p2p2p1/BppNpn1p/2PnN2P/3P2P1/PP2PPB1/R3K2R w - -","k":"e4d6","r":"f5d6"},{"id":687,"s":"m2","f":"k2br3/p1R1n3/N7/1K6/2B5/8/8/8 w - -","k":"c7c8","r":"e7c8"},{"id":688,"s":"m2","f":"r1bq1r1k/ppppNp1p/6pQ/1n2R3/8/8/PPPP1PPP/R1B3K1 w - -","k":"e5h5","r":"g6h5"},{"id":689,"s":"m2","f":"3r1r1k/4N1pp/8/4PR1R/6PK/8/8/8 w - -","k":"h5h7","r":"h8h7"},{"id":690,"s":"m2","f":"2k5/2r2Q2/pp2PNp1/3R1p2/2p1BP2/4n2P/7K/5q2 w - -","k":"d5d8","r":"c8d8"},{"id":691,"s":"m2","f":"r5kr/pppN2p1/1bn1p2p/1Q1N2BQ/3p4/8/PPP2PPP/R5K1 w - -","k":"d5f6","r":"g7f6"},{"id":693,"s":"m2","f":"6k1/p3n1r1/6nR/1p1qPpNQ/3p1P2/2pP4/rPPB1K2/6R1 w - -","k":"h6h8","r":"g6h8"},{"id":694,"s":"m2","f":"2b1kr2/p1p3Qp/2p1p1p1/br2N3/4q3/p7/P4PPP/3R1RK1 w - -","k":"d1d8","r":"e8d8"},{"id":696,"s":"m2","f":"2QB4/k7/p1p1r3/3q4/KP6/8/8/8 w - -","k":"d8b6","r":"a7b6"},{"id":697,"s":"m2","f":"Q7/R7/1p6/1kr5/8/KP6/5p1q/8 w - -","k":"a7a5","r":"b6a5"},{"id":698,"s":"m2","f":"8/6p1/2R5/3nkn2/p6R/3pPp2/K7/8 w - -","k":"h4e4","r":"e5e4"},{"id":701,"s":"m2","f":"8/1pn2p2/1QpkrB2/R5K1/1P6/6P1/2r4q/8 w - -","k":"a5d5","r":"c7d5"},{"id":702,"s":"m2","f":"2rk1b1r/5Rp1/1pBP1n1p/2p5/2N5/1P4P1/5P1P/4R1K1 w - -","k":"e1e8","r":"f6e8"},{"id":704,"s":"m2","f":"8/5K2/1PQ5/1bp1pkb1/5p2/5R2/4P3/4q3 w - -","k":"f3f4","r":"g5f4"},{"id":706,"s":"m2","f":"2kr3r/RR5p/np5n/3p4/3p1B2/5P2/5P1P/7K w - -","k":"b7b8","r":"a6b8"},{"id":707,"s":"m2","f":"2B5/3Q1R2/1p5q/4k3/3p4/4p1r1/5n2/Kn6 w - -","k":"f7f4","r":"d4d3"},{"id":709,"s":"m2","f":"2r5/5KPk/4NR1p/2b5/8/8/3B1p2/7r w - -","k":"f6h6","r":"h1h6"},{"id":710,"s":"m2","f":"1n6/3r4/1Knb2B1/1b6/1pk1P3/1NpR4/2P5/8 w - -","k":"d3d4","r":"c6d4"},{"id":711,"s":"m2","f":"8/4Q3/1p2p1pk/p5Nq/3Pp3/1P4P1/P1r2PK1/8 w - -","k":"e7f8","r":"h6g5"},{"id":713,"s":"m2","f":"2br4/4bpk1/p4N1p/2P1pQ2/1Q2P3/1N6/P5PP/6K1 w - -","k":"f5h7","r":"g7f6"},{"id":714,"s":"m2","f":"6r1/R7/1np5/2R2Q2/1k5p/pp5r/bp5p/q5nK w - -","k":"f5f4","r":"b4c5"},{"id":716,"s":"m2","f":"6n1/1K1Np1b1/5pp1/3k4/3pR3/Q2r2PB/2pq1P2/8 w - -","k":"a3c5","r":"d5e4"},{"id":718,"s":"m2","f":"4b3/4kPb1/4B3/3K4/8/8/8/4B3 w - -","k":"f7f8q","r":"e7d8"},{"id":719,"s":"m2","f":"6R1/4nB1k/7p/5P1Q/8/5b2/7K/5q2 w - -","k":"h5g6","r":"e7g6"},{"id":721,"s":"m2","f":"5r2/1p2Bpk1/4pNp1/4P1Qp/4pP2/8/4q3/6K1 w - -","k":"g5h6","r":"g7h6"},{"id":722,"s":"m2","f":"2BnNb2/p4p1q/p1k2Pp1/P5Q1/P1pP4/2p3p1/2P2n2/3R2K1 w - -","k":"g5c5","r":"f8c5"},{"id":723,"s":"m2","f":"1kr5/1pp2rbb/8/1P3p1q/R1Qp2p1/3P2P1/1RKBP1B1/8 w - -","k":"c4c6","r":"b7b6"},{"id":724,"s":"m2","f":"2B1Nb2/p4p1r/p1k1nPp1/P5Qp/P1pP4/2p3pq/2P5/3R2Kn w - -","k":"g5d5","r":"c6d5"},{"id":725,"s":"m2","f":"3qr3/6N1/5Bb1/7p/3Ppk1K/4R3/5PpN/1Q5r w - -","k":"b1b8","r":"d8b8"},{"id":726,"s":"m2","f":"4nr2/3b1k2/7K/4n1B1/3QB1r1/8/8/8 w - -","k":"d4d7","r":"e5d7"},{"id":728,"s":"m2","f":"8/7Q/8/4K3/R7/N1n5/1p1q1P2/k7 w - -","k":"h7b1","r":"c3b1"},{"id":729,"s":"m2","f":"r2RNknQ/1p1bbrpR/p1p1p3/2P1qp2/8/P3P3/1P3PP1/4K3 w - -","k":"h8g8","r":"f8g8"},{"id":730,"s":"m2","f":"2K5/1R1R4/2k1r3/r6Q/b1P5/B3q1b1/6p1/8 w - -","k":"h5d5","r":"a5d5"},{"id":733,"s":"m2","f":"r2r1kn1/ppp1qppQ/8/8/5P2/8/PPP4R/2K4R w - -","k":"h7g8","r":"f8g8"},{"id":735,"s":"m2","f":"2bb4/3kP3/3P1nB1/2K5/8/8/8/8 w - -","k":"e7e8q","r":"f6e8"},{"id":736,"s":"m2","f":"8/5Pk1/4K3/7Q/8/8/8/6q1 w - -","k":"f7f8q","r":"g7f8"},{"id":737,"s":"m2","f":"3B3K/q1p5/B1N1p3/2r2k1p/5p2/7P/2b3Q1/2b5 w - -","k":"g2c2","r":"c5c2"},{"id":738,"s":"m2","f":"1Nb5/3Q4/3p4/r1p5/nkn5/pr5R/4p2q/2K5 w - -","k":"d7b5","r":"a5b5"},{"id":739,"s":"m2","f":"r1q3rk/pb2Q1bn/1p2NnB1/2p5/3P4/7R/PPP2PPP/R5K1 w - -","k":"e7f6","r":"c5c4"},{"id":742,"s":"m2","f":"5rk1/q2bb2p/1p3nB1/3pB1NQ/8/2P5/5rPP/5RK1 w - -","k":"h5h7","r":"f6h7"},{"id":743,"s":"m2","f":"B7/Q1p5/3R4/1p1p4/2kp4/p4K2/r1b4q/4B2n w - -","k":"a7c5","r":"c4c5"},{"id":744,"s":"m2","f":"k1n1b3/pp1n4/N3B3/KQ6/3br3/8/8/8 w - -","k":"b5b7","r":"a8b7"},{"id":746,"s":"m2","f":"1B6/3r3r/1q4B1/5Rb1/p2pk2p/1n1b4/5K2/8 w - -","k":"f5e5","r":"e4f4"},{"id":747,"s":"m2","f":"k7/pnK2p1p/pp1RpPpP/R3P1P1/8/8/8/8 w - -","k":"d6b6","r":"b7a5"},{"id":748,"s":"m2","f":"1bk5/1R6/1K6/3R4/4r3/8/5r2/8 w - -","k":"b7b8","r":"c8b8"},{"id":749,"s":"m2","f":"6R1/1b6/5K2/1p5k/7r/8/6P1/8 w - -","k":"g2g4","r":"h4g4"},{"id":751,"s":"m2","f":"6k1/5rP1/2p1Rn1K/3p4/3P4/2PB4/8/8 w - -","k":"e6e8","r":"f6e8"},{"id":752,"s":"m2","f":"1k1B3r/1p3p2/4b1pP/Q3P3/P2p1p2/1q6/2R2P1P/2K5 w - -","k":"c2c8","r":"b8c8"},{"id":753,"s":"m2","f":"3r2k1/p5p1/1b3qQ1/8/4B3/1P3PP1/P2r1PK1/7R w - -","k":"h1h8","r":"g8h8"},{"id":754,"s":"m2","f":"1k2r3/1P3p2/1QP3pp/nb2q3/1p6/2p5/3p3b/K5Br w - -","k":"c6c7","r":"e5c7"},{"id":757,"s":"m2","f":"5b1k/6Rn/3p4/4BB2/7r/7P/3r4/7K w - -","k":"g7g8","r":"h8g8"},{"id":758,"s":"m2","f":"7B/6R1/1r5k/1r1p1R2/p5Pp/P1P3n1/1P4P1/6K1 w - -","k":"f5h5","r":"g3h5"},{"id":759,"s":"m2","f":"1r6/6R1/7p/1pp1r1pk/2P1PR2/3P2P1/2P3K1/8 w - -","k":"f4h4","r":"g5h4"},{"id":760,"s":"m2","f":"5r2/2b5/4p1n1/1p1qN2k/R7/4B1P1/8/4K3 w - -","k":"a4h4","r":"g6h4"},{"id":762,"s":"m2","f":"1q2nR2/4N1kp/3pP1rr/1ppB4/8/7P/1P3PP1/4R1K1 w - -","k":"e7f5","r":"g7f8"},{"id":765,"s":"m2","f":"2r3r1/pR2p1b1/3p1kpp/3Qn3/2P1Pp1P/8/q3BPP1/3R2K1 w - -","k":"d5d6","r":"e7e6"},{"id":767,"s":"m2","f":"4R3/ppQ5/knp5/3N4/2P5/6r1/7q/5K2 w - -","k":"c7b6","r":"a7b6"},{"id":768,"s":"m2","f":"2b2K2/1p6/8/3Ppk1P/1Q4nP/3pR1p1/3n4/q7 w - -","k":"b4e4","r":"d2e4"},{"id":769,"s":"m2","f":"r6r/1b2pNk1/p2p2n1/2pP1RQ1/2pb4/P1q5/2B3PP/5R1K w - -","k":"g5g6","r":"g7f8"},{"id":770,"s":"m2","f":"r2qnrkn/p3bppp/8/5N2/3Q4/8/PP3PPP/R5K1 w - -","k":"d4g7","r":"e8g7"},{"id":771,"s":"m2","f":"rnbkn2r/pppp1Qpp/5b2/3NN3/3Pp3/8/PPP1KP1P/R1B4q w - -","k":"f7e7","r":"f6e7"},{"id":773,"s":"m2","f":"3q1r1k/p5b1/bp1rBp1N/3P1QpP/2n5/4B3/P2R1PP1/2R3K1 w - -","k":"e6g8","r":"g7h6"},{"id":774,"s":"m2","f":"8/7R/k1b1B3/p1P5/pP1K4/P5r1/5p2/8 w - -","k":"b4b5","r":"c6b5"},{"id":776,"s":"m2","f":"8/1qpprnBp/1nb2R2/4k2p/7N/3Q1P2/5rBP/7K w - -","k":"f6e6","r":"e5e6"},{"id":777,"s":"m2","f":"6br/3p2kp/2n2pp1/R6P/1BB5/5PK1/8/8 w - -","k":"h5h6","r":"g7h6"},{"id":779,"s":"m2","f":"8/8/7R/rpkpn3/p1p4B/3P1P2/1KP1P3/8 w - -","k":"d3d4","r":"c5d4"},{"id":780,"s":"m2","f":"4r3/1p4B1/p1n1q1p1/P5kp/6P1/4PP2/1P4K1/7Q w - -","k":"f3f4","r":"g5g4"},{"id":782,"s":"m2","f":"6br/5p1k/1R5P/5P1K/8/8/8/8 w - -","k":"b6g6","r":"f7f6"},{"id":783,"s":"m2","f":"2NK4/5b1p/2p1p3/P1k1p1P1/1pPpP2p/1P1P3r/8/2R4q w - -","k":"c8d6","r":"h1c1"},{"id":784,"s":"m2","f":"4rk2/4b1RK/6P1/3b4/8/8/8/8 w - -","k":"g7f7","r":"d5f7"},{"id":785,"s":"m2","f":"7q/5Kbk/6R1/3p2P1/5P2/8/1P6/8 w - -","k":"g6h6","r":"g7h6"},{"id":786,"s":"m2","f":"3b4/4p3/p1K4p/kp6/3R4/PP6/8/6q1 w - -","k":"d4a4","r":"b5a4"},{"id":787,"s":"m2","f":"8/8/5qpb/3K1k2/1R4pP/4P3/8/8 w - -","k":"b4f4","r":"h6f4"},{"id":789,"s":"m2","f":"R6R/1r3pp1/6kp/3pPp2/4q1P1/1r5P/1P1Q3K/8 w - -","k":"d2h6","r":"g7h6"},{"id":790,"s":"m2","f":"5rk1/RR4pp/6r1/7q/1Q5P/6P1/7K/8 w - -","k":"b4f8","r":"g8f8"},{"id":791,"s":"m2","f":"2R4K/p2N3p/4Qp2/3p3r/q2knNpb/1b2pp2/2B2n2/1r6 w - -","k":"e6b6","r":"a7b6"},{"id":792,"s":"m2","f":"r1n2N1K/3p3R/2pp1pP1/1nbbkp2/8/2NQBp1P/3P4/q7 w - -","k":"d3f5","r":"e5f5"},{"id":794,"s":"m2","f":"1rq5/2p1K3/8/Q1p1p3/2Bk1B2/PP2ppP1/2pp2r1/8 w - -","k":"a5c3","r":"d4c3"},{"id":795,"s":"m2","f":"1bq5/4K3/2p5/Q1p1p3/2Bk1B2/PPp1ppP1/2pN2b1/8 w - -","k":"a5c5","r":"d4c5"},{"id":797,"s":"m2","f":"2k1n3/4Q3/P1b1P3/1r1Nn3/1P6/3q3B/8/4K3 w - -","k":"e7d8","r":"c8d8"},{"id":798,"s":"m2","f":"2Q2bq1/3Kp1p1/4p2p/5p2/2pk4/P1N3P1/p3P2n/1b2B3 w - -","k":"c8c5","r":"d4c5"},{"id":799,"s":"m2","f":"r4rk1/1p4p1/6Q1/7B/3n4/2Q3P1/2P2PK1/7R w - -","k":"g6h7","r":"g8h7"},{"id":801,"s":"m2","f":"r4Br1/2b5/4k3/6P1/2n1NP2/Q1P5/3Q4/1K5B w - -","k":"d2d5","r":"e6d5"},{"id":802,"s":"m2","f":"2r4k/5q1n/2bp1P1R/p7/3B4/1P1Q2N1/1PP3rP/5K2 w - -","k":"d3h7","r":"f7h7"},{"id":803,"s":"m2","f":"r1b1n1rk/pp1nbQ1p/4N1pB/Q7/4p2R/4P3/PP3PPP/1K5R w - -","k":"f7h7","r":"h8h7"},{"id":805,"s":"m2","f":"r1b3nr/ppqk1Bbp/2pp4/4P1B1/3n4/3P4/PPP2QPP/R4RK1 w - -","k":"f2f5","r":"d4f5"},{"id":807,"s":"m2","f":"4r1k1/1p3pp1/p1b3q1/5N2/1Q2P3/2P5/PP3P2/1K5R w - -","k":"b4f8","r":"g8f8"},{"id":810,"s":"m2","f":"1q1rb2k/5rpp/p2p1N2/2p1p1Q1/2PnP3/1P4R1/P6P/1R3B1K w - -","k":"g5g6","r":"h7g6"},{"id":811,"s":"m2","f":"5rk1/pQ3ppp/8/2P1p3/5nP1/QB5P/P4P2/3RKRn1 w - -","k":"b7f7","r":"f8f7"},{"id":813,"s":"m2","f":"3q2rk/4R3/3pQp1r/3P2p1/pp3nP1/3B3P/PP6/4R1K1 w - -","k":"e6f6","r":"h6f6"},{"id":815,"s":"m2","f":"6r1/4Qn2/2q1p1pp/7k/4nPpP/2P5/P3N3/2K4R w - -","k":"e7g5","r":"e4g5"},{"id":816,"s":"m2","f":"5r1k/4Nbb1/6pp/6N1/8/2Q5/Q2B4/6K1 w - -","k":"c3g7","r":"h8g7"},{"id":818,"s":"m2","f":"3r4/1prk1npp/1p1bp3/3p3B/PP1P3B/8/Q4PPP/4Q1K1 w - -","k":"e1e6","r":"d7e6"},{"id":820,"s":"m2","f":"rn5r/pp1b2b1/1q1p3p/3nk1p1/3p4/3Q2P1/PPPpNR2/4R1K1 w - -","k":"d3e4","r":"e5e4"},{"id":821,"s":"m2","f":"3N4/4n2r/6nq/1pk5/1p2PP2/3P4/3K4/Q7 w - -","k":"a1d4","r":"c5d4"},{"id":822,"s":"m2","f":"Qqk1N3/3pK3/P2P4/8/1r6/8/8/8 w - -","k":"a8c6","r":"d7c6"},{"id":823,"s":"m2","f":"8/4qNp1/p7/5p2/2K1kn2/4b3/6P1/Q7 w - -","k":"a1e5","r":"e7e5"},{"id":824,"s":"m2","f":"2K5/1R1R4/2k1r3/r6Q/2P5/B3q1b1/6b1/8 w - -","k":"h5b5","r":"a5b5"},{"id":826,"s":"m2","f":"1N6/r1n5/b3rq2/k3N3/p7/2p5/4Q1P1/1R4RK w - -","k":"e2a6","r":"c7a6"},{"id":827,"s":"m2","f":"4Nq2/2Q3bp/4p3/RB2pkPP/8/3P1n1P/4r3/2B4K w - -","k":"c7f7","r":"f8f7"},{"id":829,"s":"m2","f":"5R2/1p1n4/1Qp1N1pr/4p3/2P1kb2/1Pr3p1/4Pn2/5NK1 w - -","k":"b6e3","r":"c3e3"},{"id":830,"s":"m2","f":"r1k2b1r/1ppb1Np1/p4p1p/5q2/8/1P6/PBP3P1/3RR1K1 w - -","k":"e1e8","r":"d7e8"},{"id":831,"s":"m2","f":"5Q2/7p/2pp1Bb1/4NnP1/1b2p1Bk/4P3/QpP2P2/3K4 w - -","k":"f8h6","r":"f5h6"},{"id":832,"s":"m2","f":"2q1B2b/Kpp4r/3Qp1bp/6N1/8/4B3/2pPk1P1/3R4 w - -","k":"d6d3","r":"g6d3"},{"id":835,"s":"m2","f":"rn2r1k1/2n3pp/2p3p1/p5P1/3pPN1Q/Q2P3B/1pP5/1K3R1R w - -","k":"h4h7","r":"g8h7"},{"id":836,"s":"m2","f":"5R2/bp4pk/2n3p1/Q7/7P/6PK/3Q4/5R2 w - -","k":"d2h6","r":"g7h6"},{"id":838,"s":"m2","f":"8/p7/6b1/6k1/1Q1N2P1/4P2P/7K/4Q3 w - -","k":"e1h4","r":"g5h4"},{"id":839,"s":"m2","f":"4q3/K1b2n2/2k5/p1nb1N2/2Q5/PP5P/8/8 w - -","k":"c4b5","r":"c6b5"},{"id":840,"s":"m2","f":"r3qrk1/pp3pb1/2pn3R/4P2Q/8/2pB3P/PPP3P1/R5K1 w - -","k":"h6h8","r":"g7h8"},{"id":841,"s":"m2","f":"2r2k1n/5pRp/p4Q2/8/2b1r3/1NB5/qPP3PP/5RK1 w - -","k":"g7g8","r":"f8g8"},{"id":843,"s":"m2","f":"4rr2/2q1n1R1/p3kp2/3p4/B1ppN1P1/6B1/bp6/3K3Q w - -","k":"e4c5","r":"c7c5"},{"id":844,"s":"m2","f":"2k2r1r/3R1Q2/2P5/3Pb3/8/7P/2Q3P1/7K w - -","k":"d7d8","r":"c8d8"},{"id":845,"s":"m2","f":"6br/5p1k/5Kpp/5B1R/6p1/8/8/8 w - -","k":"f5g4","r":"g6h5"},{"id":846,"s":"m2","f":"4q1N1/1b1n2n1/N2B1p2/3p1Rb1/p2pkpP1/4P2p/K3PP2/8 w - -","k":"g8f6","r":"d7f6"},{"id":847,"s":"m2","f":"5K2/8/3N4/2r5/1p2RN1p/1rk4P/2p5/2B3b1 w - -","k":"e4c4","r":"c5c4"},{"id":848,"s":"m2","f":"5K2/8/3N4/2PR4/1p3N1p/1rk1r2P/2p5/2B3b1 w - -","k":"d5d3","r":"e3d3"},{"id":849,"s":"m2","f":"4K3/8/p7/1k1B4/N2Q4/8/1p6/rn3q2 w - -","k":"d5c6","r":"b5c6"},{"id":851,"s":"m2","f":"4N3/3b4/1pp2K2/1qk5/2p2p2/2Q5/1P6/8 w - -","k":"b2b4","r":"b5b4"},{"id":853,"s":"m2","f":"6k1/3q1p2/4N1pb/2QP1r2/4p3/6P1/3r1PKR/7R w - -","k":"c5f8","r":"h6f8"},{"id":856,"s":"m2","f":"2r2Nrk/1pQn2b1/p2p1n2/P1pP1Q1p/2P2P2/4B2P/1P4PK/4RR2 w - -","k":"f5h7","r":"f6h7"},{"id":857,"s":"m2","f":"6nk/6pp/6q1/6NQ/8/8/6PP/6K1 w - -","k":"h5h7","r":"g6h7"},{"id":858,"s":"m2","f":"3R1r1k/p1p3bp/1p4p1/3Q1q2/2B2r2/8/PPP3PP/7K w - -","k":"d5g8","r":"f8g8"},{"id":860,"s":"m2","f":"N1Q5/6q1/3p4/1n1kp3/1p6/4Bb2/2K5/8 w - -","k":"c8c4","r":"d5c4"},{"id":861,"s":"m2","f":"2r5/1N1Q4/ppr3p1/Pkb2bR1/8/BP6/Q1NP3p/2K5 w - -","k":"d7d3","r":"f5d3"},{"id":862,"s":"m2","f":"nr1Nk3/2p1B3/1pp1B3/4nb2/4R3/6q1/8/3Q1K2 w - -","k":"d1d7","r":"e5d7"},{"id":865,"s":"m2","f":"2b1n1N1/3r4/4p3/2N4p/1pP2k1p/1K3P2/3pP3/1Bq3Q1 w - -","k":"g1g5","r":"f4g5"},{"id":866,"s":"m2","f":"8/4pK2/4p2p/3rp2k/4N3/2R5/4n3/2Qq4 w - -","k":"c1h6","r":"h5g4"},{"id":867,"s":"m2","f":"6r1/1R2B2k/Qpp3p1/5p2/7K/8/8/2Q5 w - -","k":"c1h6","r":"h7h6"},{"id":868,"s":"m2","f":"2r1b1rk/1p4np/p2ppR1Q/q5Pp/P3P3/2N1B3/1PP4P/R5K1 w - -","k":"h6h7","r":"h8h7"},{"id":869,"s":"m2","f":"6nk/7p/2b3P1/5qn1/8/8/6RQ/7K w - -","k":"h2h7","r":"g5h7"},{"id":871,"s":"m2","f":"6rb/p2KQpkr/P1p2n1p/R1B4P/1p3p2/1P3Pp1/6q1/8 w - -","k":"e7f6","r":"g7f6"},{"id":872,"s":"m2","f":"rr2k3/pppq1p2/1b1pNBnQ/1b2p1N1/4P3/2PP4/PP3PPP/R4RK1 w - -","k":"h6f8","r":"g6f8"},{"id":873,"s":"m2","f":"r1b3n1/ppp3Rr/5q1p/4p2k/2BBp1pn/2N3P1/PPP3K1/R6Q w - -","k":"h1h4","r":"f6h4"},{"id":874,"s":"m2","f":"2r1nr1k/pp1q1p1p/3bpp2/5P2/1P1Q4/P3P3/1BP2P1P/R3K1R1 w - -","k":"d4f6","r":"e8f6"},{"id":875,"s":"m2","f":"1B5b/4pK1p/bk6/p5Qp/Pp1p4/1P1qp3/8/6nB w - -","k":"g5a5","r":"b6a5"},{"id":877,"s":"m2","f":"rn3br1/k4q1p/p1p2p2/P7/Q1bN2p1/2P3P1/5P1P/1R1R2K1 w - -","k":"a4c6","r":"g8g5"},{"id":878,"s":"m2","f":"5k2/4qrbQ/5rRR/8/8/8/8/7K w - -","k":"h7h8","r":"g7h8"},{"id":879,"s":"m2","f":"k5r1/ppKN4/8/PP6/R7/8/6p1/8 w - -","k":"d7b6","r":"a7b6"},{"id":881,"s":"m2","f":"r2q1b1r/6pk/6Rp/7P/6Q1/8/8/2B3K1 w - -","k":"g6h6","r":"g7h6"},{"id":882,"s":"m2","f":"8/2Q5/2n1qkp1/p6p/1pPpP1P1/1P1N1K2/P7/8 w - -","k":"g4g5","r":"f6g5"},{"id":883,"s":"m2","f":"3qnrnk/5p2/3p1b1B/p2P1B2/1rp1Pp2/2N4R/1PP3PP/R6K w - -","k":"h6g7","r":"h8g7"},{"id":884,"s":"m2","f":"r1b3k1/1pn1R2r/p4Q1p/6pP/1Bp3P1/8/PPq2P2/6K1 w - -","k":"e7e8","r":"c7e8"},{"id":888,"s":"m2","f":"2bkq2r/1r1n4/1PQ4p/p2NpP2/3P4/8/PP4PP/R1B2RK1 w - -","k":"c6c7","r":"b7c7"},{"id":890,"s":"m2","f":"r7/8/8/8/8/5bNr/5K1k/R7 w - -","k":"a1h1","r":"f3h1"},{"id":891,"s":"m2","f":"rnb3nr/ppp3pp/3p4/4Q3/k3P3/N1PqB3/PP6/R6K w - -","k":"b2b3","r":"a4a3"},{"id":892,"s":"m2","f":"8/8/4pq2/2K1kpp1/4p3/5P2/8/2B5 w - -","k":"f3f4","r":"g5f4"},{"id":893,"s":"m2","f":"8/2pn1ppp/3p3k/1Q5n/5b1P/1P5K/2BB2N1/6q1 w - -","k":"b5g5","r":"f4g5"},{"id":894,"s":"m2","f":"6R1/1p3p1p/5p1k/1Q5n/2P4P/1P3P2/6PK/3q4 w - -","k":"b5g5","r":"f6g5"},{"id":895,"s":"m2","f":"rnbk3r/pppp1BRp/8/8/4n3/5N1q/PB1QKP1P/R7 w - -","k":"d2g5","r":"e4g5"},{"id":898,"s":"m2","f":"5R2/6pk/7p/7P/8/8/1rqr1RQ1/7K w - -","k":"g2g7","r":"h7g7"},{"id":900,"s":"m2","f":"4R1rk/2p2r1p/p2Q1P1Q/2p4N/7P/2P5/P5P1/7K w - -","k":"h6g7","r":"f7g7"},{"id":903,"s":"m2","f":"bk6/p1b5/Qn1N4/2K1N3/r7/8/8/8 w - -","k":"a6c8","r":"b6c8"},{"id":906,"s":"m2","f":"rn6/1k1p4/1B6/2Q5/2N5/n7/3b4/7K w - -","k":"c5c8","r":"b7c8"},{"id":908,"s":"m2","f":"1qk5/1N1p4/1K1Pr3/8/Q2Rn3/8/8/8 w - -","k":"a4c6","r":"d7c6"},{"id":909,"s":"m2","f":"k7/p1K5/1n1P4/3bq3/Q3B3/8/8/8 w - -","k":"a4c6","r":"d5c6"},{"id":910,"s":"m2","f":"kn1R1N2/p1r1p3/1p3p2/8/Q3PBp1/P1N1PnP1/1P3Q2/7K w - -","k":"a4c6","r":"c7b7"},{"id":911,"s":"m2","f":"1r1b4/Pn1kq3/1n2b3/1N1p4/P2P4/8/1P6/K1Q5 w - -","k":"c1c6","r":"d7c6"},{"id":912,"s":"m2","f":"3R4/pb5Q/pknp2rp/2p5/1Pr2pqB/2N5/P5PP/6K1 w - -","k":"h7c7","r":"b6c7"},{"id":914,"s":"m2","f":"5k2/5ppQ/7r/3b4/8/3B1P2/3q1P1P/4RK2 w - -","k":"h7g8","r":"f8g8"},{"id":915,"s":"m2","f":"1R6/8/p7/kb1N4/2r5/1Q6/K7/2q5 w - -","k":"b3b5","r":"a6b5"},{"id":917,"s":"m2","f":"r4n1n/5r1k/R6P/3N4/8/1B5P/6Q1/7K w - -","k":"g2g8","r":"h7g8"},{"id":918,"s":"m2","f":"6rk/5Qpp/8/4B1b1/7q/8/6PP/5R1K w - -","k":"f7g7","r":"g8g7"},{"id":919,"s":"m2","f":"r3rn2/pp2pkb1/1qppnp2/5N1b/3P4/3B1NQ1/PPP3PP/R1B1R2K w - -","k":"g3g7","r":"e6g7"},{"id":920,"s":"m2","f":"3b4/1n1kp3/8/3n3B/N6q/8/7B/2Q4K w - -","k":"c1c6","r":"d7c6"},{"id":923,"s":"m2","f":"2k1K3/1n1p4/Nb1P4/q2Q4/8/8/8/8 w - -","k":"d5c6","r":"d7c6"},{"id":924,"s":"m2","f":"1rr3k1/2q1ppb1/p1p3pQ/7n/1p1BP1P1/P1N2P2/1PP4R/1K3B1R w - -","k":"h6g7","r":"h5g7"},{"id":925,"s":"m2","f":"1r3rk1/p3qp1p/b2p1RnQ/2pP4/P3B3/1pBP4/2P4P/1R4K1 w - -","k":"h6g7","r":"g8g7"},{"id":926,"s":"m2","f":"R4bkr/1r3ppp/8/4P3/4p3/8/6QR/1qB3K1 w - -","k":"g2g7","r":"g8g7"},{"id":927,"s":"m2","f":"5B2/p4p1p/1p4k1/5p2/2B1rP2/1P3QPP/5n1K/4q3 w - -","k":"f3h5","r":"g6f6"},{"id":929,"s":"m2","f":"1r6/8/5bk1/5Np1/3P2Q1/4PP2/Br1q4/K7 w - -","k":"g4h5","r":"g6h5"},{"id":930,"s":"m2","f":"rnbqkbn1/ppppp3/7r/6pp/3P1p2/3BP1B1/PPP2PPP/RN1QK1NR w - -","k":"d1h5","r":"h6h5"},{"id":931,"s":"m2","f":"r2q1rk1/1b2bp2/ppn1p1p1/3P2Np/2P4Q/P2B4/1B3PPP/R4RK1 w - -","k":"h4h5","r":"g6h5"},{"id":932,"s":"m2","f":"2q1r3/5Rnp/6pk/6N1/7P/8/1r2Q3/3B2K1 w - -","k":"e2h5","r":"g6h5"},{"id":935,"s":"m2","f":"8/p7/8/Q2p4/6B1/4KN2/6k1/2Q2n2 w - -","k":"c1f1","r":"g2f1"},{"id":936,"s":"m2","f":"r1bq2rk/pp3pbp/2p1p1pQ/7P/3P4/2PB1N2/PP3PPR/2KR4 w - -","k":"h6h7","r":"h8h7"},{"id":938,"s":"m2","f":"2b5/7K/8/6Rp/5Q1p/3p1B1k/8/1r3q2 w - -","k":"f4g3","r":"h4g3"},{"id":940,"s":"m2","f":"r3r1k1/1b3p1p/p4PN1/1p1Np3/1Q6/P6q/2P1B2P/3n1RK1 w - -","k":"b4f8","r":"e8f8"},{"id":941,"s":"m2","f":"r2qkr2/p2nb1Qp/bp2P3/3p1Np1/8/8/PPP2PPP/RN2K2R w - -","k":"g7g6","r":"h7g6"},{"id":942,"s":"m2","f":"r2qkb1r/2p1nppp/p2p4/np1NN3/4P3/1BP5/PP1P1PPP/R1BbK2R w - -","k":"d5f6","r":"g7f6"},{"id":945,"s":"m2","f":"r3k1nr/p2qpp2/2n1Nb1p/7Q/5N2/8/P1B2PPP/R4RK1 w - -","k":"h5f7","r":"e8f7"},{"id":946,"s":"m2","f":"5rkr/pp3p2/2p3p1/6R1/1b2N1Q1/3P4/qPP4P/2K5 w - -","k":"g5g6","r":"f7g6"},{"id":949,"s":"m2","f":"r2q1r2/pp2np2/1bp4p/3p2pk/1P1N2b1/2PB2B1/P3QPPP/R3K2R w - -","k":"e2g4","r":"h5g4"},{"id":950,"s":"m2","f":"r2qb1n1/ppp4k/3p2pp/3N4/3BPQ2/8/PPP3PP/5RK1 w - -","k":"f4f7","r":"e8f7"},{"id":951,"s":"m2","f":"2rk3r/p1p1bppp/1pBp3n/3P2N1/1Qb5/2N1QP2/PPP3PP/R1B4K w - -","k":"e3e6","r":"b6b5"},{"id":953,"s":"m2","f":"rn4nr/pppq2bk/6bp/7P/4NB2/3B4/PPP3P1/R3K2R w - -","k":"e4g5","r":"h6g5"},{"id":954,"s":"m2","f":"r1bq1b1r/1ppknBp1/p2p3p/n3p3/3PP3/1QP2N2/PP3PPP/RNB1K2R w - -","k":"f3e5","r":"d6e5"},{"id":955,"s":"m2","f":"6k1/6P1/5PBK/3bp3/4p3/8/8/6q1 w - -","k":"f6f7","r":"d5f7"},{"id":956,"s":"m2","f":"r4k2/ppq3pp/2p1Qn2/6N1/3P1P1N/8/PPPn2PP/R5K1 w - -","k":"g5h7","r":"f6h7"},{"id":957,"s":"m2","f":"2r1rn2/pb2bB2/1Q2p2k/1pppB1pP/3P2P1/4P3/PPQ2P2/1K1R3R w - -","k":"c2g6","r":"f8g6"},{"id":958,"s":"m2","f":"r2q1b1r/pppbk2p/3p1pB1/3Pp2Q/2P5/4B2P/PP3PP1/R3K2R w - -","k":"h5e5","r":"f6e5"},{"id":959,"s":"m2","f":"8/8/3Bq3/8/2pkp3/2pb1pP1/3Q4/3K4 w - -","k":"d2e3","r":"d4e3"},{"id":960,"s":"m2","f":"8/p1B5/6b1/6k1/2q3P1/7P/7K/4Q3 w - -","k":"e1h4","r":"g5h4"},{"id":961,"s":"m2","f":"3Q4/4npk1/4pNp1/8/4K3/8/Q7/2B5 w - -","k":"d8f8","r":"g7f8"},{"id":962,"s":"m2","f":"1r2q1rk/R2R2p1/6p1/8/5Q1P/8/6P1/6K1 w - -","k":"f4h6","r":"g7h6"},{"id":963,"s":"m2","f":"r6k/pp1b2p1/3Np2p/r3P3/1Q1p1PRQ/2nB4/2PK1B1P/8 w - -","k":"h4h6","r":"g7h6"},{"id":965,"s":"m2","f":"n5Q1/k1p1N2B/3N1q2/b7/8/8/2PP4/3K4 w - -","k":"g8b8","r":"a7b8"},{"id":967,"s":"m2","f":"r1b2k1r/ppN1nppp/2nQ4/8/8/8/qPP2PPP/2KR1B1R w - -","k":"d6d8","r":"c6d8"},{"id":969,"s":"m2","f":"r1b1qrk1/pppp1p1p/2n2Bn1/b7/2B1P3/2P3Q1/PP3PP1/RN2K1NR w - -","k":"g3g6","r":"h7g6"},{"id":970,"s":"m2","f":"2rqkbr1/pb1p2p1/1p1QP1Np/nN6/6P1/7P/PPPB1P2/R3K1R1 w - -","k":"d6f8","r":"g8f8"},{"id":971,"s":"m2","f":"r3r3/pp2R2p/5pk1/2Q2bbq/5p2/1P4PP/P4PB1/2R3K1 w - -","k":"c5f5","r":"g6f5"},{"id":972,"s":"m2","f":"4n2r/1pp1N3/r2p3p/4PR2/3P2qk/1Q6/P5PP/R5K1 w - -","k":"e7g6","r":"g4g6"},{"id":973,"s":"m2","f":"5rkr/5ppp/7q/8/4N1R1/6R1/6PP/7K w - -","k":"g4g7","r":"h6g7"},{"id":974,"s":"m2","f":"kr6/pr6/1b6/1N3n2/4B1p1/4P1Bq/5P2/R5K1 w - -","k":"a1a7","r":"b6a7"},{"id":975,"s":"m2","f":"8/8/3K2p1/5pkq/8/2Q2P1P/5P2/8 w - -","k":"f3f4","r":"g5f4"},{"id":976,"s":"m2","f":"5r2/5qkp/1pB1b3/p3bpB1/P1Pp1P2/1P4Q1/6PP/3R2K1 w - -","k":"g5f6","r":"g7f6"},{"id":977,"s":"m2","f":"3rkn2/3b3R/3b1PP1/8/8/8/8/6K1 w - -","k":"h7e7","r":"d6e7"},{"id":978,"s":"m2","f":"7q/8/4Bp2/1p1p4/3k4/3b2Q1/3K4/4R3 w - -","k":"e1e4","r":"d3e4"},{"id":980,"s":"m2","f":"rnbq1r2/pp1p2pB/2k1p3/2pNQ3/P2P3P/8/1PP1P3/R3K2R w - -","k":"d5b4","r":"c5b4"},{"id":981,"s":"m2","f":"r5rk/1R6/p2p1n2/2pPpB1p/P1P1P3/8/1P6/1K5R w - -","k":"h1h5","r":"f6h5"},{"id":982,"s":"m2","f":"4r3/6p1/1Nbb1p1p/1p2kP2/2p1P3/6P1/1PB3KP/3R4 w - -","k":"b6d7","r":"c6d7"},{"id":984,"s":"m2","f":"3qr1k1/p4p1p/1n1p2pP/8/2p2N1Q/2P1R1P1/1P3P2/6K1 w - -","k":"h4f6","r":"b6d7"},{"id":985,"s":"m2","f":"rn4R1/pp3N1p/2p1B1p1/7k/3q4/6PP/P1P3P1/5R1K w - -","k":"f1f5","r":"g6f5"},{"id":986,"s":"m2","f":"R7/2q3bk/6N1/5p1P/3Q2p1/6P1/7K/2q5 w - -","k":"a8h8","r":"g7h8"},{"id":989,"s":"m2","f":"1N2B3/r1n5/4rq2/kb2N3/pp6/2n5/4Q1P1/6RK w - -","k":"e2b5","r":"c7b5"},{"id":992,"s":"m2","f":"2k5/P1n1K3/1r6/1N1b4/1R6/8/8/8 w - -","k":"b5d6","r":"b6d6"},{"id":995,"s":"m2","f":"7r/3RQ3/6pk/6N1/6PP/2b5/6K1/4q3 w - -","k":"e7h7","r":"h8h7"},{"id":996,"s":"m2","f":"3Q1rr1/pppn1ppk/3p3p/3PnN2/P3P2Q/2N1P2R/6PP/7K w - -","k":"h4h6","r":"g7h6"},{"id":997,"s":"m2","f":"8/7k/r3nPpp/p1Q1P1p1/2pp2P1/4R2Q/7P/5R1K w - -","k":"h3h6","r":"h7g8"},{"id":999,"s":"m2","f":"3q1rB1/p7/1pb1rbk1/2Ppp3/7P/P4QK1/P2P4/8 w - -","k":"f3f5","r":"g6g7"},{"id":1001,"s":"m2","f":"3q4/4np1b/4pk2/8/1Pn2B1K/4QB2/8/8 w - -","k":"f4e5","r":"c4e5"},{"id":1003,"s":"m2","f":"r1b3rk/pp3Q1p/4pP2/4N1p1/7P/8/P2q1PP1/2R3KR w - -","k":"f7h7","r":"h8h7"},{"id":1004,"s":"m2","f":"r1b1qr2/pppnbkpp/5p2/n7/2P2BP1/3PQ3/PP3PBP/R4RK1 w - -","k":"e3e6","r":"f7e6"},{"id":1005,"s":"m2","f":"8/5Q1p/5np1/5N1k/R4P2/P6P/6PK/4qr2 w - -","k":"f7h7","r":"f6h7"},{"id":1006,"s":"m2","f":"8/pp1nQ2p/2b1p1k1/2p2p2/2P3BP/4KP2/PPq5/5r2 w - -","k":"g4h5","r":"g6h6"},{"id":1007,"s":"m2","f":"8/8/7p/3qb3/3pkpP1/5N2/4KP2/1n6 w - -","k":"f3g5","r":"h6g5"},{"id":1008,"s":"m2","f":"6br/5p1k/5K1p/5P1p/5N2/8/8/8 w - -","k":"f4g6","r":"h5h4"},{"id":1010,"s":"m2","f":"rQ1rn2k/1p1bNpbp/p2p4/4PQ2/2Pn4/4BN1P/PP2B1P1/3R1R1K w - -","k":"f3g5","r":"a6a5"},{"id":1013,"s":"m2","f":"1N1q4/1b6/4R3/k2N4/r1PK4/8/8/8 w - -","k":"e6a6","r":"b7a6"},{"id":1014,"s":"m2","f":"3r1brk/5Rpp/R7/4p1N1/7P/8/5PPK/8 w - -","k":"a6h6","r":"e5e4"},{"id":1015,"s":"m2","f":"1r1q3r/ppp1R3/2np1bpk/3P1Q1n/6p1/8/PP1N1PP1/5K1R w - -","k":"h1h5","r":"g6h5"},{"id":1016,"s":"m2","f":"1R4R1/5p2/4p3/4Pk1p/5P1b/5K1P/r2rN3/8 w - -","k":"e2g3","r":"h4g3"},{"id":1017,"s":"m2","f":"4r3/pp3p1p/6p1/2RR4/6Pk/5P2/PP4K1/4r3 w - -","k":"d5h5","r":"g6h5"},{"id":1018,"s":"m2","f":"4r3/1rN2Pkp/3p2p1/6Pn/1p2P3/1Ppq4/P5RP/5R1K w - -","k":"c7e6","r":"e8e6"},{"id":1019,"s":"m2","f":"8/1K2R3/6pk/2p1p1pp/1p2P2R/1Pq2b2/2r5/5Q2 w - -","k":"h4h5","r":"h6h5"},{"id":1020,"s":"m2","f":"2B1k3/5p1p/1K3p1Q/1p1R1b1n/4p2r/8/7q/8 w - -","k":"d5d8","r":"e8d8"},{"id":1021,"s":"m2","f":"2N5/p7/p2N4/k1n1n3/3R4/PP4p1/K4b2/8 w - -","k":"d4a4","r":"c5a4"},{"id":1024,"s":"m2","f":"7b/4K1n1/7q/p2bkp2/4pNp1/4PP2/r7/8 w - -","k":"f4g6","r":"h6g6"},{"id":1025,"s":"m2","f":"8/5n2/1B3K2/1B1kp3/5R2/3p4/7q/4R2n w - -","k":"e1e5","r":"f7e5"},{"id":1026,"s":"m2","f":"r2k3r/p2Bp3/3Q4/1qp3Rp/7B/n1p5/4K3/6b1 w - -","k":"d7b5","r":"d8c8"},{"id":1027,"s":"m2","f":"rnb2n1k/pp2pQbN/3p4/4P3/5P2/4B1K1/P5P1/q6R w - -","k":"h7f6","r":"a1h1"},{"id":1028,"s":"m2","f":"8/8/8/4r2q/R2ppN2/2k4p/2P1bN2/2K5 w - -","k":"f4d5","r":"e5d5"},{"id":1029,"s":"m2","f":"8/8/8/5Kn1/6Pk/6R1/5P2/2q3N1 w - -","k":"g3h3","r":"g5h3"},{"id":1030,"s":"m2","f":"r6k/q2n3p/p6N/1p6/1PbbB3/P7/5R1P/6QK w - -","k":"f2f7","r":"d7b8"},{"id":1031,"s":"m2","f":"6k1/ppQ3P1/2n1p3/3p2Qb/3P1r2/2PB4/PP1N2PP/6K1 w - -","k":"d3h7","r":"g8h7"},{"id":1032,"s":"m2","f":"rQ3r1k/pbp2Bpp/1p1b4/8/8/P3PPn1/1PQ2P1P/4K2R w - -","k":"c2h7","r":"h8h7"},{"id":1033,"s":"m2","f":"r1b1qr2/ppp2p1k/2np2pB/2b1pP1Q/2B1P3/2NP4/PPP5/R4K1R w - -","k":"h5g6","r":"f7g6"},{"id":1034,"s":"m2","f":"1b6/pk1pq3/1N1n4/K2Pp3/2Q1B3/8/8/8 w - -","k":"c4c8","r":"d6c8"},{"id":1035,"s":"m2","f":"r1b1Rbkr/pppp1q1p/6p1/3Q2B1/8/8/PPP3PP/RN4K1 w - -","k":"g5h6","r":"g6g5"},{"id":1036,"s":"m2","f":"2r1k1qr/p1p5/1p2p1pp/1N4B1/8/1P3R2/P4PPP/3R2K1 w - -","k":"b5c7","r":"c8c7"},{"id":1037,"s":"m2","f":"4n1rk/4q1pp/5p2/8/1p3N2/P3B3/1P6/1K2R3 w - -","k":"f4g6","r":"h7g6"},{"id":1038,"s":"m2","f":"2b1q1rk/Q6p/6pN/4bp2/8/7R/1P6/1K6 w - -","k":"a7h7","r":"h8h7"},{"id":1040,"s":"m2","f":"2rk1b1r/2pb1Q2/5n2/4N3/1P3Ppq/8/4RP2/6K1 w - -","k":"f7d7","r":"f6d7"},{"id":1041,"s":"m2","f":"k1r2br1/1ppN2Qp/p4p2/P2P1b2/BQ6/8/1P3BPP/R5K1 w - -","k":"b4b7","r":"a8b7"},{"id":1043,"s":"m2","f":"n2N4/k7/1r6/Kp6/8/8/1Q6/7Q w - -","k":"h1b7","r":"b6b7"},{"id":1045,"s":"m2","f":"8/1R6/4b3/3N3p/3qp1kP/P5P1/6K1/8 w - -","k":"b7g7","r":"d4g7"},{"id":1046,"s":"m2","f":"8/5Nb1/4r2p/5p1p/5PkB/4P3/4nK2/7R w - -","k":"h4f6","r":"e2g3"},{"id":1049,"s":"m2","f":"1b6/1R6/n2NP3/kppPp3/p7/Prn5/8/K7 w - -","k":"b7b5","r":"b3b5"},{"id":1050,"s":"m2","f":"n2N4/k7/p7/n1P4P/3K4/8/1R6/2Q5 w - -","k":"b2b7","r":"a5b7"},{"id":1051,"s":"m2","f":"3nr3/1Qnbkp2/3p4/1pQPpP1p/pP2P1pP/P1NB2P1/5BK1/8 w - -","k":"c5d6","r":"e7d6"},{"id":1052,"s":"m2","f":"8/R7/2K1kr1q/3pp3/2pP2P1/b7/8/1Q6 w - -","k":"b1e4","r":"d5e4"},{"id":1054,"s":"m2","f":"r4b1r/pppbkBpp/Q1n3n1/5p2/2NP4/1QP5/PP3PPP/RNB2RK1 w - -","k":"c1g5","r":"e7f7"},{"id":1056,"s":"m2","f":"r3q1rk/p2n1p1p/2p1pPpQ/8/8/3P1PP1/1BP3K1/R7 w - -","k":"h6h7","r":"h8h7"},{"id":1057,"s":"m2","f":"2Q5/8/5Np1/3pn3/3N1k1n/2P5/5K2/7q w - -","k":"c8f5","r":"g6f5"},{"id":1059,"s":"m2","f":"8/5pp1/Q1pR1rkp/1p1pQn2/1P3P2/r1P3PP/B5K1/8 w - -","k":"e5f5","r":"g6f5"},{"id":1061,"s":"m2","f":"8/5B1p/2n3pk/6R1/6PK/8/1B2b3/3r4 w - -","k":"g5h5","r":"g6h5"},{"id":1063,"s":"m2","f":"5N1k/pp4p1/2p2n1p/8/2Bq1P2/8/PPQr1P1P/6K1 w - -","k":"c2h7","r":"f6h7"},{"id":1064,"s":"m2","f":"rQ3r1k/pbp1N1pp/1p1b4/8/2B5/P3PPn1/1P3P1P/3QK2R w - -","k":"e7g6","r":"h7g6"},{"id":1065,"s":"m2","f":"8/3Rnprq/1pQ2rk1/8/5PP1/3p4/8/5K2 w - -","k":"c6f6","r":"g6f6"},{"id":1067,"s":"m2","f":"r2Qrk2/1bp1b1pp/p1np4/1p1Q1NB1/4n3/2P5/PP3PPP/RN2R1K1 w - -","k":"f5h6","r":"e4f2"},{"id":1068,"s":"m2","f":"2bQr3/3rnp1p/ppn2kp1/2p5/3p1N1P/3P2P1/PPPQ1PB1/4RRK1 w - -","k":"f4h5","r":"g6h5"},{"id":1072,"s":"m2","f":"4k1nr/3bb1pp/4N1q1/6B1/2B5/8/8/5QK1 w - -","k":"f1f8","r":"e7f8"},{"id":1075,"s":"m2","f":"k7/P3R3/KP1n4/3r4/4b3/8/8/8 w - -","k":"e7e8","r":"d6e8"},{"id":1076,"s":"m2","f":"4rk2/3qn1p1/p1n1R3/1p3pB1/2Q3pP/2N5/PPP3P1/5K2 w - -","k":"e6f6","r":"g7f6"},{"id":1079,"s":"m2","f":"5k1r/pp3pp1/n1p4p/5N2/7Q/8/PqPr1PPP/R3R1K1 w - -","k":"e1e8","r":"f8e8"},{"id":1080,"s":"m2","f":"8/2p5/P1k1K3/Ppb5/3P4/2n5/2B1p3/2r5 w - -","k":"c2e4","r":"c3e4"},{"id":1081,"s":"m2","f":"8/2p1NN2/8/7R/4kr2/3bPn2/1p3P2/3K4 w - -","k":"h5e5","r":"f3e5"},{"id":1082,"s":"m2","f":"r7/4p2p/2p3p1/pp1bP3/3PnkPP/5B2/PP2R1K1/4B3 w - -","k":"e2e4","r":"d5e4"},{"id":1084,"s":"m2","f":"5bnr/6kp/4Kn2/5P1R/5B2/8/8/8 w - -","k":"f4h6","r":"g8h6"},{"id":1085,"s":"m2","f":"8/1p5r/3p1nkb/1N1P1R2/2P1pPB1/4B2P/6RK/4q3 w - -","k":"g4h5","r":"g6f5"},{"id":1086,"s":"m2","f":"r1b1nr1n/pp1p1kpB/1q1Ppp1p/2p1P2P/2P5/2P2N2/P1Q2PP1/R1B1K2R w - -","k":"c2g6","r":"h8g6"},{"id":1087,"s":"m2","f":"r4r1k/pp3Bpp/2n5/4P2Q/5R2/4p3/PqP3PP/R6K w - -","k":"h5h7","r":"h8h7"},{"id":1088,"s":"m2","f":"r1bk3r/2pB1ppp/p1p1Pq2/b7/3Q4/B1P5/P1P2PPP/R3K2R w - -","k":"d7c6","r":"f6d4"},{"id":1089,"s":"m2","f":"r1b2br1/6kp/pQp2p1n/3n2BB/Pp1P4/1Pp3Q1/5PPP/R4RK1 w - -","k":"g5f6","r":"g7f6"},{"id":1090,"s":"m2","f":"3R1r1r/1p3Npp/p3q1n1/5p2/6Pk/1QB4P/PPP2P2/2K5 w - -","k":"c3f6","r":"e6f6"},{"id":1091,"s":"m2","f":"2R1rknQ/1p3p2/p2p1Pr1/3q2B1/3p4/7P/PP4PK/5R2 w - -","k":"g5h6","r":"g6h6"},{"id":1092,"s":"m2","f":"r1bR1b2/4kq2/4p1Qp/5p2/p1p5/P1B1P3/1P3PPP/6K1 w - -","k":"c3f6","r":"f7f6"},{"id":1094,"s":"m2","f":"1r3r2/4Q3/p2p2k1/3P2Pp/2pqN3/3n1BK1/6P1/8 w - -","k":"f3h5","r":"g6h5"},{"id":1095,"s":"m2","f":"2rk3r/p3RRp1/1b5p/1B2P3/8/6P1/P4P1P/6K1 w - -","k":"e7e8","r":"h8e8"},{"id":1096,"s":"m2","f":"6k1/p3b1P1/2p2r1p/2q5/4B3/P2P4/8/6RK w - -","k":"e4h7","r":"g8f7"},{"id":1098,"s":"m2","f":"5r2/6kp/8/5Q2/q6P/8/6K1/2B5 w - -","k":"c1h6","r":"g7h6"},{"id":1100,"s":"m2","f":"8/2pnB3/Pbk5/4R3/1PKn4/8/8/8 w - -","k":"e5e6","r":"d4e6"},{"id":1101,"s":"m2","f":"5R2/5r1q/p4k2/1bP2p2/7r/P5Q1/1P3KP1/4R3 w - -","k":"e1e6","r":"f6e6"},{"id":1102,"s":"m2","f":"1brr1k2/2R3n1/4p2N/pB5N/4q3/8/3Q1P1K/8 w - -","k":"d2d6","r":"d8d6"},{"id":1105,"s":"m2","f":"6q1/3p4/4np2/2P1k3/7K/3PP3/8/1B3R2 w - -","k":"f1f5","r":"e5f5"},{"id":1106,"s":"m2","f":"r4r1k/1b6/p3PpPB/1p5Q/7K/1P3qP1/P6P/8 w - -","k":"h6g7","r":"h8g7"},{"id":1107,"s":"m2","f":"2b2n1r/5N2/ppp3r1/7k/3P1R1p/5P1N/PP3K2/6R1 w - -","k":"f4f5","r":"c8f5"},{"id":1108,"s":"m2","f":"3r2r1/pb1qb2k/4R1pB/1p5Q/3P4/2P5/P4PPP/6K1 w - -","k":"h6f8","r":"g6h5"},{"id":1109,"s":"m2","f":"1r6/2q2p1r/ppN1nkp1/3pR2p/b2B3P/2PP2P1/5PB1/1R4K1 w - -","k":"e5f5","r":"f6f5"},{"id":1110,"s":"m2","f":"r1b1qr2/1p3p2/p3pk2/6b1/6pP/2PQ2B1/P5P1/1B5K w - -","k":"g3e5","r":"f6e7"},{"id":1113,"s":"m2","f":"5Q2/8/6p1/5R1p/6k1/6P1/3rq1P1/6K1 w - -","k":"f5g5","r":"g4g5"},{"id":1114,"s":"m2","f":"rr3b1k/2Q2p1p/p1b1pP1Q/4pP2/1p2P3/3B4/PPP4P/1K4R1 w - -","k":"g1g7","r":"b4b3"},{"id":1115,"s":"m2","f":"R7/4npkp/6pr/5P2/3P2K1/8/1B6/8 w - -","k":"f5f6","r":"g7f6"},{"id":1117,"s":"m2","f":"rnb1kr2/ppp1n1p1/1q2p3/6Np/5Q2/8/PPP2PPP/2KR1B1R w - -","k":"f4f8","r":"e8f8"},{"id":1118,"s":"m2","f":"7r/8/6p1/6p1/5pPk/5P1p/5P1K/6R1 w - -","k":"g1g3","r":"f4g3"},{"id":1119,"s":"m2","f":"2b5/2k1n1N1/1pp4Q/2Npn3/1P6/8/q4PPP/6K1 w - -","k":"h6d6","r":"c7d6"},{"id":1120,"s":"m2","f":"R7/1b2B3/1k6/4N3/K1Pb4/8/8/5q2 w - -","k":"c4c5","r":"b6c7"},{"id":1121,"s":"m2","f":"3N4/p7/kp6/1R6/2K5/7P/3R4/4b3 w - -","k":"b5a5","r":"b6a5"},{"id":1122,"s":"m2","f":"2r5/1pk1n2p/3bb1q1/2pp4/B4Q2/8/1P3PP1/R1B3K1 w - -","k":"f4d6","r":"c7d6"},{"id":1123,"s":"m2","f":"1r6/2R3pk/4P1Np/3P2bP/8/5QPK/2p5/3q4 w - -","k":"c7g7","r":"h7g7"},{"id":1124,"s":"m2","f":"2r2bk1/pp3p2/4NPp1/3pP1Q1/b5P1/7R/P3q3/2r2RK1 w - -","k":"g5g6","r":"f7g6"},{"id":1125,"s":"m2","f":"rr2k3/pppq1p2/1b1pNBnQ/1b2p1N1/4P3/2PP3P/PP3PP1/3RR2K w - -","k":"h6f8","r":"g6f8"},{"id":1126,"s":"m2","f":"R2r3r/R1pqbp1p/2kp1n2/1p6/4P1p1/2N1B3/2P2PPP/3Q2K1 w - -","k":"d1d5","r":"f6d5"},{"id":1127,"s":"m2","f":"k7/1RK5/1Pn5/8/8/8/8/8 w - -","k":"b7a7","r":"c6a7"},{"id":1128,"s":"m2","f":"8/Q5q1/8/8/8/b7/k1K5/7R w - -","k":"h1a1","r":"g7a1"},{"id":1129,"s":"m2","f":"r1r3q1/4R1pp/p1pk4/P7/1n1P4/6b1/1P2QPPP/4R1K1 w - -","k":"e7d7","r":"d6d7"},{"id":1134,"s":"m2","f":"3r3r/p4pp1/3bkP2/3Rp3/4N1P1/5Q2/PP2KP2/q7 w - -","k":"d5d6","r":"d8d6"},{"id":1135,"s":"m2","f":"rkn5/pp1R4/2pn4/2N5/8/8/8/K7 w - -","k":"d7b7","r":"d6b7"},{"id":1136,"s":"m2","f":"2R5/pn3pb1/kp1p1r2/3P4/KR4P1/3P4/1P6/8 w - -","k":"b4b6","r":"a6b6"},{"id":1138,"s":"m2","f":"rn1qrk2/1np1bppB/pp1p3p/3P2N1/QP1P1B2/P1P5/6PP/R4RK1 w - -","k":"g5e6","r":"f7e6"},{"id":1139,"s":"m2","f":"1n3b1r/rb2k2p/pN2pp2/1p4qB/3N4/8/PPP3PP/R2Q3K w - -","k":"d4c6","r":"b7c6"},{"id":1140,"s":"m2","f":"rq3bnr/1NN1kppp/pB6/1p2pP2/4b3/8/PPP3PP/3R1RK1 w - -","k":"f5f6","r":"g8f6"},{"id":1141,"s":"m2","f":"4k1br/n1p4p/NpP2PPQ/pP5B/8/7q/P4r2/1K6 w - -","k":"h6f8","r":"e8f8"},{"id":1142,"s":"m2","f":"kn1R1b1r/Npp1pppp/8/8/1P5q/P3B3/2P1QPPP/2K5 w - -","k":"a7c6","r":"b7c6"},{"id":1144,"s":"m2","f":"4kr2/1pp3pp/1p1bP3/3Np1B1/1P6/P7/2K1B1PP/8 w - -","k":"d5c7","r":"d6c7"},{"id":1146,"s":"m2","f":"6n1/1p2pk1r/p3N1pp/3P1n2/8/1P4QR/1BrqB1PP/6K1 w - -","k":"g3g6","r":"f7g6"},{"id":1147,"s":"m2","f":"r2qk2r/pb4pp/1n2Pb2/2B2Q2/p1p5/2P5/2B2PPP/RN2R1K1 w - -","k":"f5g6","r":"h7g6"},{"id":1149,"s":"m2","f":"R6r/1qp1b1pp/3p3k/5Q2/1P1n1P1N/7K/6P1/1r6 w - -","k":"f5g6","r":"h7g6"},{"id":1150,"s":"m2","f":"r2q2r1/1ppn1ppk/3p3p/p2Pn3/P3P3/7R/3Q2PP/2B4K w - -","k":"h3h6","r":"g7h6"},{"id":1152,"s":"m2","f":"2k2b1r/Q4ppp/1p2Pn2/8/1Bp1qP2/4P3/PP2BP1P/2KR4 w - -","k":"d1d8","r":"c8d8"},{"id":1153,"s":"m2","f":"5r2/R2rb3/1p2k1p1/7p/4Nq1Q/B3N3/1P3PPP/6K1 w - -","k":"h4e7","r":"d7e7"},{"id":1154,"s":"m2","f":"r1b1k3/5p2/p1NRpb1p/1pq3rB/5Q2/8/P4PP1/6K1 w - -","k":"d6d8","r":"f6d8"},{"id":1155,"s":"m2","f":"r1bn1k1r/1pQ1bp1p/pP2p3/2p1NqpN/B2p4/B2P4/P1P2PPP/R4RK1 w - -","k":"c7e7","r":"f8e7"},{"id":1156,"s":"m2","f":"1k1r3r/p3Npb1/Qp1p2pp/4n1q1/2R5/6P1/PPP2P1P/4R2K w - -","k":"c4c7","r":"e5c6"},{"id":1157,"s":"m2","f":"2n2q1r/R4pk1/RQ5r/6N1/2bP4/6K1/2B5/8 w - -","k":"b6g6","r":"h6g6"},{"id":1159,"s":"m2","f":"1q1rkr2/2Rp2bp/p2Pp1p1/1p2Pp2/4bB2/1Q3N2/BP3PPP/6K1 w - -","k":"b3e6","r":"d7e6"},{"id":1160,"s":"m2","f":"rn1k1b1r/1pq1nQ2/1pp1R1p1/6Np/8/3B4/PPP2PPP/3R2K1 w - -","k":"f7e8","r":"d8e8"},{"id":1161,"s":"m2","f":"4r2k/ppp3p1/5N2/4nqN1/3p2b1/8/PPP2PPP/4R1K1 w - -","k":"g5f7","r":"e5f7"},{"id":1162,"s":"m2","f":"5k2/4n2R/5NPP/4n3/7K/8/8/8 w - -","k":"h7f7","r":"e5f7"},{"id":1163,"s":"m2","f":"5Q2/1pq3pk/5p1p/4pP1N/3pP3/3P4/1r5P/2r3RK w - -","k":"h5f6","r":"g7f6"},{"id":1164,"s":"m2","f":"8/p2Q2bp/1p2R3/3p2r1/7k/1P3P2/PP3qPK/8 w - -","k":"e6h6","r":"g5h5"},{"id":1165,"s":"m2","f":"r3Qrk1/p5pN/7R/1np2p2/8/8/3q1PPP/4R1K1 w - -","k":"h7f6","r":"g7f6"},{"id":1167,"s":"m2","f":"2rqr3/4kpbQ/p2p2R1/2pPp3/8/P2P4/1P4PP/5R1K w - -","k":"f1f7","r":"e7f7"},{"id":1168,"s":"m2","f":"r1b5/1p1n3p/1p4r1/3R1N2/6kp/2n1P3/PP4KP/8 w - -","k":"f5h6","r":"g6h6"},{"id":1170,"s":"m2","f":"3r3k/4B1p1/6Pn/5p2/2B5/4r1PR/5q2/7K w - -","k":"h3h6","r":"g7h6"},{"id":1171,"s":"m2","f":"2kr1b1r/pp1n1ppp/2p1n3/8/1Q4B1/3R2QP/P1P2P1B/3R2K1 w - -","k":"g3b8","r":"d7b8"},{"id":1173,"s":"m2","f":"8/5KBk/6p1/6Pb/7R/8/8/4q3 w - -","k":"h4h5","r":"g6h5"},{"id":1175,"s":"m2","f":"3R1rk1/p5p1/1p4q1/n4pN1/7Q/2p4P/2P2P2/6K1 w - -","k":"h4h8","r":"g8h8"},{"id":1176,"s":"m2","f":"r1Qr1kn1/p3b1pp/1p2Rn2/4N3/2Q5/2N5/PPP2PPP/R5K1 w - -","k":"e6f6","r":"g8f6"},{"id":1178,"s":"m2","f":"1r2q3/1R6/3p1kp1/1ppBp1b1/p3Pp2/2PP4/PP3P2/5K1Q w - -","k":"h1h8","r":"e8h8"},{"id":1180,"s":"m2","f":"7n/4N1kp/3Q3p/2p3pP/3b2P1/1r6/1r1q4/K4RB1 w - -","k":"d6h6","r":"g7h6"},{"id":1181,"s":"m2","f":"4b1k1/8/5PP1/4B3/8/1pp5/2q5/K6R w - -","k":"h1h8","r":"g8h8"},{"id":1182,"s":"m2","f":"r3rk2/pppqppbQ/2n5/6N1/3P4/1B4R1/PPP2PP1/R3K3 w - -","k":"h7h8","r":"g7h8"},{"id":1184,"s":"m2","f":"r1b5/p3b2R/1pp2kqB/5ppQ/P7/8/2P3PP/4R2K w - -","k":"h6g5","r":"g6g5"},{"id":1185,"s":"m2","f":"5r1k/p1R2p1p/2p2N2/4rn2/1p4R1/7P/PP4PK/8 w - -","k":"c7f7","r":"f8f7"},{"id":1187,"s":"m2","f":"k7/2p1r3/K1P5/3Nb3/3RB3/8/8/8 w - -","k":"d5b6","r":"c7b6"},{"id":1188,"s":"m2","f":"2r1q1r1/pb1n1pk1/3p1n1p/2pP1P2/2p4B/P1P4R/3Q2PP/1B3RK1 w - -","k":"d2h6","r":"g7h6"},{"id":1189,"s":"m2","f":"k2r4/ppK1b3/8/1P6/N1R5/8/8/8 w - -","k":"a4b6","r":"a7b6"},{"id":1191,"s":"m2","f":"r1b2r1k/pp2b3/3q1nQ1/1R6/8/3B4/2P2PPP/6K1 w - -","k":"b5h5","r":"f6h5"},{"id":1192,"s":"m2","f":"1r5R/pb2kpp1/1Q1b1n2/3PN3/1p6/7Q/5PPP/2R3K1 w - -","k":"e5g6","r":"f7g6"},{"id":1193,"s":"m2","f":"5K1k/6p1/5b1n/4N3/3qBQ2/8/8/8 w - -","k":"f4h6","r":"g7h6"},{"id":1194,"s":"m2","f":"6R1/p4p2/1p2q2p/8/6Pk/8/PP2r1PK/3Q4 w - -","k":"d1e1","r":"e2e1"},{"id":1195,"s":"m2","f":"r1b2nk1/p4ppp/Q1p1p3/b4N2/1np4Q/2B2N2/PPP2PPP/1K5R w - -","k":"h4h6","r":"g7g6"},{"id":1197,"s":"m2","f":"r4b1r/ppp1qb2/2np3p/5R2/3PP2k/4B1NP/PPP3K1/8 w - -","k":"f5h5","r":"f7h5"},{"id":1198,"s":"m2","f":"q1n3N1/1rk3r1/5Qn1/8/B1pN4/2P3p1/6P1/K7 w - -","k":"f6d8","r":"c7b8"},{"id":1199,"s":"m2","f":"2b1r3/3nkp2/4p3/B2PP2p/Ppq2R2/p6Q/1P2r3/1K6 w - -","k":"h3e6","r":"f7e6"},{"id":1200,"s":"m2","f":"rn4rk/1pp1bQ1p/p3p2B/1P1qNp2/P2P4/2P5/5PPP/R4RK1 w - -","k":"f7f6","r":"e7f6"},{"id":1203,"s":"m2","f":"3r3Q/4kp1p/p2r2bN/2Np4/4p3/2P5/PQ4PP/5R1K w - -","k":"f1f7","r":"g6f7"},{"id":1204,"s":"m2","f":"k2r4/1pK5/pP6/1Q6/B2r4/8/8/8 w - -","k":"b5a6","r":"b7a6"},{"id":1205,"s":"m2","f":"4r3/5r1p/R4pp1/1p1pk3/4pNPP/2P1K3/2P2P2/8 w - -","k":"f4d3","r":"e4d3"},{"id":1206,"s":"m2","f":"3Q4/4np1b/4pk2/8/1Pn2B1K/4QB2/8/8 w - -","k":"f4e5","r":"c4e5"},{"id":1207,"s":"m2","f":"r7/1p4b1/p3Bp2/6pp/1PNNk3/1P6/KB1P2P1/6q1 w - -","k":"d2d3","r":"e4f4"},{"id":1208,"s":"m2","f":"r2q1n2/pp4R1/2pk3p/1r5P/2BPQP2/8/PP6/2K5 w - -","k":"e4e5","r":"b5e5"},{"id":1209,"s":"m2","f":"r7/npp5/k7/8/KPp5/3Q4/5Q2/6B1 w - -","k":"f2a7","r":"a8a7"},{"id":1210,"s":"m2","f":"5r1k/pp3r2/1n1b2Q1/3p1NBp/3P4/8/PqP2PPP/5RK1 w - -","k":"g5f6","r":"f7f6"},{"id":1211,"s":"m2","f":"r7/pk6/1pp3rp/b2bB3/2Q2p2/3N2qP/PPP1B1P1/R5K1 w - -","k":"c4a6","r":"b7a6"},{"id":1212,"s":"m2","f":"r4br1/3b1kpp/1q1P4/1pp1RP1N/p7/6Q1/PPB3PP/2KR4 w - -","k":"g3g6","r":"h7g6"},{"id":1213,"s":"m2","f":"1Q3r2/pp1bq1r1/1n2pk1N/2p3p1/2PRB3/6P1/PP3P2/3R2K1 w - -","k":"b8e5","r":"f6e5"},{"id":1214,"s":"m2","f":"r3r1k1/pbpn2b1/1p3qQ1/3p2N1/3P4/2N1P3/PP3PP1/R3K2R w - -","k":"h1h8","r":"g8h8"},{"id":1215,"s":"m2","f":"2b5/pkNn1n2/1pNP4/P1p1P3/1P6/5pQ1/6B1/6K1 w - -","k":"a5a6","r":"b7c6"},{"id":1216,"s":"m2","f":"6kr/5pbp/2p3pB/7q/2P1N3/8/5PPP/4R1K1 w - -","k":"e4f6","r":"g7f6"},{"id":1217,"s":"m2","f":"k6r/pr3pp1/1P5q/8/8/Q7/6PB/R6K w - -","k":"a3a7","r":"b7a7"},{"id":1218,"s":"m2","f":"5r2/8/8/8/1q3Ppk/5R2/7K/4b1Q1 w - -","k":"f3h3","r":"g4h3"},{"id":1219,"s":"m2","f":"8/1p6/7p/q3Npkn/6n1/4P3/6K1/7Q w - -","k":"h1h4","r":"g5h4"},{"id":1220,"s":"m2","f":"3rr3/2pkpn2/2np1b1p/4p1p1/4P3/8/Q3B1PP/6K1 w - -","k":"a2e6","r":"d7e6"},{"id":1221,"s":"m2","f":"r1b1kb1r/p1qn1pp1/2N1pn1p/2p5/1P6/3B4/P1P1QPPP/Q1B1K1NQ w - -","k":"e2e6","r":"f7e6"},{"id":1222,"s":"m2","f":"3R2bk/pp5p/3R1K2/r1P2p2/8/8/8/8 w - -","k":"d8g8","r":"h8g8"},{"id":1223,"s":"m2","f":"8/8/7p/5K1k/7b/6p1/6P1/7R w - -","k":"h1h2","r":"g3h2"},{"id":1224,"s":"m2","f":"8/6p1/6Rp/4q2k/6bb/1B6/2PB4/2K5 w - -","k":"g6h6","r":"g7h6"},{"id":1226,"s":"m2","f":"5rk1/pp3pp1/8/2qNp1B1/3n4/8/PPP2P2/2K3RR w - -","k":"d5f6","r":"g7f6"},{"id":1227,"s":"m2","f":"6B1/8/8/2q2kb1/3n4/2B3K1/Q7/8 w - -","k":"a2e6","r":"d4e6"},{"id":1228,"s":"m2","f":"r4k1r/ppp3pp/8/3R1PBQ/b1B5/2bK4/Pq4PP/6NR w - -","k":"h5f7","r":"f8f7"},{"id":1229,"s":"m2","f":"8/3r1n1k/5Q1b/3B4/3B3K/8/8/3q4 w - -","k":"f6g6","r":"h7g6"},{"id":1230,"s":"m2","f":"5r2/p3R3/b7/6R1/4N3/5kP1/r4P2/6K1 w - -","k":"e4d2","r":"a2d2"},{"id":1231,"s":"m2","f":"3qr1k1/pbr1bp1p/1pn1p1pB/8/2BP1QN1/2P3P1/P4P1P/2R1R1K1 w - -","k":"f4f7","r":"g8h8"},{"id":1232,"s":"m2","f":"r1b2rk1/2p2ppp/p7/1p6/3P3q/1BP2Q1P/PP3nPb/RNB1RK2 w - -","k":"f3f7","r":"f8f7"},{"id":1233,"s":"m2","f":"5N1b/8/3N3Q/r2rk3/6pP/1q6/5K2/8 w - -","k":"h6f4","r":"e5f4"},{"id":1234,"s":"m2","f":"r1bqrk2/pp2bppB/2pn3p/3pN2Q/3P1P2/2N5/PP4PP/R4RK1 w - -","k":"h5f7","r":"d6f7"},{"id":1235,"s":"m2","f":"r1b3nr/ppkn1Npp/2p1Q3/8/8/2N5/Pq3PPP/R3K2R w - -","k":"c3d5","r":"c7b8"},{"id":1236,"s":"m2","f":"1rk4r/3b1pb1/p2p2p1/BppNpn1p/2PnN2P/3P2P1/PP2PPB1/R3K2R w - -","k":"e4d6","r":"f5d6"},{"id":1237,"s":"m2","f":"3qrbk1/1p2r2n/p1p1P2p/3p4/2P5/1P3Q2/PB5P/R4R1K w - -","k":"f3f7","r":"e7f7"},{"id":1238,"s":"m2","f":"8/8/8/Q7/8/2N5/2pk2nq/2r2K2 w - -","k":"c3d1","r":"d2d1"},{"id":1240,"s":"m2","f":"rnbq2kr/ppp3pp/4P2n/3p2NQ/4p3/B1P5/P1P2PPP/R3KB1R w - -","k":"h5f7","r":"h6f7"},{"id":1241,"s":"m2","f":"2k1r3/pp4p1/2p1Nn2/1q2b2p/6P1/8/1P1Q2PP/3R2K1 w - -","k":"d2d8","r":"e8d8"},{"id":1243,"s":"m2","f":"r3nrk1/2p1Q1pp/p1b1Pp2/np4B1/6q1/1B3N2/PP3PPP/R3R1K1 w - -","k":"e7f8","r":"g8f8"},{"id":1244,"s":"m2","f":"5R2/1p4pk/p5pn/P4p2/1R5P/6P1/3Q3K/r4q2 w - -","k":"d2h6","r":"g7h6"},{"id":1246,"s":"m2","f":"4R2r/1r1qQbk1/3P1p1p/2B2Pp1/6P1/7P/8/6K1 w - -","k":"e7f6","r":"g7f6"},{"id":1247,"s":"m2","f":"5NB1/4pq1n/4rknK/3Q1p2/b2P4/8/8/8 w - -","k":"d5e6","r":"f7e6"},{"id":1248,"s":"m2","f":"8/1p3pp1/r4b1k/5PRn/8/1P2B2K/4r1P1/8 w - -","k":"g5h5","r":"h6h5"},{"id":1250,"s":"m2","f":"2krr3/1p1n2pn/p2R1bp1/2P2p2/NP3BP1/P6P/4B1K1/5R2 w - -","k":"d6c6","r":"b7c6"},{"id":1252,"s":"m2","f":"b1n2rk1/p4p1p/6pQ/1p1N3n/8/1P4qP/PB2B1P1/2R4K w - -","k":"h6f8","r":"g8f8"},{"id":1253,"s":"m2","f":"4rk1r/1pp3p1/1Q1p2p1/5p2/Rn1p3B/1B1P3P/1PP1QPP1/7K w - -","k":"a4a8","r":"e8a8"},{"id":1254,"s":"m2","f":"k7/ppp2p2/NbN3p1/5q1p/4np2/PQ5P/1PP2PP1/6K1 w - -","k":"b3b6","r":"c7b6"},{"id":3743,"s":"m3","f":"k1r4r/1p6/nP6/5p1q/5Bn1/R5P1/5P2/5BK1 w - -","k":"a3a6","r":"b7a6","w":{"f1g2":"c8c6"}},{"id":3745,"s":"m3","f":"3q1r1k/4N1pp/5pb1/8/R1Q5/8/6PP/7K w - -","k":"c4g8","r":"f8g8","w":{"e7g6":"h7g6"}},{"id":3748,"s":"m3","f":"r5nr/pp2bppp/5k2/3Qp1q1/4P3/2P5/5PPP/RN3RK1 w - -","k":"a1a6","r":"b7a6","w":{"d5c6":"e7d6"}},{"id":3749,"s":"m3","f":"2r1q1r1/7k/p2pNbpp/1p6/4P3/3R3Q/PnP4P/1K6 w - -","k":"h3h6","r":"h7h6","w":{"d3h3":"f6h4"}},{"id":3755,"s":"m3","f":"r4kr1/ppRb1p1Q/4pP1P/3n4/1p1N3R/q7/P4PP1/6K1 w - -","k":"h7g7","r":"g8g7","w":{"h6g7":"f8g8"}},{"id":3756,"s":"m3","f":"r1b2knr/ppN2ppp/2n5/8/8/8/qPPQ1PPP/2KR1B1R w - -","k":"d2d6","r":"g8e7","w":{"d6d8":"c6d8"}},{"id":3757,"s":"m3","f":"8/5K1n/r2p2r1/4k3/4p3/6P1/5N2/3R1R2 w - -","k":"f2g4","r":"g6g4","w":{"f1f5":"e5f5"}},{"id":3758,"s":"m3","f":"8/8/2N4R/5pn1/4r1k1/4r3/6K1/5R2 w - -","k":"c6e5","r":"e4e5","w":{"f1f4":"g4f4"}},{"id":3759,"s":"m3","f":"4kb1r/pr1p1ppp/2p5/1N2P1B1/q7/P7/1P1Q1PPP/3RK2R w - -","k":"d2d7","r":"b7d7","w":{"b5c7":"d7c7"}},{"id":3760,"s":"m3","f":"r2q1nk1/pp2npp1/2p1p3/3pP2Q/1b1P2PN/2N1B3/PPP2PK1/7R w - -","k":"h5h8","r":"g8h8","w":{"h4g6":"h8g8"}},{"id":3763,"s":"m3","f":"7k/6Rp/2b2nP1/5qn1/8/1Q6/6R1/7K w - -","k":"b3g8","r":"f6g8","w":{"g7h7":"g5h7"}},{"id":3764,"s":"m3","f":"r1b2k1r/1ppp3p/p7/2bNP1NB/6Pp/2P3q1/PP4P1/R1BQ3K w - -","k":"g5e6","r":"d7e6","w":{"c1h6":"f8g8"}},{"id":3765,"s":"m3","f":"r1bq1r1k/pp4b1/2p3p1/4p1Qn/2B1P3/2N5/PPP2PP1/2K4R w - -","k":"h1h5","r":"g6h5","w":{"g5h5":"g7h6"}},{"id":3766,"s":"m3","f":"3rkb1r/p1Rnpppp/8/8/Q2BP3/3B3P/P1Pq1PP1/5RK1 w - -","k":"a4d7","r":"d8d7","w":{"c7c8":"d7d8"}},{"id":3767,"s":"m3","f":"4r3/1R4pp/p2r4/kn2pp2/8/2RNK1P1/1P3P1P/8 w - -","k":"c3a3","r":"b5a3","w":{"b2b4":"a5a4"}},{"id":3768,"s":"m3","f":"5k2/r2R2n1/2n3P1/2N5/3p4/Q5b1/P2q3r/K7 w - -","k":"c5e6","r":"f8e8","w":{"a3e7":"c6e7"}},{"id":3769,"s":"m3","f":"r1b3kr/ppp1Bp1p/1b6/n2P4/2p3q1/2Q2N2/P4PPP/R3R1K1 w - -","k":"c3h8","r":"g8h8","w":{"e7f6":"g4g7"}},{"id":3771,"s":"m3","f":"2R5/kp6/Pbp5/5Q2/2rQ4/P7/5P2/6K1 w - -","k":"c8a8","r":"a7a8","w":{"f5c8":"a8a7"}},{"id":3773,"s":"m3","f":"4R3/kpp5/pb3q2/1r6/8/7Q/r2P1PB1/6K1 w - -","k":"e8a8","r":"a7a8","w":{"h3c8":"a8a7"}},{"id":3774,"s":"m3","f":"r2qbb1r/1pp1k1p1/p1n4p/3p4/3Pn1QP/1B6/PPP2PP1/RN2R1K1 w - -","k":"e1e4","r":"c6e5","w":{"e4e5":"e7d6"}},{"id":3775,"s":"m3","f":"2q2rk1/5Npp/4Q3/8/8/8/6PP/7K w - -","k":"f7h6","r":"g8h8","w":{"e6g8":"f8g8"}},{"id":3778,"s":"m3","f":"3r3k/pbp1N1pp/3q4/2p1nR2/2B4Q/P3P3/1PP3P1/2K5 w - -","k":"e7g6","r":"e5g6","w":{"h4h7":"h8h7"}},{"id":3779,"s":"m3","f":"3n2rk/p6p/1p4r1/5N2/3pP3/1P2R2Q/P1q3PP/6K1 w - -","k":"h3h7","r":"h8h7","w":{"e3h3":"g6h6"}},{"id":3780,"s":"m3","f":"r1b1Nk2/pp2nPrp/1qp5/2n3N1/2p2Q2/8/PPP3PP/R1B2R1K w - -","k":"g5h7","r":"g7h7","w":{"f4h6":"h7h6"}},{"id":3783,"s":"m3","f":"4r1k1/pR3pp1/1n3P1p/q2p4/5N1P/P1rQpP2/8/2B2RK1 w - -","k":"d3g6","r":"f7g6","w":{"b7g7":"g8h8"}},{"id":3786,"s":"m3","f":"1Q6/8/8/7p/6pp/6nk/5KN1/8 w - -","k":"b8g3","r":"h4g3","w":{"f2g1":"h5h4"}},{"id":3787,"s":"m3","f":"8/8/1B2p3/1N6/8/2Nn4/3n2K1/4k3 w - -","k":"b6f2","r":"d3f2","w":{"b5d4":"e6e5"}},{"id":3788,"s":"m3","f":"3r1r1k/1Q2Bppp/p1bpp3/1p3P2/3QPR2/2n4R/PPP1B1PP/7K w - -","k":"d4g7","r":"h8g7","w":{"f4g4":"g7h8","h3g3":"g7h8"}},{"id":3789,"s":"m3","f":"r1b1rqk1/5p2/5Pp1/ppp1B1Q1/8/1P1P3R/P5PP/5RK1 w - -","k":"g5g6","r":"f7g6","w":{"f6f7":"f8f7"}},{"id":3791,"s":"m3","f":"2kr1b1r/pp6/2n1P1p1/3N3p/2BP1BP1/3K1Q2/PPP5/6q1 w - -","k":"d5b6","r":"a7b6","w":{"f3c6":"b7c6"}},{"id":3792,"s":"m3","f":"8/6p1/4b1Rp/4q2k/7b/1B6/2PB2Q1/2K5 w - -","k":"g2g4","r":"e6g4","w":{"g6h6":"g7h6"}},{"id":3793,"s":"m3","f":"r4r1k/pppqNppp/3p1B2/4p3/3nP3/3P1b2/PPPQ1PPP/R4RK1 w - -","k":"f6g7","r":"h8g7","w":{"d2g5":"g7h8"}},{"id":3794,"s":"m3","f":"1r3r2/1b2p3/p2p2R1/k1pQ4/1p1n4/1P2N1Pq/2P2P2/6K1 w - -","k":"d5c5","r":"d6c5","w":{"e3c4":"a5b5"}},{"id":3798,"s":"m3","f":"r1b1kb1r/3pnppp/p6n/qp4N1/8/PQ6/B4PPP/1NBR2K1 w - -","k":"b3f7","r":"h6f7","w":{"a2f7":"e8d8"}},{"id":3799,"s":"m3","f":"r4rk1/pbq1bp1p/2p1pQp1/4N3/8/4P3/PB3PPP/RB3RK1 w - -","k":"f6h8","r":"g8h8","w":{"e5f7":"h8g8"}},{"id":3800,"s":"m3","f":"r1bnr1k1/1p2b1pp/1q2pn2/p2p2N1/3P1N2/3Q4/PP3PPP/RBB2RK1 w - -","k":"d3h7","r":"f6h7","w":{"b1h7":"g8h8"}},{"id":3801,"s":"m3","f":"5kr1/ppp1r1pR/1q1p1p2/1b3P1B/4P3/1Q6/PPP3P1/1K5R w - -","k":"b3g8","r":"f8g8","w":{"h7h8":"g8h8"}},{"id":3802,"s":"m3","f":"6r1/5ppk/7p/2Q1N2P/6Q1/8/8/7K w - -","k":"g4g6","r":"f7g6","w":{"h5g6":"h7h8"}},{"id":3803,"s":"m3","f":"8/8/3p4/r2Rb3/2P5/pN6/k1K5/8 w - -","k":"d5d1","r":"a5a8","w":{"d1a1":"e5a1"}},{"id":3804,"s":"m3","f":"2b2r1r/8/1BQp3q/8/1k3b2/8/1PP5/K4n2 w - -","k":"b6a5","r":"b4a5","w":{"c2c3":"d6d5"}},{"id":3805,"s":"m3","f":"6nr/p1p2Bpp/1p1bQ3/4p1k1/4P3/2N5/PPP1KP1q/R7 w - -","k":"a1g1","r":"h2g1","w":{"e6f5":"g5h6"}},{"id":3807,"s":"m3","f":"6k1/5ppp/q3n1b1/8/p6Q/Bn1r4/5PPP/3RR1K1 w - -","k":"h4d8","r":"d3d8","w":{"d1d8":"e6d8"}},{"id":3808,"s":"m3","f":"5K2/1r6/ppn1k1rn/4p3/q3P3/2P2N2/1Q6/3R1R2 w - -","k":"f3g5","r":"g6g5","w":{"f1f6":"e6f6"}},{"id":3810,"s":"m3","f":"6rk/p6p/2p2P1P/1p1prNQ1/4q3/2P4R/P2nNbP1/4R2K w - -","k":"g5g7","r":"g8g7","w":{"h6g7":"h8g8"}},{"id":3811,"s":"m3","f":"7k/7p/4b3/4b2q/8/2B5/5Q1P/7K w - -","k":"f2f8","r":"e6g8","w":{"f8f6":"e5f6"}},{"id":3815,"s":"m3","f":"5rk1/5ppp/p1B5/2Q1Pb2/1r6/Q7/1PP3PP/1K1R3R w - -","k":"c5f8","r":"g8f8","w":{"d1d8":"f8e7","a3b4":"f8g8"}},{"id":3816,"s":"m3","f":"k7/1pp5/3b4/p7/1nQNB3/3P1P2/2Pr3q/1R3K2 w - -","k":"c4a6","r":"b4a6","w":{"e4b7":"a8a7"}},{"id":3820,"s":"m3","f":"rn3rk1/p2p1ppp/4p3/2QPP3/8/2R2N2/PQ3PPP/5RK1 w - -","k":"c5f8","r":"g8f8","w":{"c3c8":"f8e7"}},{"id":3825,"s":"m3","f":"7k/pp2pr1n/2np1qPQ/5N2/4Pp2/1P6/2P5/1K5R w - -","k":"h6f8","r":"f7f8","w":{"h1h7":"h8g8"}},{"id":3827,"s":"m3","f":"6nk/1R6/4NnP1/8/8/1p6/r5r1/4KR2 w - -","k":"f1h1","r":"g2h2","w":{"b7h7":"f6h7"}},{"id":3829,"s":"m3","f":"1r4k1/1b2KNpp/8/2pp3P/7B/2Q2pp1/4p3/5r2 w - -","k":"c3g7","r":"g8g7","w":{"h4f6":"g7g8"}},{"id":3830,"s":"m3","f":"R7/1p6/P1p5/1kp5/2rq4/P7/3Q4/7K w - -","k":"d2a5","r":"b5a5","w":{"a6b7":"a5b6"}},{"id":3831,"s":"m3","f":"r1b2rk1/pp5R/2p1p1B1/3pP1b1/2P5/2N1P3/PPQ2P2/3RK3 w - -","k":"g6f7","r":"f8f7","w":{"c2g6":"f7g7"}},{"id":3832,"s":"m3","f":"1kb5/p1NnNn2/1p1P4/P1p1P3/1P6/5pq1/6B1/6K1 w - -","k":"e7c6","r":"b8b7","w":{"a5a6":"b7c6"}},{"id":3833,"s":"m3","f":"2R5/5pkp/p3p1r1/3bP1P1/3NqQP1/8/5P2/6K1 w - -","k":"f4f6","r":"g6f6","w":{"e5f6":"g7g6"}},{"id":3836,"s":"m3","f":"4kb2/3p1p1b/4pB2/8/1Pn4K/4QB2/8/5q2 w - -","k":"e3e6","r":"f7e6","w":{"f3h5":"h7g6"}},{"id":3837,"s":"m3","f":"8/2pr2rp/4R1qk/3Q2b1/6P1/6KP/8/3B4 w - -","k":"d5g5","r":"h6g5","w":{"h3h4":"g5h6"}},{"id":3838,"s":"m3","f":"b1R2Nrk/5Rp1/8/1p1p1pK1/1P1P4/2P5/8/r7 w - -","k":"f8g6","r":"h8h7","w":{"f7g7":"g8g7"}},{"id":3839,"s":"m3","f":"r1b1n1rk/1p3p1p/p2p4/5PB1/7Q/1n1R4/P1P3RP/q2B2K1 w - -","k":"h4h7","r":"h8h7","w":{"d3h3":"h7g7"}},{"id":3841,"s":"m3","f":"r2q1k1r/ppp1nppp/4bN2/b2nN1Q1/3P1BP1/2PB4/PP6/R3K2R w - -","k":"g5g7","r":"f8g7","w":{"f4h6":"g7f6"}},{"id":3842,"s":"m3","f":"r1r3k1/5ppp/7q/3R4/3R2Q1/7P/6P1/6K1 w - -","k":"g4c8","r":"a8c8","w":{"d5d8":"c8d8"}},{"id":3845,"s":"m3","f":"4r3/5R2/p5pp/6k1/8/1B4KP/P1P1r3/8 w - -","k":"h3h4","r":"g5h5","w":{"f7f5":"g6g5"}},{"id":3848,"s":"m3","f":"4N2k/pQ4b1/2np2pp/4p2n/4q3/8/1P4PP/5RBK w - -","k":"b7g7","r":"h5g7","w":{"f1f8":"h8h7"}},{"id":3850,"s":"m3","f":"Q4b2/3Ppk1K/3n4/4pn2/8/2N5/8/5q2 w - -","k":"a8e8","r":"d6e8","w":{"d7d8n":"f7f6"}},{"id":3851,"s":"m3","f":"5rk1/pp2R2p/2b2Pp1/2pp4/5R2/6Q1/Pq4PP/6K1 w - -","k":"g3g6","r":"h7g6","w":{"e7g7":"g8h8"}},{"id":3853,"s":"m3","f":"3rk3/2R1n1b1/4B1np/3pP2Q/1p1q1N1P/1P4P1/5P1K/8 w - -","k":"h5g6","r":"e7g6","w":{"e6f7":"e8f8"}},{"id":3854,"s":"m3","f":"2r2rk1/p3qp1p/1p2p1pQ/nP1bR3/8/P2B4/1BP2PPP/3R2K1 w - -","k":"h6h7","r":"g8h7","w":{"e5h5":"h7g8"}},{"id":3855,"s":"m3","f":"2b2r1k/2Q2ppp/p3p1r1/2p5/2B1P3/2Q2P1P/P4P2/B5RK w - -","k":"c3g7","r":"g6g7","w":{"a1g7":"h8g8"}},{"id":3857,"s":"m3","f":"B1k1K3/3p4/Nb1P4/q1nQ4/8/8/8/8 w - -","k":"a8b7","r":"c5b7","w":{"d5c6":"d7c6"}},{"id":3858,"s":"m3","f":"2b1k1r1/2r2p2/4pQ2/4R3/ppqNpP2/8/PPP3PP/2KR4 w - -","k":"f6d8","r":"e8d8","w":{"d4c6":"d8e8"}},{"id":3859,"s":"m3","f":"2b2r1k/1p2qp1p/p1r2b2/3p1pQ1/3BP2P/7B/PPP5/1K3RR1 w - -","k":"g5g7","r":"f6g7","w":{"d4g7":"h8g8"}},{"id":3860,"s":"m3","f":"r5rk/pp1b1p1p/1qn1pPpQ/5nPP/5P2/1PP5/2B5/R1B1K2R w - -","k":"h6h7","r":"h8h7","w":{"h5g6":"h7g6"}},{"id":3861,"s":"m3","f":"k2rR1nr/pp4pp/1qn5/8/5BQ1/3B4/PP4PP/R6K w - -","k":"g4c8","r":"c6b8","w":{"c8b8":"d8b8"}},{"id":3863,"s":"m3","f":"2r1kb1r/1b3pp1/p3N2p/1p2P3/5P1B/2PBq2P/P5PK/3R1R2 w - -","k":"d3b5","r":"a6b5","w":{"e6c7":"c8c7"}},{"id":3864,"s":"m3","f":"5bkr/2p3pp/R3P3/Q7/8/pP5q/P1P4P/6RK w - -","k":"g1g7","r":"f8g7","w":{"a6a8":"g7f8"}},{"id":3865,"s":"m3","f":"5k2/pp3pb1/3p1N2/2pP1r2/2P4Q/2B5/PP2q2P/6RK w - -","k":"h4h8","r":"g7h8","w":{"g1g8":"f8e7"}},{"id":3868,"s":"m3","f":"2rn1k1r/1R3p1p/6p1/2b3P1/5nNP/1B5q/5P2/3Q2K1 w - -","k":"d1d8","r":"c8d8","w":{"b7f7":"f8g8"}},{"id":3869,"s":"m3","f":"3r1k2/1bb2p1p/6pN/6Pq/B4n2/6P1/5P2/3QR1K1 w - -","k":"d1d8","r":"c7d8","w":{"e1e8":"f8g7"}},{"id":3870,"s":"m3","f":"5rk1/5p1p/2b3pP/5PPq/5n2/Q7/B2R4/4R1K1 w - -","k":"a3f8","r":"g8f8","w":{"d2d8":"c6e8"}},{"id":3871,"s":"m3","f":"5rk1/5p1p/1b6/2qp2p1/5PP1/8/1B4K1/RQ6 w - -","k":"b1h7","r":"g8h7","w":{"a1h1":"h7g6"}},{"id":3873,"s":"m3","f":"r1b2k1r/1p1p1pp1/p2P4/4N1Bp/3p4/8/PPB2P2/2K1R3 w - -","k":"e5g6","r":"f7g6","w":{"c2g6":"d4d3"}},{"id":3874,"s":"m3","f":"3r1k2/1b3p1p/2n3p1/5PPq/B4n2/8/6P1/3QR1K1 w - -","k":"d1d8","r":"c6d8","w":{"e1e8":"f8g7"}},{"id":3876,"s":"m3","f":"r1b1qr2/1p3p2/p3pk2/4N1bp/7P/2PQ2B1/P5P1/1B5K w - -","k":"e5g4","r":"h5g4","w":{"g3e5":"f6e5"}},{"id":3878,"s":"m3","f":"r6k/pppnNr1p/5p1Q/2Q2N2/2n2P2/4R3/PPP3PP/6K1 w - -","k":"e7g6","r":"h8g8","w":{"c5c4":"a7a6","h6g7":"f7g7","c5d5":"a7a6"}},{"id":3880,"s":"m3","f":"5r2/b4KPk/3R3p/8/8/7r/5p2/4B3 w - -","k":"g7f8n","r":"h7h8","w":{"e1c3":"a7d4"}},{"id":3881,"s":"m3","f":"r1b5/pp4kp/6p1/3p2Nq/3P4/Q5P1/PPP3P1/4R1K1 w - -","k":"a3e7","r":"g7h6","w":{"e7f8":"h6g5"}},{"id":3882,"s":"m3","f":"7r/3qNN2/7Q/5r1R/4k3/3bPn2/1p3P2/3K4 w - -","k":"h6f4","r":"f5f4","w":{"h5e5":"f3e5"}},{"id":3883,"s":"m3","f":"r1bq1k1r/pp2R1pp/2pp1p2/1n1N4/8/3P1Q2/PPP2PPP/R1B3K1 w - -","k":"f3f6","r":"g7f6","w":{"c1h6":"f8g8"}},{"id":3884,"s":"m3","f":"2r1kb1r/1ppb1p2/5n2/4N3/6pq/1Q6/P1P1RPP1/R5K1 w - -","k":"b3f7","r":"e8d8","w":{"f7d7":"f6d7"}},{"id":3885,"s":"m3","f":"8/8/6R1/1p5p/p1b2K1k/2P2P2/1P4PP/1r6 w - -","k":"g6g3","r":"c4e6","w":{"g3h3":"e6h3"}},{"id":3888,"s":"m3","f":"3bk1nr/p4ppp/nr6/8/1B1P1Q2/2P2N1q/P3B3/5RK1 w - -","k":"f4f7","r":"e8f7","w":{"f3e5":"f7e6"}},{"id":3889,"s":"m3","f":"r3r3/3R1Q2/pqb1p1pk/1p4N1/6P1/4P3/Pb3P1P/2R3K1 w - -","k":"h2h4","r":"e8h8","w":{"f7h7":"h8h7"}},{"id":3890,"s":"m3","f":"1r4B1/4N1kp/3Q4/6pP/3b4/5P2/1r1q4/K7 w - -","k":"d6h6","r":"g7h6","w":{"e7f5":"h6h5"}},{"id":3891,"s":"m3","f":"1kN1n3/R1n5/1K6/3R4/4r3/8/8/8 w - -","k":"a7b7","r":"b8c8","w":{"b7b8":"c8b8"}},{"id":3893,"s":"m3","f":"k1n5/p4Q2/8/3p4/1N4p1/4qb1P/6B1/7K w - -","k":"f7d5","r":"f3d5","w":{"g2d5":"a8b8"}},{"id":3894,"s":"m3","f":"4B2r/8/8/3K2p1/5kPp/R6P/5rP1/4N3 w - -","k":"g2g3","r":"h4g3","w":{"a3f3":"f2f3"}},{"id":3895,"s":"m3","f":"8/2p3r1/1p5p/5K1k/8/R5P1/1P4P1/8 w - -","k":"g3g4","r":"g7g4","w":{"a3h3":"g4h4"}},{"id":3897,"s":"m3","f":"8/4Np2/7p/4b1pk/1r2P2P/5PP1/2R2K2/8 w - -","k":"g3g4","r":"h5h4","w":{"f2g2":"h6h5"}},{"id":3898,"s":"m3","f":"r4rk1/ppqb1p1p/1nn1p1p1/2b3N1/2N5/PP1BP2P/1B3PP1/R2Q1K1R w - -","k":"d1h5","r":"h7h6","w":{"h5h6":"e6e5"}},{"id":3899,"s":"m3","f":"R7/5qp1/5pk1/5p1r/5K1P/6P1/8/3Q4 w - -","k":"d1h5","r":"g6h5","w":{"a8h8":"h5g6"}},{"id":3903,"s":"m3","f":"r4r1k/2Q2p1p/5p2/p2pbN2/1ppB3Q/1P2P3/P1PP2PP/R5K1 w - -","k":"h4f6","r":"e5f6","w":{"d4f6":"h8g8"}},{"id":3905,"s":"m3","f":"7r/3Q2r1/p7/1Nk5/8/1P6/6q1/R3K3 w - -","k":"d7d6","r":"c5b5","w":{"a1a5":"b5a5"}},{"id":3907,"s":"m3","f":"2brrQ2/pk6/2np4/3N4/R1PQ4/8/KP6/8 w - -","k":"a4a7","r":"c6a7","w":{"d4b6":"b7a8"}},{"id":3909,"s":"m3","f":"8/8/8/8/5Np1/6K1/8/5N1k w - -","k":"f4h3","r":"g4h3","w":{"g3f2":"h3h2"}},{"id":3911,"s":"m3","f":"k5r1/1pK5/nP5p/1P5P/R7/5p2/6r1/8 w - -","k":"a4a6","r":"b7a6","w":{"b6b7":"a8a7"}},{"id":3912,"s":"m3","f":"r3k3/4bR2/pp2P1p1/2pp2qp/3Pp3/4P1P1/PP1B3P/5QK1 w - -","k":"f7f8","r":"e7f8","w":{"f1f7":"e8d8"}},{"id":3913,"s":"m3","f":"8/4R3/1Nnk1p2/2r2P2/3pp1K1/8/8/8 w - -","k":"e7d7","r":"d6e5","w":{"d7d5":"c5d5"}},{"id":3914,"s":"m3","f":"r1bQ1rk1/pppnnp1p/3bpB2/8/3P4/3B4/PPP2PPP/R2QK1NR w - -","k":"d3h7","r":"g8h7","w":{"d1h5":"h7g8"}},{"id":3915,"s":"m3","f":"1k1r3r/ppNb2pq/8/1p2Bp2/8/6P1/1P3PB1/2R3K1 w - -","k":"c7d5","r":"b8a8","w":{"d5b6":"a7b6"}},{"id":3916,"s":"m3","f":"1b2n3/1rp5/2kPB3/2P1P3/P2P4/8/4Q3/Kn5q w - -","k":"e2h5","r":"h1h5","w":{"d6d7":"b1d2"}},{"id":3921,"s":"m3","f":"3rr1k1/1pp2p2/p1q2B2/3n2P1/3P4/P2Q1R2/1P4K1/6R1 w - -","k":"d3h7","r":"g8h7","w":{"g1h1":"h7g6"}},{"id":3922,"s":"m3","f":"r2q1r2/4bpk1/p1n1p3/1pN3np/2pP4/4PpBb/PPQ4P/1B1RK1R1 w - -","k":"c2h7","r":"g5h7","w":{"g3e5":"g7h6"}},{"id":3923,"s":"m3","f":"3N4/7p/6p1/4Bn1k/6R1/7K/6P1/2r1q3 w - -","k":"g4g5","r":"h5g5","w":{"d8f7":"g5h5"}},{"id":3925,"s":"m3","f":"r1kr4/pp3Ppp/2nPp3/4B3/2QP4/1N6/PQP3P1/R3KB2 w - -","k":"c4c6","r":"b7c6","w":{"f1a6":"c8b8"}},{"id":3929,"s":"m3","f":"rnb2k2/pppp1p1p/5p2/8/2BN4/8/P2K1P1q/4R1R1 w - -","k":"e1e8","r":"f8e8","w":{"g1g8":"e8e7"}},{"id":3930,"s":"m3","f":"3q2bk/6p1/3B2K1/8/5Q1p/8/8/8 w - -","k":"f4h6","r":"g7h6","w":{"d6e5":"d8f6"}},{"id":3931,"s":"m3","f":"r1kb2n1/pp4p1/2nPp2r/4N3/2Q5/8/PPPP1qP1/R1BK1B2 w - -","k":"c4c6","r":"b7c6","w":{"f1a6":"c8b8"}},{"id":3932,"s":"m3","f":"rn3rk1/p4pbp/qp3Bp1/3NP3/2pp4/5b2/PPPQ1PPP/R2R2K1 w - -","k":"d2h6","r":"g7f6","w":{"d5f6":"g8h8","e5f6":"c4c3"}},{"id":3933,"s":"m3","f":"r2q1r1k/1b4n1/p3p1nN/1p1p4/2p5/1P1BP2R/PBPP2PP/5RK1 w - -","k":"h6f7","r":"h8g8","w":{"h3h8":"g6h8"}},{"id":3934,"s":"m3","f":"Rnk4r/1q4p1/1PbQP2p/3p4/3p4/8/3p2PP/6K1 w - -","k":"a8b8","r":"b7b8","w":{"d6c6":"b8c7"}},{"id":3935,"s":"m3","f":"r1b3kr/pppp1qbp/6p1/3Q2B1/8/8/PPP3PP/RN2R1K1 w - -","k":"e1e8","r":"g7f8","w":{"g5h6":"g6g5"}},{"id":3938,"s":"m3","f":"k2r4/pnR5/N7/4Q3/8/1q6/8/K7 w - -","k":"c7c8","r":"d8c8","w":{"e5b8":"c8b8"}},{"id":3939,"s":"m3","f":"1rkb4/3pPB2/K1p5/8/8/8/2R5/8 w - -","k":"c2c6","r":"d7c6","w":{"f7e6":"c8c7"}},{"id":3940,"s":"m3","f":"5B2/p7/qpB5/1p1p1n2/b1k1r3/RN1np3/PPNR3K/8 w - -","k":"a3a4","r":"a6a4","w":{"c2a3":"a4a3"}},{"id":3941,"s":"m3","f":"8/1p1r3q/b1n1NK2/2bk4/4p3/N7/3PQ3/5B2 w - -","k":"e2c4","r":"a6c4","w":{"f1c4":"d5d6"}},{"id":3943,"s":"m3","f":"2R5/b7/8/7Q/N7/1k1q4/p1N2r2/7K w - -","k":"h5b5","r":"d3b5","w":{"c8c3":"b3a4"}},{"id":3951,"s":"m3","f":"2r4k/5rp1/pb3p1p/npQP1P2/2p1B1RQ/7R/PB4PP/7K w - -","k":"h4h6","r":"g7h6","w":{"h3h6":"f7h7"}},{"id":3953,"s":"m3","f":"1rq2b2/p4Q2/2p1p1pk/1p4N1/3P4/2P3P1/PP5P/6K1 w - -","k":"f7h7","r":"h6g5","w":{"h7h4":"g5f5"}},{"id":3954,"s":"m3","f":"5r1r/ppn2p1k/2pRn3/5NR1/6pP/8/PP6/2K5 w - -","k":"g5g7","r":"e6g7","w":{"d6h6":"h7g8"}},{"id":3955,"s":"m3","f":"1kN5/pn1KNp1q/1pQ5/5n2/8/8/8/8 w - -","k":"c6b6","r":"a7b6","w":{"e7c6":"b8a8"}},{"id":3957,"s":"m3","f":"r1rbb3/1R3pkp/2pBp1p1/4P3/Qp5P/6P1/P2Q1P2/5BK1 w - -","k":"d2h6","r":"g7h6","w":{"d6f8":"h6h5"}},{"id":3958,"s":"m3","f":"1r1q2k1/5p1p/2p5/p2n1N2/3p4/1P1P3P/P2Q2P1/4R2K w - -","k":"e1e8","r":"d8e8","w":{"d2g5":"g8h8"}},{"id":3959,"s":"m3","f":"3Q4/5pp1/r5qk/4P1N1/6P1/4K3/8/8 w - -","k":"g5f7","r":"g6f7","w":{"d8h4":"f7h5"}},{"id":3960,"s":"m3","f":"k1r5/p2R4/N1P3pp/5p2/8/KP2p3/2P2r2/8 w - -","k":"d7b7","r":"f2f1","w":{"b7b8":"c8b8"}},{"id":3962,"s":"m3","f":"r3kBn1/3p1NpP/2P2p2/b2PN3/8/1q6/8/K7 w - -","k":"c6d7","r":"e8f8","w":{"e5g6":"f8f7"}},{"id":3963,"s":"m3","f":"r3Bb1r/pQ6/2p2p1p/k3q3/4P3/2N1B3/PP4PP/6K1 w - -","k":"b2b4","r":"f8b4","w":{"e3b6":"a7b6"}},{"id":3964,"s":"m3","f":"8/1R6/K7/3N4/k7/n7/1P6/2n1b3 w - -","k":"b2b3","r":"c1b3","w":{"b7b4":"e1b4"}},{"id":3965,"s":"m3","f":"k1r5/pr6/1b6/1N2Qn2/4B1p1/5pBq/5P2/R5K1 w - -","k":"e5b8","r":"c8b8","w":{"a1a7":"b6a7"}},{"id":3967,"s":"m3","f":"2k5/1R1b4/PK6/2BN4/4n3/2p5/1b6/5r2 w - -","k":"b7b8","r":"c8b8","w":{"a6a7":"b8c8"}},{"id":3968,"s":"m3","f":"5r2/ppR2Nbk/1n3qp1/1b5p/8/1B6/P2Q1PPP/3R2K1 w - -","k":"d2h6","r":"h7g8","w":{"h6h8":"g7h8"}},{"id":3969,"s":"m3","f":"r3n3/4R1rk/p1b2pN1/qp3Qpp/8/1B6/PPP2PPP/R5K1 w - -","k":"g6f8","r":"h7h6","w":{"f5h7":"g7h7","f5g6":"g7g6"}},{"id":3974,"s":"m3","f":"2r2b2/5Rpk/5pR1/5P2/6N1/8/3r3P/6K1 w - -","k":"g4f6","r":"h7h8","w":{"g6h6":"g7h6"}},{"id":3976,"s":"m3","f":"3r1k1r/ppR2ppp/3n4/6q1/2B2p2/3Q4/PPP3PP/4R1K1 w - -","k":"d3d6","r":"d8d6","w":{"c7f7":"f8g8"}},{"id":3977,"s":"m3","f":"2r2rk1/ppq2pp1/2n1p3/8/2PPN3/6P1/P3QPK1/R1R5 w - -","k":"e4f6","r":"g7f6","w":{"e2g4":"g8h8"}},{"id":3978,"s":"m3","f":"2B1N1K1/1n6/5pkp/6pr/6P1/8/8/5r2 w - -","k":"c8f5","r":"f1f5","w":{"e8g7":"b7a5"}},{"id":3979,"s":"m3","f":"4rr2/pb3pkp/1qp5/3p1Q2/3n4/2N4P/PPP2PP1/2B1R1K1 w - -","k":"c1h6","r":"g7h6","w":{"f5f6":"h6h5"}},{"id":3980,"s":"m3","f":"3r2k1/p4rP1/1b1q1P2/n1p1p3/1p6/3B1NR1/P4P1P/6RK w - -","k":"d3h7","r":"g8h7","w":{"g7g8q":"d8g8","g3h3":"h7g8"}},{"id":3983,"s":"m3","f":"4K1kr/3pn2p/5b1P/3n4/6BQ/8/8/8 w - -","k":"g4e6","r":"d7e6","w":{"h4g4":"e7g6"}},{"id":3984,"s":"m3","f":"rn3r1k/pppq1p1p/8/4p3/2B5/1P6/PBP2P1P/R5RK w - -","k":"b2e5","r":"f7f6","w":{"e5f6":"f8f6"}},{"id":3985,"s":"m3","f":"1rb5/3kpB2/1n1bN2Q/8/4PN2/Q7/8/1K6 w - -","k":"f7e8","r":"d7e8","w":{"h6h5":"e8d7"}},{"id":3986,"s":"m3","f":"3r1k2/pb1q1ppQ/1p2pb1p/8/3N4/P3B3/1P3PPP/1Br1R1K1 w - -","k":"h7h8","r":"f8e7","w":{"d4f5":"e6f5"}},{"id":3988,"s":"m3","f":"4r2k/p2qr1pp/1p3b2/2p5/3nNPR1/1P1P3Q/PB5P/6RK w - -","k":"h3h7","r":"h8h7","w":{"e4f6":"g7f6"}},{"id":3992,"s":"m3","f":"2b1kb1r/1r1n1ppp/p1N1q3/4Q3/1p2N3/8/PPP1B1PP/1K1R3R w - -","k":"e4f6","r":"g7f6","w":{"e5e6":"f7e6"}},{"id":3993,"s":"m3","f":"2kr4/1b1n1R2/2nBp3/2NpP2r/6pp/3B4/1PP3PP/R5K1 w - -","k":"a1a8","r":"b7a8","w":{"d3a6":"a8b7"}},{"id":3998,"s":"m3","f":"r3r1k1/pp1b1pb1/1n3qN1/6R1/2p1Bp2/B1P3P1/P1QPP3/4K2R w - -","k":"h1h8","r":"g7h8","w":{"g6e7":"g8f8"}},{"id":4000,"s":"m3","f":"r4rk1/q4pp1/p3p2R/1b1nP3/n7/1N1B2Q1/1PP3PP/2KR4 w - -","k":"h6h8","r":"g8h8","w":{"g3h3":"h8g8","g3h4":"h8g8"}},{"id":4001,"s":"m3","f":"r4r1k/p5Rp/1p3pb1/2P4N/2B5/P7/6PP/B2n2K1 w - -","k":"g7g8","r":"f8g8","w":{"a1f6":"g8g7"}},{"id":4002,"s":"m3","f":"8/6R1/4Np1n/3p3k/2p2R2/1r2n2P/3r2P1/6K1 w - -","k":"f4h4","r":"h5h4","w":{"g2g3":"h4h5"}},{"id":4003,"s":"m3","f":"2Bnk3/6K1/1N6/3Nn3/1p6/8/8/8 w - -","k":"c8d7","r":"e5d7","w":{"d5c7":"e8e7"}},{"id":4004,"s":"m3","f":"r6r/4n1N1/p2b1p2/1pp1k1p1/2p1P2p/2P1BP1P/PP3PK1/3R2R1 w - -","k":"e3d4","r":"c5d4","w":{"c3d4":"e5f4"}},{"id":4006,"s":"m3","f":"6k1/1p1q2p1/rnn3p1/p2pP3/3P2R1/7Q/PP5P/5R1K w - -","k":"h3h8","r":"g8h8","w":{"f1f8":"h8h7"}},{"id":4007,"s":"m3","f":"1nr3k1/p2qpp1p/1p1p2pQ/3NP3/n7/5P2/P5PP/2rR1B1K w - -","k":"d5f6","r":"e7f6","w":{"e5f6":"b6b5"}},{"id":4009,"s":"m3","f":"4R3/p3ppk1/nrp1bqp1/8/8/5Q2/PP1r4/KB5R w - -","k":"h1h7","r":"g7h7","w":{"f3h5":"h7g7"}},{"id":4010,"s":"m3","f":"4r3/3R3p/6pk/p7/4nN2/4q1PP/Q6K/8 w - -","k":"d7h7","r":"h6g5","w":{"a2d5":"e8e5"}},{"id":4012,"s":"m3","f":"2rr1k2/R5bR/1p2p1B1/1Np4n/5N2/4Ppn1/3Q2P1/6K1 w - -","k":"h7h8","r":"g7h8","w":{"f4e6":"f8g8"}},{"id":4013,"s":"m3","f":"6R1/5p1p/6p1/6Pk/2p2P2/2q3PK/8/8 w - -","k":"g8h8","r":"c3g3","w":{"h3g3":"c4c3"}},{"id":4015,"s":"m3","f":"k3b3/pp1nn3/N3B3/KQ6/2Rbr3/8/8/8 w - -","k":"c4c8","r":"e7c8","w":{"b5b7":"a8b7"}},{"id":4016,"s":"m3","f":"k1r3r1/1R6/Pb1Q4/1N6/4b3/1q6/8/K7 w - -","k":"d6b8","r":"c8b8","w":{"b7a7":"b6a7"}},{"id":4018,"s":"m3","f":"4R3/ppQ2p2/knp5/3N4/1P1P4/P5rN/2P4q/5K2 w - -","k":"c7b6","r":"a7b6","w":{"d5c7":"a6a7"}},{"id":4019,"s":"m3","f":"8/3r4/p1n1p3/kbQn4/3B4/K7/8/8 w - -","k":"c5b6","r":"d5b6","w":{"d4c3":"c6b4"}},{"id":4020,"s":"m3","f":"8/1pkp1p2/2p1rB2/R5K1/3Q4/6P1/2r4q/8 w - -","k":"d4b6","r":"c7d6","w":{"a5d5":"d6d5"}},{"id":4024,"s":"m3","f":"2r4k/1b1nqr1p/p3B2Q/1p2P1R1/3p1P2/1P2p2P/P1P4K/6R1 w - -","k":"h6h7","r":"f7h7","w":{"g5g8":"c8g8"}},{"id":4025,"s":"m3","f":"1B6/8/8/7p/6pp/7k/5KN1/8 w - -","k":"b8g3","r":"h4g3","w":{"f2g1":"h5h4"}},{"id":4026,"s":"m3","f":"r2k1q1r/p2n1p2/B3p1pp/2QpP3/3N4/8/P4PPP/2R3K1 w - -","k":"c5c8","r":"a8c8","w":{"c1c8":"d8e7"}},{"id":4028,"s":"m3","f":"r2q1r1k/pbp1N1pp/1p1b4/5p2/2B5/P3PPn1/1P3P1P/2RQK2R w - -","k":"e7g6","r":"h7g6","w":{"h2g3":"d8h4"}},{"id":4031,"s":"m3","f":"4Qrk1/pp3ppp/2n5/3N3q/8/8/PP4PP/3R3K w - -","k":"d5e7","r":"c6e7","w":{"e8f8":"g8f8"}},{"id":4032,"s":"m3","f":"r1bqk2r/pp3ppp/5n2/8/3nNB2/8/PP1b2PP/1K2RBNR w - -","k":"e4f6","r":"e8f8","w":{"f4d6":"d8d6"}},{"id":4035,"s":"m3","f":"3B4/1r2p3/r1pp1p2/bk2P1p1/1p1P1PPp/p1P4P/PP1K4/3B2n1 w - -","k":"d1a4","r":"b5a4","w":{"b2b3":"a4b5"}},{"id":4039,"s":"m3","f":"5k2/pp3pb1/3p1N2/2pP1r2/2P4Q/2B5/PP2q2P/6RK w - -","k":"h4h8","r":"g7h8","w":{"g1g8":"f8e7"}},{"id":4041,"s":"m3","f":"1r6/p5pp/5k2/4R1N1/Pr3n2/1P3P2/6PP/3R2K1 w - -","k":"d1d6","r":"f6e5","w":{"g5f7":"e5f5"}},{"id":4046,"s":"m3","f":"1r4rk/5ppp/q2b4/5P1Q/7N/5R2/6P1/7K w - -","k":"h4g6","r":"f7g6","w":{"h5h7":"h8h7"}},{"id":4047,"s":"m3","f":"r4rk1/1p3pp1/p2q2P1/4p3/8/1B6/PPP2PP1/2K1Q2R w - -","k":"h1h8","r":"g8h8","w":{"e1h1":"h8g8"}},{"id":4048,"s":"m3","f":"1r1rb1k1/2p3p1/p2q1pN1/3PpP2/Pp1bP3/1B5R/1P4PP/2B4K w - -","k":"h3h8","r":"g8f7","w":{"h8f8":"d6f8"}},{"id":4049,"s":"m3","f":"r3nk2/1p1r2b1/1p4P1/3npNN1/8/3P4/PP4K1/R1B4R w - -","k":"h1h8","r":"g7h8","w":{"g5e6":"f8g8"}},{"id":4050,"s":"m3","f":"3r2k1/6b1/6P1/3pq3/8/7R/5P2/6KQ w - -","k":"h3h8","r":"g7h8","w":{"h1h7":"g8f8"}},{"id":4051,"s":"m3","f":"r1b2rk1/2q1bppp/p2ppB2/6PQ/4P3/1Pp5/1PP2P1P/1K1R2R1 w - -","k":"h5h6","r":"e7f6","w":{"g5f6":"a6a5"}},{"id":4054,"s":"m3","f":"3K4/5pr1/2bkp3/3n1p2/3N1P2/2BN4/8/8 w - -","k":"d4f5","r":"e6f5","w":{"c3e5":"d6e6"}},{"id":4055,"s":"m3","f":"r4qk1/1p5p/5QpP/8/1n6/8/r3R1P1/4R1NK w - -","k":"e2e8","r":"a8e8","w":{"e1e8":"g6g5"}},{"id":4056,"s":"m3","f":"1n1r1kr1/1R4p1/p2p1pQ1/3P2n1/7N/4p3/4P2q/5K2 w - -","k":"g6f7","r":"g5f7","w":{"h4g6":"f8e8"}},{"id":4058,"s":"m3","f":"5rk1/n1p1R1bp/pr1p4/1qpP1QB1/7P/6PB/PPP2P2/6K1 w - -","k":"e7g7","r":"g8g7","w":{"g5h6":"g7h8"}},{"id":4059,"s":"m3","f":"5R2/7p/6bk/rn1pR3/2N3P1/P7/8/6K1 w - -","k":"f8g8","r":"g6f5","w":{"e5f5":"d5d4"}},{"id":4062,"s":"m3","f":"r2r1k2/p2nqp2/2b1p2P/4B3/2p5/3B4/PPP2P1P/2KR2R1 w - -","k":"g1g8","r":"f8g8","w":{"h6h7":"g8f8"}},{"id":4063,"s":"m3","f":"2R5/1b1p1rk1/3P1p1p/2p5/6N1/6R1/4rP1P/6K1 w - -","k":"c8g8","r":"g7g8","w":{"g4f6":"g8h8"}},{"id":4064,"s":"m3","f":"2r1b3/1pp1qrk1/p1n1P1p1/7R/2B1p3/4Q1P1/PP3PP1/3R2K1 w - -","k":"e3h6","r":"g7f6","w":{"h5f5":"f6f5"}},{"id":4065,"s":"m3","f":"r2k1b1r/1ppb2pp/p2N1p2/5q2/8/1P6/PBP3P1/3RR1K1 w - -","k":"d6f7","r":"d8c8","w":{"e1e8":"d7e8"}},{"id":4068,"s":"m3","f":"r4r1k/pb2b1p1/1pp1p1Qp/3nN3/4Np1q/3B4/PPP3PP/1K1R3R w - -","k":"g6h7","r":"h8h7","w":{"e4f6":"h7h8"}},{"id":4069,"s":"m3","f":"rn4nr/pppq2bk/7p/5b1P/4NBQ1/3B4/PPP3P1/R3K2R w - -","k":"g4g6","r":"f5g6","w":{"e4g5":"h6g5"}},{"id":4070,"s":"m3","f":"r4rk1/5ppp/6N1/8/8/1Bb5/2P5/1KR4R w - -","k":"g6e7","r":"g8h8","w":{"h1h7":"h8h7"}},{"id":4071,"s":"m3","f":"8/6R1/1pnkp3/8/1P1Pq3/KPQ5/8/8 w - -","k":"c3c5","r":"b6c5","w":{"b4c5":"d6d5"}},{"id":4072,"s":"m3","f":"3rk3/1p6/2b1Pn1p/2B3r1/1n3p1p/Q1p2B1P/P1P1Q3/1KNR2R1 w - -","k":"f3h5","r":"g5h5","w":{"g1g8":"f6g8","e2h5":"f6h5"}},{"id":4073,"s":"m3","f":"r1bqrb1k/pp1n1Qpp/5p2/1p3N2/3P4/2PB4/P4PPP/R4RK1 w - -","k":"f5h6","r":"f8a3","w":{"f7g8":"e8g8"}},{"id":4074,"s":"m3","f":"8/p7/K7/p3p2p/NkN1p2P/8/PP4P1/8 w - -","k":"c4e3","r":"b4a4","w":{"e3c2":"e4e3"}},{"id":4075,"s":"m3","f":"5k2/2r2p2/5P2/4N3/8/1qp5/1P2R3/1K4R1 w - -","k":"e5d7","r":"c7d7","w":{"e2e8":"f8e8"}},{"id":4078,"s":"m3","f":"r5kr/pppN1pp1/1bn1R3/1q1N2Bp/3p2Q1/8/PPP2PPP/R5K1 w - -","k":"d5f6","r":"g7f6","w":{"g5h6":"h5g4"}},{"id":4079,"s":"m3","f":"8/kpP5/p7/Bb1q4/8/K7/1P6/2R5 w - -","k":"a5b6","r":"a7b6","w":{"c7c8n":"b6a5"}},{"id":4080,"s":"m3","f":"4k1N1/R1n2p2/4N3/3n4/2B5/8/r2q4/1K6 w - -","k":"c4b5","r":"c7b5","w":{"a7e7":"d5e7"}},{"id":4081,"s":"m3","f":"kr6/p1R5/B1P5/1p1N3r/8/5bP1/4pP2/6K1 w - -","k":"a6b7","r":"b8b7","w":{"c7c8":"b7b8"}},{"id":4082,"s":"m3","f":"r3kbr1/1p2qp1p/pn2b3/5p1N/8/1BP2pP1/PP1Q1P1P/3RR1K1 w - -","k":"h5f6","r":"e7f6","w":{"b3a4":"b6a4"}},{"id":4083,"s":"m3","f":"r1bq2kr/ppp1b1pp/5n2/3Nn1N1/2Q1P3/8/PPP2PPP/R1B1K2R w - -","k":"d5f6","r":"g8f8","w":{"g5h7":"h8h7"}},{"id":4084,"s":"m3","f":"8/8/4N3/kn1N2q1/1R6/8/1P3r2/7K w - -","k":"b4a4","r":"a5a4","w":{"e6c5":"a4a5"}},{"id":4086,"s":"m3","f":"r1b1rk2/3n2bQ/2q2pp1/p2N2P1/2Bp4/4P3/PP3PP1/2KR3R w - -","k":"h7g8","r":"f8g8","w":{"d5e7":"g8f8"}},{"id":4088,"s":"m3","f":"R7/8/1p6/1krQ4/8/1P6/1KPn1p1q/8 w - -","k":"a8a5","r":"b5a5","w":{"d5a8":"a5b5"}},{"id":4090,"s":"m3","f":"r2k1b1r/pp3p1p/4p3/1BBp2pq/6n1/6P1/PP3P1P/2RQR1K1 w - -","k":"d1d5","r":"e6d5","w":{"c5b6":"a7b6"}},{"id":4091,"s":"m3","f":"5N2/3bBpkp/6p1/8/5Q1K/2n5/q5PP/8 w - -","k":"f8e6","r":"a2e6","w":{"f4h6":"g7h8"}},{"id":4093,"s":"m3","f":"r1bQ1r2/ppp2pk1/2nbpN1p/5nBQ/3P4/8/PPP2PPP/R3KB1R w - -","k":"g5h6","r":"f5h6","w":{"h5g5":"g7h8"}},{"id":4094,"s":"m3","f":"2rqrn1Q/1p3k2/3p1pp1/3P2B1/2P5/1P5R/6PP/7K w - -","k":"h3h7","r":"f8h7","w":{"h8h7":"f7f8"}},{"id":4097,"s":"m3","f":"r1bq1r1k/ppp1N1p1/7p/2bp1pN1/2Bn1B1Q/8/PP3PP1/R3R1K1 w - -","k":"h4h6","r":"g7h6","w":{"f4e5":"f8f6"}},{"id":4099,"s":"m3","f":"r2q1nk1/p4ppp/2p1p3/7b/4P3/2Q2PB1/PPP4P/1K4R1 w - -","k":"c3g7","r":"g8g7","w":{"g3e5":"g7h6"}},{"id":4100,"s":"m3","f":"4rnk1/r1Qb1ppp/4pb2/2p1N2Q/2P1B3/1P6/1B4PP/5RK1 w - -","k":"e4h7","r":"f8h7","w":{"h5f7":"g8h8"}},{"id":4103,"s":"m3","f":"3r1q2/1R6/p1Bp4/kppP4/8/PP2N1P1/5P2/6K1 w - -","k":"e3c4","r":"b5c4","w":{"b3b4":"c5b4"}},{"id":4107,"s":"m3","f":"r4rk1/ppQ2p1p/1b2nPpQ/3p4/6N1/8/PB3PPP/R4RK1 w - -","k":"h6g7","r":"e6g7","w":{"g4h6":"g8h8"}},{"id":4108,"s":"m3","f":"r4rk1/6p1/3Ppp2/pp1QN1QP/2pPR3/8/PPP2P2/1K5R w - -","k":"h5h6","r":"f6g5","w":{"h6h7":"g8h8"}},{"id":4109,"s":"m3","f":"r3nrkq/pp3p1p/2p3nQ/5NN1/8/3BP3/PPP3PP/2KR4 w - -","k":"f5e7","r":"g6e7","w":{"d3h7":"h8h7"}},{"id":4110,"s":"m3","f":"3rkb1r/p1Rnpppp/8/3p4/Q2B4/3B3P/P1PQ1PP1/5RK1 w - -","k":"a4d7","r":"d8d7","w":{"c7c8":"d7d8"}},{"id":4111,"s":"m3","f":"r1bqrkn1/4bpp1/1p2p1B1/3pB1P1/3P4/2P5/P1Q2PP1/R3K2R w - -","k":"e5g7","r":"f8g7","w":{"h1h7":"g7f8"}},{"id":4112,"s":"m3","f":"r2qkbnr/pppb2pp/5pn1/3Pp3/4Q3/2PBBN2/PP4PP/RN2K2R w - -","k":"e4g6","r":"h7g6","w":{"d3g6":"e8e7"}},{"id":4113,"s":"m3","f":"r5kr/pp4pp/1bp1bp2/3p4/1P6/2QP2R1/qBP2PPP/6K1 w - -","k":"g3g7","r":"g8f8","w":{"c3f6":"e6f7"}},{"id":4115,"s":"m3","f":"N3k3/p3PN1p/r3PKp1/1p6/8/5B2/2r5/8 w - -","k":"f3c6","r":"c2c6","w":{"f7d6":"c6d6"}},{"id":4118,"s":"m3","f":"5bB1/2pp2p1/3p4/KNkP1p2/2P2B2/1P1p3b/1p6/5n2 w - -","k":"f4e5","r":"d6e5","w":{"b3b4":"c5c4"}},{"id":4120,"s":"m3","f":"7b/3RKbn1/7q/p2pkp2/4pNp1/4PP2/r7/8 w - -","k":"d7d5","r":"f7d5","w":{"f4g6":"h6g6"}},{"id":4121,"s":"m3","f":"8/1b4B1/N7/3kNn2/p1R4b/nB3K2/3q4/8 w - -","k":"c4d4","r":"d5d4","w":{"e5c6":"d4d3"}},{"id":4122,"s":"m3","f":"8/3n2Kn/8/4R1Nk/7r/6R1/4r2b/8 w - -","k":"g5e4","r":"d7e5","w":{"g3g5":"h7g5"}},{"id":4125,"s":"m3","f":"1b2KN1q/r1rp3p/1p1p2p1/pP1pk1P1/2QR2P1/B3P3/1P1Nn1b1/8 w - -","k":"c4d5","r":"g2d5","w":{"d2f3":"d5f3"}},{"id":4127,"s":"m3","f":"B2B1q2/4N2K/r3pP2/3p2p1/pr1k4/NpR1RP2/6Pp/7n w - -","k":"e7f5","r":"e6f5","w":{"c3d3":"d4c5"}},{"id":4130,"s":"m3","f":"6q1/1p3p2/2n5/1Q1p1NPK/4kP2/1B2np1b/1p3B2/7r w - -","k":"b5d5","r":"e3d5","w":{"b3c2":"e4f4"}},{"id":4131,"s":"m3","f":"1QB3n1/BK6/7r/p2kbp1p/7P/5Rp1/2P2Pp1/2q5 w - -","k":"b8e5","r":"d5e5","w":{"f3f5":"e5d6"}},{"id":4133,"s":"m3","f":"5n2/1BQn1qN1/5P2/3r4/r3kPP1/1NR2pP1/pK6/6bb w - -","k":"c7e5","r":"d7e5","w":{"b3d2":"e4d4"}},{"id":4137,"s":"m3","f":"5B2/p7/qpB5/3p1n2/bpk1rn2/RN2pP2/PPNR3K/8 w - -","k":"b3a5","r":"a6a5","w":{"a3c3":"b4c3"}},{"id":4138,"s":"m3","f":"1kr5/1bb4r/8/3p4/2PP3q/4P3/1R4B1/R4QK1 w - -","k":"b2b7","r":"b8b7","w":{"g2d5":"b7b8"}},{"id":5213,"s":"cb","f":"rn3r1k/pp3ppp/4pn1q/2p1Q3/2B5/P1B2P2/1PP2P1P/3R2RK w - -","k":"g1g7","r":"b8d7","w":["d1d7"]},{"id":5214,"s":"cb","f":"2krrb2/1ppq1ppp/p1np4/3N4/4PP2/4B3/PPPQ2PP/2KRR3 w - -","k":"e3b6","r":"c6e7","w":["d5c7"]},{"id":5216,"s":"cb","f":"4rqk1/p2r3p/4p1pQ/3nB1N1/2p2P2/Pb2P2R/6PP/2R3K1 w - -","k":"h6g6","r":"d7g7","w":["h3h7"]},{"id":5222,"s":"cb","f":"r1bqr1k1/pp1nbp1p/2p1pnpB/4N3/2BPP3/2N5/PP3PPP/R2Q1RK1 w - -","k":"e5f7","r":"g8f7","w":["c4e6"]},{"id":5228,"s":"cb","f":"rnb2rk1/ppp2ppp/8/2P5/2B2p2/3PBN2/P1P1Q1PP/qN2K2R w - -","k":"e3d4","r":"a1b1","w":["e1f2"]},{"id":5238,"s":"cb","f":"r1b2rk1/pp1p1p1p/2n3pQ/5qB1/8/2P5/P4PPP/4RRK1 w - -","k":"h6f8"},{"id":5239,"s":"cb","f":"2r3k1/1R5p/p1q1rnp1/3p1p2/P7/2Q2B2/1P4PP/2R3K1 w - -","k":"f3d5"},{"id":5240,"s":"cb","f":"5bk1/2rq3p/p3p1p1/1p1pP3/n2P1B1Q/2rBR2R/P4PP1/6K1 w - -","k":"d3g6","r":"c3e3","w":["f2e3","f4e3"]},{"id":5244,"s":"cb","f":"r1b1r1k1/1pqnbp1p/p1npp1p1/6P1/3NPPB1/2N1B3/PPP4P/R2Q1RK1 w - -","k":"d4e6","r":"f7e6","w":["g4e6"]},{"id":5247,"s":"cb","f":"3r1kbR/1p1r2p1/2qp1n2/p3pPQ1/P1P1P3/BP6/2B5/6RK w - -","k":"g5f6"},{"id":5251,"s":"cb","f":"3r4/rb2q1kp/p2N1pp1/1pNRn3/5Q2/1P6/P4PPP/R5K1 w - -","k":"d6f5","r":"g6f5","w":["d5d8"]},{"id":5252,"s":"cb","f":"2b2r1k/q5bp/3BR3/p2P1r2/1pp1Q1R1/7P/1P4PK/8 w - -","k":"e4f5","r":"f8f5","w":["e6e8"]},{"id":5257,"s":"cb","f":"3r2k1/p1q2ppp/1p3n2/4PB1b/2pQ4/PP5P/3N2P1/4R1K1 w - -","k":"e5f6","r":"g7f6","w":["d4f6"]},{"id":5258,"s":"cb","f":"r2qr1k1/pb1nbp1p/4pnp1/1p1pN3/2pP1B2/2P1PN1Q/PPB2PPP/3RK2R w - -","k":"e5f7","r":"d8b6","w":["c2g6"]},{"id":5262,"s":"cb","f":"2r3k1/2qr1pp1/b1p1pn2/p5N1/2PP1R2/8/P1Q2PBP/4R1K1 w - -","k":"f4f6","r":"g7f6","w":["c2h7"]},{"id":5265,"s":"cb","f":"r3nqk1/1p1b4/p3ppp1/4B3/P2P1Q2/2P1R3/2B2PP1/6K1 w - -","k":"c2g6","r":"f8g7","w":["e3g3"]},{"id":5273,"s":"cb","f":"2r5/4kp2/1q2pNP1/p2pP3/1p3P2/1P4r1/P1PR4/2KQ4 w - -","k":"d2d5","r":"g3g6","w":["d5d7"]},{"id":5280,"s":"cb","f":"1r6/2q1nbk1/2p2b2/N1PN4/1Q1P2pr/3B1p1P/5P2/1R2R1K1 b - -","k":"c7h2","r":"g1h2","w":["h4h3"]},{"id":5281,"s":"cb","f":"1r4rk/5p1p/N2pb2b/1p2p3/4Pp1q/2PB3P/PP2QPPK/3R3R b - -","k":"e6h3"},{"id":5283,"s":"cb","f":"6rk/1p3p1p/p1n1q3/2p5/4p2Q/6rP/PPP4R/4NR1K b - -","k":"e6f5","r":"h4g3","w":["f5f1"]},{"id":5284,"s":"cb","f":"4r1k1/1Q3ppp/4p3/3p1P2/P2Bn3/5N2/2r2qPP/6RK b - -","k":"f2d4","r":"h2h3","w":["e4f2","e4g3"]},{"id":5285,"s":"cb","f":"6rk/2Q2p1p/p7/2p4p/P3p2q/2P1rP1P/1P4PK/3R1R2 b - -","k":"g8g2"},{"id":5289,"s":"cb","f":"r1bk2r1/ppp3b1/2np1qNp/6pQ/2P1Pp2/6P1/PP4BP/R1B2RK1 b - -","k":"f6g6"},{"id":5290,"s":"cb","f":"8/8/4k3/p4n2/1p1p1Pp1/PP1P4/2N2K2/8 b - -","k":"a5a4","r":"a3b4","w":["a4b3"]},{"id":5295,"s":"cb","f":"6k1/3b3p/p2p1np1/n1pP1p2/1rPq1P2/5NP1/P1Q1BNKP/1R6 b - -","k":"a5c4","r":"f2d1","w":["c4a3","d4d1"]},{"id":5299,"s":"cb","f":"7k/5p2/1p3Ppp/p3p1P1/P3Qb1q/2P5/1r1rB1RP/6RK b - -","k":"d2e2"},{"id":5307,"s":"cb","f":"6k1/R5p1/5p1p/7P/3r2P1/Pp3PK1/8/8 b - -","k":"d4b4","r":"a3b4","w":["b3b2"]},{"id":5310,"s":"cb","f":"6k1/1b1p3p/p2b2p1/1p3p2/4r2q/4B1P1/PPP2R1P/R1Q3K1 b - -","k":"d6g3","r":"f2g2","w":["g3h2"]},{"id":5315,"s":"cb","f":"k7/1p1q1pp1/p2p4/P2P2P1/4R2r/7r/KPP1Q1R1/8 b - -","k":"d7a4"},{"id":5318,"s":"cb","f":"5k2/NR3p2/8/6p1/2P1P2p/4bP2/P5PK/5r2 b - -","k":"g5g4","r":"f3g4","w":["e3f4"]},{"id":5326,"s":"cb","f":"1r3rk1/5p1p/pp2b1p1/8/4PP2/1BP1BnPq/P4K1P/R1QR4 b - -","k":"h3h2"},{"id":5329,"s":"cb","f":"r1b1r1k1/pp3pp1/2p4p/3P4/1b3P1q/1PNBP2P/P1QB1nP1/4RRK1 b - -","k":"f2h3","r":"g2h3","w":["h4g3","c8h3"]},{"id":5330,"s":"cb","f":"8/p5b1/2p1q2k/5N1P/2P1B3/3P2p1/P1Q1pr1P/4R2K b - -","k":"e6f5","r":"e4f5","w":["f2h2"]}];</script>
+<script>{
+const STUDENTS=[];
+const START=new Date(2026,11,14);
+const LV={
+ m1:{name:'Мат в 1 хід',n:10,t:60,task:'Мат в 1 хід'},
+ m2:{name:'Мат у 2 ходи',n:8,t:120,task:'Мат у 2 ходи'},
+ m3:{name:'Мат у 3 ходи',n:5,t:240,task:'Мат у 3 ходи'},
+ cb:{name:'Комбінації',n:4,t:180,task:'Знайди виграшну комбінацію'},
+ mx:{name:'Змішаний',mix:{m1:4,m2:3,m3:2,cb:1}}
+};
+const MOVES={m1:1,m2:2,m3:3};
+const P=window.PUZ, byId={}; P.forEach(p=>byId[p.id]=p);
+const pools={}; P.forEach(p=>(pools[p.s]=pools[p.s]||[]).push(p));
+Object.values(pools).forEach(a=>a.sort((x,y)=>x.id-y.id));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function week(){const d=new Date();d.setHours(0,0,0,0);return Math.max(0,Math.floor((d-START)/864e5/7))}
+function pick(s,n,w,rev){
+ const a=pools[s],out=[],L=a.length;
+ for(let b=0;b<n;b++){const lo=Math.floor(b*L/n),hi=Math.floor((b+1)*L/n),len=hi-lo;
+  let i=(w+b)%len; if(rev)i=len-1-i; out.push(a[lo+i])}
+ return out}
+function tasksFor(l,w){
+ if(l!=='mx')return pick(l,LV[l].n,w,false);
+ return Object.entries(LV.mx.mix).flatMap(([s,n])=>pick(s,n,w,true))}
+function tlimit(s){return LV[s].t}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ---------- start screen ---------- */
+let me=null,lvl=null;
+function renderStart(){
+ if(!document.getElementById('nick')){$('#who').innerHTML='<label for="nick" style="display:block;width:100%">Твій нік на chess.com</label><input id="nick" autocomplete="off" style="font:inherit;width:100%;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)">';const ni=document.getElementById('nick');ni.value=me||'';ni.addEventListener('input',()=>{me=ni.value.trim()||null;renderStart()})}
+ $('#lvls').innerHTML=Object.entries(LV).map(([k,v])=>{
+  const n=v.mix?Object.values(v.mix).reduce((a,b)=>a+b,0):v.n;
+  const t=v.mix?'різний час':`${v.t>=60?v.t/60+' хв':v.t+' с'} на задачу`;
+  return `<button class="lv${k===lvl?' on':''}" data-l="${k}"><b>${v.name}</b><span>${n} задач · ${t}</span></button>`}).join('');
+ $('#go').disabled=!(me&&lvl);
+ $('#go').textContent=me&&lvl?`Почати: ${me}, ${LV[lvl].name.toLowerCase()}`:'Впиши нік і обери рівень';
+}
+$('#who').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){me=b.dataset.s;renderStart()}});
+$('#lvls').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){lvl=b.dataset.l;renderStart()}});
+$('#go').addEventListener('click',()=>startTest());
+
+/* ---------- board ---------- */
+const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+let game=null,flip=false,sel=null,lastMv=null,locked=false;
+function sqName(r,c){return flip?'hgfedcba'[c]+(r+1):'abcdefgh'[c]+(8-r)}
+function drawBoard(){
+ let h='';
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const sq=sqName(r,c),p=game.get(sq),dark=(r+c)%2===1;
+  const tg=sel&&game.moves({square:sel,verbose:true}).some(m=>m.to===sq);
+  let cls='sq '+(dark?'d':'l');
+  if(sq===sel)cls+=' sel'; if(lastMv&&(sq===lastMv.from||sq===lastMv.to))cls+=' last'; if(tg)cls+=p?' cap':' tg';
+  const coord=(c===0?`<i class="rk">${sq[1]}</i>`:'')+(r===7?`<i class="fl">${sq[0]}</i>`:'');
+  h+=`<div class="${cls}" data-q="${sq}">${coord}${p?`<span class="pc ${p.color}">${GL[p.type]}︎</span>`:''}</div>`}
+ $('#board').innerHTML=h}
+$('#board').addEventListener('click',e=>{
+ const d=e.target.closest('[data-q]'); if(!d||locked)return; const sq=d.dataset.q,p=game.get(sq);
+ if(sel){
+  const mv=game.moves({square:sel,verbose:true}).filter(m=>m.to===sq);
+  if(mv.length){ if(mv.length>1||mv[0].promotion) askPromo(sel,sq); else userMove(sel,sq); return}
+ }
+ sel=p&&p.color===game.turn()?sq:null; drawBoard()});
+function askPromo(f,t){
+ const col=game.turn(); locked=true;
+ $('#promo').innerHTML=['q','r','b','n'].map(x=>`<button data-p="${x}" class="pc ${col}">${GL[x]}︎</button>`).join('');
+ $('#promo').hidden=false;
+ $('#promo').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;$('#promo').hidden=true;locked=false;userMove(f,t,b.dataset.p)}}
+
+/* ---------- test flow ---------- */
+let T=null;
+function startTest(){
+ const w=week(); const key=`pt_try_${me}_${lvl}_${w}`; const tr=(ls(key)||0)+1; ls(key,tr);
+ T={u:me,l:lvl,w,a:tr,d:today(),list:tasksFor(lvl,w),i:0,res:[]};
+ show('test'); nextTask()}
+function nextTask(){
+ clearInterval(T.timer);
+ if(T.i>=T.list.length)return finish();
+ const p=T.list[T.i]; T.p=p; T.step=0; T.ok=true; T.t0=Date.now(); T.lim=tlimit(p.s)*1000;
+ game=new Chess(p.f+' 0 1'); flip=game.turn()==='b'; sel=null; lastMv=null; locked=false;
+ const side=game.turn()==='w'?'Хід білих':'Хід чорних';
+ $('#cnt').textContent=`Задача ${T.i+1} з ${T.list.length}`;
+ $('#ask').textContent=`${side}. ${LV[p.s].task}.`;
+ $('#need').textContent=p.s==='m1'?'Зроби один хід.':p.s==='cb'?'Зроби ходи комбінації, суперник відповідатиме.':'Зроби всі ходи до мату, суперник відповідатиме.';
+ $('#note').textContent='';
+ drawBoard(); tick(); T.timer=setInterval(tick,250)}
+function tick(){
+ const left=Math.max(0,T.lim-(Date.now()-T.t0)); const s=Math.ceil(left/1000);
+ $('#clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+ $('#bar').style.width=(left/T.lim*100)+'%'; $('#bar').classList.toggle('low',left<15000);
+ if(left<=0){T.ok=false;endTask(true)}}
+function needSteps(p){if(p.s==='cb')return p.r?2:1;return MOVES[p.s]}
+function userMove(f,t,pr){
+ const mv=game.move({from:f,to:t,promotion:pr||'q'}); if(!mv)return;
+ sel=null; lastMv=mv; const p=T.p;
+ const uu=mv.from+mv.to+(mv.flags.includes('p')?mv.promotion:'');
+ const n=needSteps(p),st=T.step; let reply=null;
+ if(p.s==='m1'){ if(!game.in_checkmate())T.ok=false }
+ else if(st===n-1){
+  if(p.s==='cb'){ if(n===1){if(uu!==p.k)T.ok=false} else if(!(p.w||[]).includes(uu))T.ok=false }
+  else if(!game.in_checkmate())T.ok=false
+ } else {
+  if(!T.ok){}
+  else if(st===0){ if(uu!==p.k)T.ok=false; else reply=p.r }
+  else if(st===1&&p.s==='m3'){ if(!(p.w&&uu in p.w))T.ok=false; else { reply=p.w[uu]; if(reply===null){T.step=n;drawBoard();return endTask()} } }
+ }
+ T.step++; drawBoard();
+ if(T.step>=n||game.game_over())return endTask();
+ if(!T.ok||!reply){ const ms=game.moves({verbose:true}); const m=ms.find(x=>x.captured)||ms[Math.floor(Math.random()*ms.length)]; reply=m.from+m.to+(m.promotion||'') }
+ locked=true; $('#note').textContent='Суперник думає…';
+ setTimeout(()=>{ if(!T||T.p!==p)return; const r=game.move({from:reply.slice(0,2),to:reply.slice(2,4),promotion:reply[4]||'q'}); lastMv=r; locked=false; $('#note').textContent='Твій хід.'; drawBoard(); if(game.game_over()){T.ok=false;endTask()} },650)}
+function endTask(timeout){
+ clearInterval(T.timer); locked=true;
+ const sec=Math.min(Math.round((Date.now()-T.t0)/1000),tlimit(T.p.s));
+ if(T.step<needSteps(T.p))T.ok=false;
+ T.res.push([T.p.id,T.ok?1:0,sec]);
+ $('#note').textContent=timeout?'Час вийшов. Наступна задача…':'Відповідь записано. Наступна задача…';
+ T.i++; setTimeout(nextTask,timeout?1200:900)}
+$('#skip').addEventListener('click',()=>{if(!T||locked)return;T.ok=false;T.step=0;endTask()});
+
+/* ---------- result code ---------- */
+function hash(s){let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h.toString(36).slice(-4)}
+function encode(o){const s=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'PT-'+s+'-'+hash(s)}
+function decode(c){const m=c.trim().match(/^PT-([A-Za-z0-9_-]+)-([0-9a-z]{1,4})$/);if(!m||hash(m[1])!==m[2])return null;
+ try{let s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+async function finish(){
+ const o={v:1,u:T.u,l:T.l,w:T.w,a:T.a,d:T.d,ts:Date.now(),r:T.res};
+ const code=encode(o); T=null; show('done');
+ $('#code').value=code; $('#codebox').hidden=false; $('#saved').textContent='';
+ const ok=await saveAttempt(o,false);
+ if(ok){$('#saved').textContent='Результат збережено автоматично. Код нижче можна не надсилати.'}
+}
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#code').value);$('#copy').textContent='Скопійовано'}catch(e){$('#code').select();$('#copy').textContent='Виділено, скопіюй вручну'}});
+$('#again').addEventListener('click',()=>{show('start');renderStart()});
+
+/* ---------- storage ---------- */
+let db=null; const dbP=(window.claude&&claude.use)?claude.use('db').then(d=>db=d).catch(()=>null):Promise.resolve(null);
+const aid=o=>`${o.u}_${o.l}_${o.w}_${o.ts}`.replace(/[^A-Za-z0-9_-]/g,'_');
+async function saveAttempt(o,local){
+ const d=await Promise.race([dbP,new Promise(r=>setTimeout(()=>r(null),4000))]);
+ if(d){try{await d.doc('attempts/'+aid(o)).set(o);return true}catch(e){}}
+ if(local){const a=ls('pt_attempts')||{};a[aid(o)]=o;ls('pt_attempts',a);return 'local'}
+ return false}
+
+/* ---------- teacher ---------- */
+let ATT={},teacherOn=false,localMode=false;
+function loadTeacher(){
+ if(teacherOn)return; teacherOn=true; $('#tstat').textContent='Завантажую результати…';
+ const tm=setTimeout(()=>{if(!Object.keys(ATT).length){localMode=true;ATT=ls('pt_attempts')||{};$('#tstat').textContent='Базу не вдалося відкрити: показую результати, збережені в цьому браузері.';renderReport()}},10000);
+ dbP.then(d=>{
+  if(!d){clearTimeout(tm);localMode=true;ATT=ls('pt_attempts')||{};$('#tstat').textContent='Результати зберігаються лише в цьому браузері. Додайте коди, які надіслали учні.';renderReport();return}
+  d.collection('attempts').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);ATT={};s.docs.forEach(x=>ATT[x.id]=x.data());$('#tstat').textContent=`Проходжень у базі: ${s.size}`;renderReport()},
+   e=>{clearTimeout(tm);$('#tstat').textContent='Немає доступу до бази. Звіт бачить лише власник сторінки.'})})}
+$('#imp').addEventListener('click',async()=>{
+ const codes=$('#codes').value.split(/\s+/).filter(Boolean); let ok=0,bad=0;
+ for(const c of codes){const o=decode(c); if(!o||!o.r){bad++;continue}
+  const r=localMode?await saveAttempt(o,true):await saveAttempt(o,true); if(r){ok++; if(r==='local'){ATT[aid(o)]=o}} else bad++}
+ $('#impres').textContent=`Додано: ${ok}${bad?`, з помилкою: ${bad}`:''}`; if(ok)$('#codes').value=''; renderReport()});
+function stats(o){
+ const by={};let ok=0,t=0;
+ o.r.forEach(([id,k,s])=>{const p=byId[id];const th=p?p.s:'?';by[th]=by[th]||[0,0];by[th][0]+=k;by[th][1]++;ok+=k;t+=s});
+ return{pct:Math.round(ok/o.r.length*100),ok,n:o.r.length,avg:Math.round(t/o.r.length),by}}
+const fmtD=d=>{const[y,m,dd]=d.split('-');return `${dd}.${m}`};
+const thName={m1:'мат в 1',m2:'мат у 2',m3:'мат у 3',cb:'комбінації'};
+function renderReport(){
+ const all=Object.entries(ATT).map(([id,o])=>({id,...o})).filter(o=>o&&o.r).sort((a,b)=>a.ts-b.ts);
+ const names=[...new Set([...STUDENTS,...all.map(o=>o.u)])];
+ $('#sum').innerHTML=`<table class="stack"><thead><tr><th>Учень</th><th>Проходжень</th><th>Останнє</th><th>Середній %</th></tr></thead><tbody>${names.map(n=>{
+  const a=all.filter(o=>o.u===n); if(!a.length)return `<tr><td>${esc(n)}</td><td>0</td><td></td><td></td></tr>`;
+  const L=a[a.length-1],sL=stats(L),avg=Math.round(a.reduce((x,o)=>x+stats(o).pct,0)/a.length);
+  return `<tr><td><b>${esc(n)}</b></td><td>${a.length}</td><td>${esc(fmtD(L.d))}, ${esc(LV[L.l]?.name||L.l)}: <b>${sL.pct}%</b></td><td>${avg}%</td></tr>`}).join('')}</tbody></table>`;
+ $('#per').innerHTML=names.map(n=>{
+  const a=all.filter(o=>o.u===n); if(!a.length)return '';
+  const prog=Object.keys(LV).map(l=>{const b=a.filter(o=>o.l===l);if(!b.length)return '';
+   return `<div class="prog"><span>${esc(LV[l].name)}</span><div class="bars">${b.map(o=>{const s=stats(o);return `<div class="b" title="${esc(fmtD(o.d))}: ${s.pct}%"><i style="height:${Math.max(4,s.pct)}%"></i><em>${s.pct}</em><small>${esc(fmtD(o.d))}</small></div>`}).join('')}</div></div>`}).join('');
+  const rows=a.slice().reverse().map(o=>{const s=stats(o);
+   return `<tr><td>${esc(fmtD(o.d))}<br><small>тиждень ${o.w+1}${o.a>1?`, спроба ${o.a}`:''}</small></td><td>${esc(LV[o.l]?.name||o.l)}</td><td><b>${s.pct}%</b> <small>(${s.ok} з ${s.n})</small></td><td>${Object.entries(s.by).map(([k,v])=>`<span class="chip">${thName[k]||k}: ${v[0]}/${v[1]}</span>`).join(' ')}</td><td>${s.avg} с</td><td class="ids">${o.r.map(([id,k,sec])=>`<span class="${k?'y':'n'}">№${id} ${k?'✓':'✗'} ${sec}с</span>`).join(' ')}</td><td>${localMode||!db?'':`<button class="del" data-d="${esc(o.id)}">Видалити</button>`}</td></tr>`}).join('');
+  return `<section class="card"><h3>${esc(n)}</h3>${prog}<div class="scroll"><table><thead><tr><th>Дата</th><th>Рівень</th><th>Результат</th><th>За темами</th><th>Сер. час</th><th>Задачі (номери Полгар)</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section>`}).join('')||'<p class="muted">Поки що немає жодного проходження. Додайте коди учнів вище.</p>';
+ $('#weekinfo').textContent=`Зараз ${week()+1}-й тиждень тестування. Усі учні цього тижня отримують однакові задачі, наступного тижня будуть нові.`;
+}
+$('#per').addEventListener('click',async e=>{const b=e.target.closest('[data-d]');if(!b||!db)return;
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Точно?';return}
+ try{await db.doc('attempts/'+b.dataset.d).delete()}catch(err){b.textContent='Не вдалося'}});
+
+/* ---------- routing ---------- */
+function show(v){for(const s of ['start','test','done','teacher'])$('#'+s).hidden=s!==v; window.scrollTo(0,0)}
+function route(){ if(location.hash==='#vchytel'){show('teacher');loadTeacher();renderReport()} else if(!T){show('start');renderStart()} }
+window.addEventListener('hashchange',route);
+$('#pool').textContent=`У базі ${P.length} задач з книжки Л. Полгар: мат в 1 хід ${pools.m1.length}, мат у 2 ходи ${pools.m2.length}, мат у 3 ходи ${pools.m3.length}, комбінації ${pools.cb.length}. Кожну позицію перевірено рушієм Stockfish.`;
+route();
+}
+</script>
+</body></html>
