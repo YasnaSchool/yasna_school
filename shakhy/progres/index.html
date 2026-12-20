@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="../../gate.js" data-scope="teacher"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЯСНА ШКОЛА: етап 1, прогрес учнів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--font-anthropic-sans:Rubik,system-ui,sans-serif;--font-anthropic-serif:"Noto Serif",Georgia,serif;
+--color-bg:light-dark(#faf9f5,#1f1e1b);--color-panel:light-dark(#ffffff,#2a2925);--color-fg:light-dark(#1f1e1b,#f1efe8);--color-fg-muted:light-dark(#6b6862,#a8a49b);
+--color-border-line:light-dark(#e4e1d8,#3b3a35);--color-ok:light-dark(#1d7a46,#5cc48a);--color-bad:light-dark(#b3261e,#ef6b62);--color-warn:light-dark(#a35d00,#e8a33d);
+--cds-border:var(--color-border-line);--cds-chart-axis:light-dark(#6b6862,#a8a49b);--cds-chart-grid:light-dark(#ece9e1,#34332e);--cds-chart-muted:light-dark(#d6d2c8,#4a4842);
+--cds-chart-reference:light-dark(#8a867d,#8f8b82);--cds-chart-status-critical:light-dark(#c4362c,#ef6b62);
+--cds-font-size-body:16px;--cds-font-size-caption:14px;--cds-font-size-heading:18px;--cds-font-size-title:clamp(26px,5vw,34px);--cds-font-weight-medium:500;
+--cds-gap-lg:20px;--cds-gap-md:14px;--cds-gap-xs:4px;--cds-pad-lg:18px;--cds-pad-md:12px;--cds-pad-xs:6px;--cds-radius:10px;
+--cds-shadow-popover:0 4px 16px rgba(0,0,0,.18);--cds-surface-popover:var(--color-panel);--cds-text-secondary:var(--color-fg-muted)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--color-bg);color:var(--color-fg)}
+#dash-root{max-width:1080px;margin:0 auto;padding:20px 16px 8px}
+</style>
+<script src="d3.min.js"></script>
+<script src="dash-shim.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+.ys{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.ys-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.ys-sub{color:var(--color-fg-muted);margin:4px 0 0;font-size:var(--cds-font-size-caption)}
+.ys-take{margin:8px 0 0;font-size:var(--cds-font-size-body)}
+.ys-tabs{display:flex;gap:var(--cds-gap-xs);flex-wrap:wrap;border-bottom:1px solid var(--color-border-line);padding-bottom:var(--cds-pad-xs)}
+.ys-tab{font:inherit;background:none;border:0;padding:6px 12px;border-radius:var(--cds-radius);color:var(--color-fg-muted);cursor:pointer}
+.ys-tab.is-on{background:var(--color-panel);color:var(--color-fg);font-weight:var(--cds-font-weight-medium);box-shadow:inset 0 0 0 1px var(--color-border-line)}
+.ys-panel{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.ys-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.ys-chip{font:inherit;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ys-chip.is-on{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.ys-chip .ys-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--color-fg-muted)}
+.ys-chip .ys-dot.now{background:var(--color-ok)}
+.ys-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ys-card h3,.ys h3{margin:0 0 6px;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.ys-card h4{margin:0 0 6px;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.ys-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--cds-gap-md)}
+.ys-block{border-left:3px solid var(--color-border-line);padding:2px 0 2px 10px}
+.ys-block[data-b="Ендшпіль"]{border-color:var(--color-ok)}
+.ys-block[data-b="Дебюти"]{border-color:var(--color-warn)}
+.ys-block[data-b="Головоломки"]{border-color:var(--cds-chart-reference)}
+.ys-block p{margin:2px 0}
+.ys-block ul{margin:4px 0 0;padding-left:18px}
+.ys-block li{margin:2px 0}
+.ys a{color:inherit}
+.ys-summary{border-radius:var(--cds-radius);padding:var(--cds-pad-md);background:var(--color-bg);border:1px dashed var(--color-border-line)}
+.ys-summary p{margin:4px 0}
+.ys-scroll{overflow-x:auto}
+.ys-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ys-table th,.ys-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:left;white-space:nowrap}
+.ys-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.ys-table td.num,.ys-table th.num{text-align:right}
+.ys-tick{font:inherit;width:34px;height:30px;border-radius:8px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg-muted);cursor:pointer}
+.ys-tick.on{background:var(--color-ok);border-color:var(--color-ok);color:var(--color-bg)}
+.ys-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.ys-kpi .v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1}
+.ys-kpi .d{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;min-height:1.2em}
+.good{color:var(--color-ok)}.bad{color:var(--color-bad)}.warn{color:var(--color-warn)}
+.ys-chart{position:relative;min-height:220px}
+.ys-chart svg{display:block;width:100%}
+.ys-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ys-chart .axis path,.ys-chart .axis line{stroke:var(--cds-chart-axis)}
+.ys-chart .grid line{stroke:var(--cds-chart-grid)}
+.ys-chart .lbl{font-size:11px;fill:var(--color-fg);font-variant-numeric:tabular-nums}
+.ys-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.ys-legend{display:flex;gap:14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:4px}
+.ys-legend i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}
+.ys-bar{height:10px;border-radius:5px;background:var(--color-border-line);overflow:hidden}
+.ys-bar>span{display:block;height:100%;background:var(--color-ok)}
+.ys-weeks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ys-wk{font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:8px;padding:3px 8px}
+.ys-wk.on{background:var(--color-ok);color:var(--color-bg);border-color:var(--color-ok)}
+.ys-method p{margin:4px 0}
+.ys-plan td{white-space:normal;vertical-align:top;font-size:var(--cds-font-size-body);line-height:1.4}
+.ys-plan td:first-child{white-space:nowrap}
+.ys-plan td:nth-child(2){min-width:240px}.ys-plan td:nth-child(3),.ys-plan td:nth-child(4){min-width:160px}
+.ys-tag{display:inline-block;font-weight:var(--cds-font-weight-medium);border-left:3px solid var(--color-border-line);padding-left:8px}
+.ys-tag[data-b="Ендшпіль"]{border-color:var(--color-ok)}.ys-tag[data-b="Дебюти"]{border-color:var(--color-warn)}.ys-tag[data-b="Головоломки"]{border-color:var(--cds-chart-reference)}.ys-tag[data-b="Партії"]{border-color:var(--color-bad)}
+.ys-themes{margin:6px 0 0;padding-left:18px;font-size:var(--cds-font-size-caption)}
+@media print{.ys-tabs{display:none}}
+</style>
+
+<div class="ys">
+  <header id="top">
+    <h1 class="ys-title">ЯСНА ШКОЛА · Етап 1</h1>
+    <p class="ys-sub">14 грудня 2026 — 13 січня 2027 · клуб «ПЕРЕМОГА» на chess.com · тренер Анатолій Плотянський</p>
+    <p class="ys-take" data-source="weeks" data-draw="takeaway">—</p>
+  </header>
+
+  <nav class="ys-tabs" role="tablist" aria-label="Розділи">
+    <button class="ys-tab is-on" data-tab="weeks" role="tab">Тижні</button>
+    <button class="ys-tab" data-tab="students" role="tab">Картки учнів</button>
+    <button class="ys-tab" data-tab="group" role="tab">Огляд групи</button>
+    <button class="ys-tab" data-tab="method" role="tab">Як контролюємо</button>
+  </nav>
+
+  <section id="weeks" class="ys-panel">
+    <div class="ys-chips" data-source="weeks" data-draw="weekchips"></div>
+    <div id="week-card" class="ys-card" data-source="weeks lessons" data-draw="weekcard">—</div>
+    <div id="week-ticks" class="ys-card">
+      <h3>Виконання завдань тижня</h3>
+      <p class="ys-muted">Відмітки ставить Claude щопонеділка за даними chess.com: головоломки, ендшпілі (таблиця «Друзі»), партії 10+0 і 10+5, коди звітів «Дебютів». Тренер може виправити будь-яку клітинку натисканням.</p>
+      <p class="ys-muted" data-source="ticks" data-draw="tickcount">—</p>
+      <div class="ys-scroll"><table class="ys-table" data-source="ticks" data-draw="ticks"></table></div>
+      <p class="ys-muted bad" id="unsaved" hidden>Відмітка не збереглася. Ставити відмітки може лише редактор сторінки.</p>
+    </div>
+  </section>
+
+  <section id="students" class="ys-panel" hidden>
+    <div class="ys-chips" data-source="snapshots" data-draw="studentchips"></div>
+    <div class="ys-kpis">
+      <div class="ys-card ys-kpi" id="kpi-rapid"><div class="ys-muted">Рейтинг рапід</div><div class="v" data-draw="k_rapid">—</div><div class="d" data-draw="k_rapid_d"></div></div>
+      <div class="ys-card ys-kpi" id="kpi-tactics"><div class="ys-muted">Рейтинг головоломок</div><div class="v" data-draw="k_tactics">—</div><div class="d" data-draw="k_tactics_d"></div></div>
+      <div class="ys-card ys-kpi" id="kpi-puzzles"><div class="ys-muted">Головоломок розв'язано</div><div class="v" data-draw="k_puzzles">—</div><div class="d" data-draw="k_puzzles_d"></div></div>
+      <div class="ys-card ys-kpi" id="kpi-games"><div class="ys-muted">Партій 10+0 і 10+5 за етап</div><div class="v" data-draw="k_games">—</div><div class="d" data-draw="k_games_d"></div></div>
+    </div>
+    <div class="ys-card" id="chart-ratings" data-embeddable>
+      <h3>Рейтинги в динаміці</h3>
+      <div class="ys-legend"><span><i class="sw0"></i>Рапід</span><span><i class="sw1"></i>Головоломки (тактика)</span></div>
+      <div class="ys-chart" data-source="snapshots" data-draw="ratings"></div>
+    </div>
+    <div class="ys-grid">
+      <div class="ys-card ys-block" data-b="Ендшпіль" id="st-endgame">
+        <h4>Ендшпіль («Тренуватися» → «Ендшпілі»)</h4>
+        <p class="ys-muted">Найкращий час у Виклику з таблиці лідерів «Друзі» за 90 днів. Оновлюю щопонеділка.</p>
+        <div data-source="endgames ticks" data-draw="st_endgame">—</div>
+      </div>
+      <div class="ys-card ys-block" data-b="Дебюти" id="st-debuty">
+        <h4>Дебюти (програма «Дебюти» і партії 10+5)</h4>
+        <div data-source="debuty" data-draw="st_debuty">—</div>
+      </div>
+      <div class="ys-card ys-block" data-b="Головоломки" id="st-puzzles">
+        <h4>Головоломки (рейтинг — головний показник)</h4>
+        <div data-source="snapshots" data-draw="st_puzzles">—</div>
+      </div>
+      <div class="ys-card ys-block" id="st-control">
+        <h4>Контроль: Тест Полгар і турніри</h4>
+        <div data-source="polgar tournaments" data-draw="st_control">—</div>
+      </div>
+    </div>
+    <div class="ys-card" id="st-recs">
+      <h4>Рекомендації на цей тиждень</h4>
+      <ol data-source="recs" data-draw="st_recs"></ol>
+    </div>
+    <div class="ys-card" id="chart-debuty" data-embeddable>
+      <h3>«Дебюти»: помилки в кожному уроці</h3>
+      <p class="ys-muted">Довша смуга — більше помилок до трьох зірок. Ці уроки варто повторити першими.</p>
+      <div class="ys-chart" data-source="debuty" data-draw="debchart"></div>
+    </div>
+  </section>
+
+  <section id="group" class="ys-panel" hidden>
+    <div class="ys-card" id="group-table" data-embeddable>
+      <h3>Усі учні: останній зріз</h3>
+      <p class="ys-muted" data-source="snapshots" data-draw="groupdate">—</p>
+      <div class="ys-scroll">
+        <table class="ys-table" data-source="latest" data-row-key="student">
+          <thead><tr>
+            <th data-field="student">Учень</th>
+            <th class="num" data-field="rapid">Рапід</th>
+            <th class="num" data-field="rapid_change">Зміна</th>
+            <th class="num" data-field="tactics">Тактика</th>
+            <th class="num" data-field="puzzles_new">Нових головоломок</th>
+            <th class="num" data-field="accuracy">Точність, %</th>
+            <th class="num" data-field="games">Партій</th>
+            <th class="num" data-field="games_105">З них 10+5</th>
+            <th class="num" data-field="games_fast">Бліц і куля</th>
+            <th class="num" data-field="abandoned">Кинуті</th>
+            <th class="num" data-field="debuty_stars">«Дебюти», зірок з 54</th>
+            <th data-field="polgar_best">Тест Полгар</th>
+          </tr></thead>
+          <tbody data-draw="grouprows"></tbody>
+        </table>
+      </div>
+      <p class="ys-muted">Зміни рахуються від старту пілоту, 13 грудня. Партії рахуються з 14 грудня.</p>
+    </div>
+  </section>
+
+  <section id="method" class="ys-panel ys-method" hidden>
+    <div class="ys-grid">
+      <div class="ys-card ys-block" data-b="Ендшпіль"><h4>Ендшпіль</h4><p>Розділ «Ендшпілі» в «Тренуватися»: 29 тем у 6 розділах, усі по черзі, по розділу-два на тиждень. У кожній темі 5 позицій у Тренуванні, потім Виклик на час.</p><p class="ys-muted">Контроль: найкращий час кожного учня з таблиці лідерів «Друзі» (90 днів) і ваші відмітки.</p></div>
+      <div class="ys-card ys-block" data-b="Дебюти"><h4>Дебюти</h4><p>Програма «Дебюти» (18 уроків, 54 зірки) і уроки принципів на chess.com.</p><p class="ys-muted">Контроль: суботні турніри 10+5 і зіграні партії 10+0 і 10+5 з людьми.</p></div>
+      <div class="ys-card ys-block" data-b="Головоломки"><h4>Головоломки</h4><p>Щодня «Щоденна головоломка», потім «Вирішуйте головоломки» 15–20 хвилин: усі теми, 0–3000, складність «Випадковий». Теми не ділимо.</p><p class="ys-muted">Контроль: рейтинг у «Вирішуйте головоломки» — головний показник; також кількість розв'язаних. Знімаю щопонеділка.</p></div>
+      <div class="ys-card ys-block"><h4>Тест Полгар</h4><p>Незалежна перевірка: задачі з книжки Ласло Полгар на час, без підказок.</p><p class="ys-muted">Вхідний тест на початку і підсумковий в кінці етапу.</p></div>
+    </div>
+    <div class="ys-card">
+      <h4>Щотижневий ритм</h4>
+      <p>Вівторок і п'ятниця — заняття по 75 хвилин. Субота, 17:00 — турнір клубу 10+5; в останню суботу місяця «Кубок ПЕРЕМОГИ» 30+0.</p>
+      <p>Понеділок — підсумок тижня: я знімаю цифри з chess.com, оновлюю картки учнів і пишу підсумок на вкладці «Тижні».</p>
+      <p class="ys-muted">Етап 2, з 14 січня: формуємо кожному учню дебютний репертуар за білих і за чорних.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+window.YS = window.YS || {week: null, student: 'GOLDA3000'};
+window.YS.students = ['GOLDA3000','Bloxxer15','FUDFA','RaabbitLover','ChibiKitten'];
+window.YS.blocks = [['puzzles','Головоломки'],['endgame','Ендшпіль'],['debuty','Дебюти'],['games','Партії 10+0 / 10+5']];
+window.YS.today = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kiev'}).format(new Date());
+window.YS.fmtDate = (iso) => { if (!iso) return ''; const [y,m,d] = iso.split('-'); return `${+d}.${m}`; };
+window.YS.sign = (v) => v == null ? '' : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v);
+
+dash.calc('latest', {
+  title: 'Останній зріз по учнях',
+  description: 'Для кожного учня: останні значення з chess.com, зміна від старту 13.12, зірки «Дебютів», найкращий Тест Полгар.',
+  inputs: ['snapshots','debuty','polgar','tournaments'],
+  fn: (snapshots, debuty, polgar, tournaments) => {
+    const students = [...new Set(snapshots.map(r => r.student))];
+    const last = (rows, f) => rows.filter(r => r[f] != null).sort((a,b) => a.date < b.date ? -1 : 1).pop();
+    return students.map(student => {
+      const mine = snapshots.filter(r => r.student === student);
+      const start = mine.find(r => r.date === '2026-12-13') || mine.filter(r => r.date >= '2026-12-13').sort((a,b) => a.date < b.date ? -1 : 1)[0] || {};
+      const lr = last(mine,'rapid') || {}, lt = last(mine,'tactics') || {}, lp = last(mine,'puzzles_total') || {}, lg = last(mine,'games') || {};
+      const deb = debuty.filter(r => r.student === student && r.stars != null);
+      const pol = polgar.filter(r => r.student === student);
+      const best = pol.sort((a,b) => b.solved/b.total - a.solved/a.total)[0];
+      const t = tournaments.filter(r => r.student === student).pop();
+      return {
+        student,
+        rapid: lr.rapid ?? null,
+        rapid_change: lr.rapid != null && start.rapid != null ? lr.rapid - start.rapid : null,
+        tactics: lt.tactics ?? null,
+        tactics_change: lt.tactics != null && start.tactics != null ? lt.tactics - start.tactics : null,
+        puzzles_total: lp.puzzles_total ?? null,
+        puzzles_new: lp.puzzles_total != null && start.puzzles_total != null ? lp.puzzles_total - start.puzzles_total : null,
+        accuracy: lp.puzzles_total ? Math.round(100 * lp.puzzles_ok / lp.puzzles_total) : null,
+        games: lg.games ?? null,
+        games_105: lg.games_105 ?? null,
+        games_fast: lg.games_fast ?? null,
+        abandoned: lg.abandoned ?? null,
+        wdl: lg.wdl ?? null,
+        debuty_stars: deb.length ? deb.reduce((s,r) => s + r.stars, 0) : null,
+        debuty_mistakes: deb.length ? deb.reduce((s,r) => s + (r.mistakes || 0), 0) : null,
+        polgar_best: best ? `${best.solved}/${best.total} (${best.level})` : 'ще не проходив',
+        tour_points: t ? t.points : null
+      };
+    });
+  }
+});
+</script>
+
+<script>
+// Tabs and printing
+(function(){
+  const tabs = document.querySelectorAll('.ys-tab');
+  const show = (id) => {
+    document.querySelectorAll('.ys-panel').forEach(p => { p.hidden = p.id !== id; });
+    tabs.forEach(t => { t.classList.toggle('is-on', t.dataset.tab === id); t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'); });
+    dash.setLink(id);
+  };
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+  const h = (location.hash || '').slice(1);
+  if (['weeks','students','group','method'].includes(h)) show(h);
+  let was = null;
+  window.addEventListener('beforeprint', () => { if (was) return; was = [...document.querySelectorAll('.ys-panel')].map(p => p.hidden); document.querySelectorAll('.ys-panel').forEach(p => { p.hidden = false; }); });
+  window.addEventListener('afterprint', () => { if (!was) return; document.querySelectorAll('.ys-panel').forEach((p,i) => { p.hidden = was[i]; }); was = null; });
+})();
+</script>
+
+<script>
+// Weeks tab
+(function(){
+  const Y = window.YS;
+  const curWeek = (weeks) => {
+    const w = weeks.find(w => Y.today >= w.start && Y.today <= w.end);
+    if (w) return w.week;
+    return Y.today < weeks[0].start ? weeks[0].week : weeks[weeks.length-1].week;
+  };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  dash.draw('takeaway', (p) => {
+    const d = dash.data('weeks');
+    if (d.status !== 'ok' || !d.data.length) { p.textContent = '—'; return; }
+    const w = d.data.find(x => x.week === curWeek(d.data));
+    const next = d.data.map(x => x.summary_date).filter(s => s >= Y.today).sort()[0];
+    p.textContent = `Зараз ${w.title.toLowerCase()} (${Y.fmtDate(w.start)}–${Y.fmtDate(w.end)}). ` + (next ? `Наступний підсумок — ${Y.fmtDate(next)}, у понеділок.` : 'Етап завершено.');
+  });
+
+  dash.draw('weekchips', (box) => {
+    const d = dash.data('weeks');
+    box.replaceChildren();
+    if (d.status !== 'ok') return;
+    const cw = curWeek(d.data);
+    if (Y.week == null) Y.week = cw;
+    d.data.forEach(w => {
+      const b = el('button', 'ys-chip' + (w.week === Y.week ? ' is-on' : ''));
+      const dot = el('span', 'ys-dot' + (w.week === cw ? ' now' : ''));
+      b.append(dot, document.createTextNode(`${w.title} · ${Y.fmtDate(w.start)}–${Y.fmtDate(w.end)}`));
+      b.onclick = () => { Y.week = w.week; dash.draw('weekchips'); dash.draw('weekcard'); dash.draw('ticks'); dash.draw('tickcount'); };
+      box.append(b);
+    });
+  });
+
+  Y.toList = (v) => {
+    if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { return []; } }
+    if (Array.isArray(v)) return v;
+    if (v && typeof v === 'object') return Object.keys(v).sort((a, b) => (+a) - (+b)).map(k => v[k]);
+    return [];
+  };
+  dash.draw('weekcard', (card) => {
+    const d = dash.data('weeks'), L = dash.data('lessons');
+    if (d.status === 'error') { card.textContent = 'План тижнів не завантажився.'; return; }
+    if (d.status !== 'ok' || !d.data.length) { card.textContent = '—'; return; }
+    if (Y.week == null) Y.week = curWeek(d.data);
+    const w = d.data.find(x => x.week === Y.week) || d.data[0];
+    const les = (L.status === 'ok' ? L.data : []).filter(r => r.week === w.week);
+    card.replaceChildren();
+    card.setAttribute('data-where', 'week=' + w.week);
+    const state = Y.today > w.end ? 'завершено' : Y.today >= w.start ? 'триває' : 'попереду';
+    card.append(el('h3', null, `${w.title}: ${Y.fmtDate(w.start)}–${Y.fmtDate(w.end)}`), el('p', 'ys-muted', `Статус: ${state}. Підсумок тижня — ${Y.fmtDate(w.summary_date)}.`));
+    const tbl = el('table', 'ys-table ys-plan');
+    const hr = tbl.createTHead().insertRow();
+    ['Блок', 'Що робить учень', 'Норма', 'Як контролюємо'].forEach(h => hr.append(el('th', null, h)));
+    const tb = tbl.createTBody();
+    Y.toList(w.blocks).forEach(b => {
+      const tr = tb.insertRow();
+      const c0 = tr.insertCell(); const tag = el('span', 'ys-tag', b.block); tag.dataset.b = b.block; c0.append(tag);
+      const c1 = tr.insertCell(); c1.textContent = b.task;
+      if (b.block === 'Ендшпіль' && les.length) {
+        const ul = el('ul', 'ys-themes');
+        les.forEach(r => { const li = el('li'); const a = el('a', null, r.lesson); if (/^https:\/\//.test(r.url)) { a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; } li.append(a); ul.append(li); });
+        c1.append(ul);
+      }
+      tr.insertCell().textContent = b.norm;
+      tr.insertCell().textContent = b.control;
+    });
+    const wrap = el('div', 'ys-scroll'); wrap.append(tbl); card.append(wrap);
+    const s = el('div', 'ys-summary');
+    s.style.marginTop = '12px';
+    if (w.summary) { s.append(el('h4', null, 'Підсумок тижня'), el('p', null, w.summary)); }
+    else {
+      s.append(el('h4', null, 'Підсумок тижня'), el('p', 'ys-muted', `З'явиться ${Y.fmtDate(w.summary_date)}.`));
+      if (w.interim) s.append(el('p', null, w.interim));
+    }
+    card.append(s);
+  });
+
+  const tickId = (week, student, block) => `w${week}_${student}_${block}`;
+  const tickMap = () => { const t = dash.data('ticks'); const m = {}; (t.status === 'ok' ? t.data : []).forEach(r => { m[r.id] = !!r.done; }); return m; };
+
+  async function save(id, row) {
+    let ok = true;
+    try { const db = await claude.use('db'); await db.doc('data/team/ticks/' + id).set(row); } catch (e) { ok = false; }
+    document.querySelectorAll('#unsaved').forEach(p => { p.hidden = ok; });
+  }
+
+  dash.draw('tickcount', (p) => {
+    const t = dash.data('ticks');
+    if (t.status !== 'ok') { p.textContent = t.status === 'error' ? 'Відмітки не завантажилися.' : '—'; return; }
+    const m = tickMap(); let n = 0;
+    Y.students.forEach(s => Y.blocks.forEach(([b]) => { if (m[tickId(Y.week, s, b)]) n++; }));
+    p.textContent = `Відмічено ${n} з ${Y.students.length * Y.blocks.length} за цей тиждень.`;
+  });
+
+  dash.draw('ticks', (table) => {
+    const t = dash.data('ticks');
+    table.replaceChildren();
+    if (t.status === 'error') { const r = table.insertRow(); r.insertCell().textContent = 'Відмітки не завантажилися.'; return; }
+    const m = tickMap();
+    const head = table.createTHead().insertRow();
+    head.append(el('th', null, 'Учень'));
+    Y.blocks.forEach(([, name]) => head.append(el('th', null, name)));
+    const body = table.createTBody();
+    Y.students.forEach(s => {
+      const r = body.insertRow();
+      r.insertCell().textContent = s;
+      Y.blocks.forEach(([b]) => {
+        const id = tickId(Y.week, s, b), on = !!m[id];
+        const btn = el('button', 'ys-tick' + (on ? ' on' : ''), on ? '✓' : '·');
+        btn.setAttribute('aria-label', `${s}: ${b}, ${on ? 'виконано' : 'не відмічено'}`);
+        btn.onclick = () => { btn.disabled = true; save(id, {week: Y.week, student: s, block: b, done: !on}); };
+        r.insertCell().append(btn);
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+// Student cards
+(function(){
+  const Y = window.YS;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const row = () => { const L = dash.data('latest'); return L.status === 'ok' ? L.data.find(r => r.student === Y.student) : null; };
+  const redrawAll = () => ['studentchips','k_rapid','k_rapid_d','k_tactics','k_tactics_d','k_puzzles','k_puzzles_d','k_games','k_games_d','ratings','st_endgame','st_debuty','st_puzzles','st_control','st_recs','debchart'].forEach(n => dash.draw(n));
+
+  dash.draw('studentchips', (box) => {
+    box.replaceChildren();
+    Y.students.forEach(s => {
+      const b = el('button', 'ys-chip' + (s === Y.student ? ' is-on' : ''), s);
+      b.onclick = () => { Y.student = s; redrawAll(); };
+      box.append(b);
+    });
+  });
+
+  const kpi = (name, field, fmt) => dash.draw(name, (v) => {
+    const r = row();
+    v.setAttribute('data-source', 'latest'); v.setAttribute('data-field', field); v.setAttribute('data-where', 'student=' + encodeURIComponent(Y.student));
+    v.textContent = r && r[field] != null ? (fmt ? fmt(r[field]) : r[field]) : '—';
+  });
+  kpi('k_rapid', 'rapid'); kpi('k_tactics', 'tactics'); kpi('k_puzzles', 'puzzles_total'); kpi('k_games', 'games_105');
+  const delta = (name, field, good, suffix) => dash.draw(name, (v) => {
+    const r = row(); v.replaceChildren();
+    if (!r || r[field] == null) return;
+    const s = el('span', r[field] === 0 ? '' : ((r[field] > 0) === good ? 'good' : 'bad'), Y.sign(r[field]));
+    s.setAttribute('data-source', 'latest'); s.setAttribute('data-field', field); s.setAttribute('data-where', 'student=' + encodeURIComponent(Y.student));
+    v.append(s, document.createTextNode(suffix));
+  });
+  delta('k_rapid_d', 'rapid_change', true, ' від старту 13.12');
+  delta('k_tactics_d', 'tactics_change', true, ' від старту 13.12');
+  delta('k_puzzles_d', 'puzzles_new', true, ' нових за етап');
+  dash.draw('k_games_d', (v) => {
+    const r = row(); v.replaceChildren();
+    if (!r || r.games == null) return;
+    const g = el('span', null, String(r.games)); g.setAttribute('data-source','latest'); g.setAttribute('data-field','games'); g.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
+    const f = el('span', r.games_fast > 0 ? 'bad' : 'good', String(r.games_fast)); f.setAttribute('data-source','latest'); f.setAttribute('data-field','games_fast'); f.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
+    v.append(document.createTextNode('з '), g, document.createTextNode(' партій; бліц і куля: '), f);
+  });
+
+  dash.draw('ratings', {
+    mount: (box) => { const tip = el('div', 'ys-tip'); tip.hidden = true; const svg = d3.create('svg').attr('role','img').node(); box.append(svg, tip); return {svg, tip}; },
+    update: (box, {svg, tip}) => {
+      const S = dash.data('snapshots');
+      const sw = document.querySelectorAll('#chart-ratings .sw0, #chart-ratings .sw1');
+      sw.forEach(s => { s.style.background = s.classList.contains('sw0') ? dash.colors[0] : dash.colors[1]; });
+      const g = d3.select(svg); g.selectAll('*').remove();
+      if (S.status !== 'ok') { g.attr('height', 40).append('text').attr('x', 0).attr('y', 20).attr('class','lbl').text(S.status === 'error' ? 'Дані не завантажилися.' : '—'); return; }
+      const rows = S.data.filter(r => r.student === Y.student);
+      const parse = d3.utcParse('%Y-%m-%d');
+      const series = [['rapid','Рапід',dash.colors[0]],['tactics','Тактика',dash.colors[1]]].map(([f,n,c]) => ({f,n,c,pts: rows.filter(r => r[f] != null).map(r => ({x: parse(r.date), y: +r[f], label: r.label}))}));
+      const W = Math.max(280, box.clientWidth), H = 220, m = {t: 18, r: 46, b: 26, l: 44};
+      g.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('aria-label', `Рейтинги ${Y.student}: рапід і головоломки за датами`);
+      const all = series.flatMap(s => s.pts);
+      if (!all.length) return;
+      const x = d3.scaleUtc().domain(d3.extent(all, p => p.x)).range([m.l, W - m.r]);
+      const ext = d3.extent(all, p => p.y), pad = Math.max(40, (ext[1]-ext[0]) * 0.12);
+      const y = d3.scaleLinear().domain([Math.max(0, ext[0]-pad), ext[1]+pad]).nice().range([H - m.b, m.t]);
+      g.append('g').attr('class','grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', d => y(d)).attr('y2', d => y(d));
+      g.append('g').attr('class','axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0)).call(a => a.select('.domain').remove());
+      const xt = [...new Set(all.map(p => +p.x))].map(t => new Date(t));
+      g.append('g').attr('class','axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(W < 420 ? xt.filter((_,i) => i % 2 === 0 || i === xt.length-1) : xt).tickFormat(d3.utcFormat('%-d.%m')).tickSizeOuter(0));
+      series.forEach(s => {
+        g.append('path').datum(s.pts).attr('fill','none').style('stroke', s.c).attr('stroke-width', 2).attr('d', d3.line().x(p => x(p.x)).y(p => y(p.y)));
+        g.append('g').selectAll('circle').data(s.pts).join('circle').attr('cx', p => x(p.x)).attr('cy', p => y(p.y)).attr('r', 4).style('fill', s.c)
+          .on('pointerenter', (ev, p) => { tip.hidden = false; tip.textContent = `${s.n}: ${p.y} · ${p.label}`; const bx = box.getBoundingClientRect(); tip.style.left = Math.min(ev.clientX - bx.left + 10, bx.width - 150) + 'px'; tip.style.top = (ev.clientY - bx.top - 34) + 'px'; })
+          .on('pointerleave', () => { tip.hidden = true; });
+        const lp = s.pts[s.pts.length-1];
+        if (lp) g.append('text').attr('class','lbl').attr('x', x(lp.x) + 6).attr('y', y(lp.y) + 4).text(lp.y);
+      });
+    }
+  });
+
+  dash.draw('st_endgame', (box) => {
+    const E = dash.data('endgames'), t = dash.data('ticks');
+    box.replaceChildren();
+    if (E.status !== 'ok') { box.textContent = E.status === 'error' ? 'Дані ендшпілів не завантажилися.' : '—'; return; }
+    const mine = E.data.filter(r => r.student === Y.student);
+    const withTime = mine.filter(r => r.best_time);
+    const p = el('p'); const b = el('b', null, String(withTime.length)); p.append(document.createTextNode('Тем з результатом у Виклику: '), b, document.createTextNode(` з ${mine.length}.`)); box.append(p);
+    const done = {}; (t.status === 'ok' ? t.data : []).forEach(r => { if (r.student === Y.student && r.block === 'endgame' && r.done) done[r.week] = true; });
+    const wk = el('div', 'ys-weeks');
+    [1,2,3,4].forEach(w => wk.append(el('span', 'ys-wk' + (done[w] ? ' on' : ''), `Тиждень ${w} ${done[w] ? '✓' : '·'}`)));
+    box.append(wk);
+    const secs = [...new Set(mine.map(r => r.section))];
+    secs.forEach(sec => {
+      const rows = mine.filter(r => r.section === sec);
+      const d = el('details'); d.style.marginTop = '6px';
+      d.append(el('summary', null, `${sec}: ${rows.filter(r => r.best_time).length} з ${rows.length}`));
+      const ul = el('ul'); rows.forEach(r => ul.append(el('li', null, `${r.theme} — ${r.best_time || 'ще немає'}`))); d.append(ul);
+      box.append(d);
+    });
+  });
+
+  dash.draw('st_debuty', (box) => {
+    const D = dash.data('debuty'); const r = row();
+    box.replaceChildren();
+    if (D.status !== 'ok') { box.textContent = D.status === 'error' ? 'Звіти не завантажилися.' : '—'; return; }
+    const mine = D.data.filter(x => x.student === Y.student && x.stars != null);
+    if (!mine.length) { box.append(el('p', null, 'Звіту з «Дебютів» ще немає.'), el('p', 'ys-muted', 'Попросіть учня надіслати код звіту, і я додам його сюди.')); }
+    else {
+      const stars = mine.reduce((s,x) => s + x.stars, 0), mist = mine.reduce((s,x) => s + (x.mistakes||0), 0);
+      const p = el('p'); const sv = el('b', null, String(stars)); sv.setAttribute('data-source','latest'); sv.setAttribute('data-field','debuty_stars'); sv.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
+      const mv = el('b', null, String(mist)); mv.setAttribute('data-source','latest'); mv.setAttribute('data-field','debuty_mistakes'); mv.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
+      p.append(document.createTextNode('Зірок: '), sv, document.createTextNode(' з 54 · помилок: '), mv);
+      const bar = el('div','ys-bar'); const fill = el('span'); fill.style.width = (100*stars/54) + '%'; bar.append(fill);
+      box.append(p, bar, el('p','ys-muted', `Звіт від ${Y.fmtDate(mine[0].report_date)}.`));
+      const top = mine.filter(x => x.mistakes > 0).sort((a,b) => b.mistakes - a.mistakes).slice(0,3);
+      if (top.length) { box.append(el('p', null, 'Повторити першими:')); const ul = el('ul'); top.forEach(x => ul.append(el('li', null, `${x.lesson} — ${x.mistakes} помилок`))); box.append(ul); }
+    }
+    if (r && r.games != null) {
+      const p2 = el('p'); p2.style.marginTop = '8px';
+      const v = el('b', null, String(r.games_105)); v.setAttribute('data-source','latest'); v.setAttribute('data-field','games_105'); v.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
+      const w = el('span', null, r.wdl); w.setAttribute('data-source','latest'); w.setAttribute('data-field','wdl'); w.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
+      p2.append(document.createTextNode('Партій 10+0 і 10+5 за етап: '), v, document.createTextNode('. Усі партії, перемоги-нічиї-поразки: '), w, document.createTextNode('.'));
+      box.append(p2);
+    }
+  });
+
+  dash.draw('st_puzzles', (box) => {
+    const S = dash.data('snapshots'); const r = row();
+    box.replaceChildren();
+    if (S.status !== 'ok') { box.textContent = S.status === 'error' ? 'Дані не завантажилися.' : '—'; return; }
+    if (r && r.accuracy != null) {
+      const p = el('p'); const a = el('b', null, r.accuracy + '%'); a.setAttribute('data-source','latest'); a.setAttribute('data-field','accuracy'); a.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
+      p.append(document.createTextNode('Точність: '), a, document.createTextNode(' правильних.')); box.append(p);
+    }
+    const t = el('table','ys-table'); t.setAttribute('data-source','snapshots'); t.setAttribute('data-row-key','student,date');
+    const h = t.createTHead().insertRow();
+    [['date','Дата',''],['puzzles_total','Усього','num'],['puzzles_ok','Правильно','num'],['tactics','Рейтинг','num']].forEach(([f,n,c]) => { const th = el('th', c, n); th.setAttribute('data-field', f); h.append(th); });
+    const b = t.createTBody();
+    S.data.filter(x => x.student === Y.student && x.puzzles_total != null).forEach(x => {
+      const tr = b.insertRow(); tr.setAttribute('data-key', encodeURIComponent(x.student) + ',' + x.date);
+      tr.insertCell().textContent = Y.fmtDate(x.date);
+      [x.puzzles_total, x.puzzles_ok, x.tactics].forEach(v => { const c = tr.insertCell(); c.className = 'num'; c.textContent = v ?? '—'; });
+    });
+    box.append(t);
+  });
+
+  dash.draw('st_control', (box) => {
+    const P = dash.data('polgar'), T = dash.data('tournaments');
+    box.replaceChildren();
+    if (P.status !== 'ok' || T.status !== 'ok') { box.textContent = (P.status === 'error' || T.status === 'error') ? 'Дані не завантажилися.' : '—'; return; }
+    const pol = P.data.filter(x => x.student === Y.student);
+    box.append(el('p', null, 'Тест Полгар:'));
+    if (!pol.length) box.append(el('p', 'ys-muted', 'Ще не проходив. Вхідний тест — до 20.12.'));
+    else { const ul = el('ul'); pol.forEach(x => ul.append(el('li', null, `${Y.fmtDate(x.date)}, ${x.level}: ${x.solved} з ${x.total}, у середньому ${x.avg_sec} с на задачу` + (x.attempt ? `, спроба ${x.attempt}` + (x.attempt > 1 ? ' (задачі могли бути знайомі)' : '') : '') + (x.missed ? `. Не розв'язав: ${x.missed}` : '')))); box.append(ul); }
+    box.append(el('p', null, 'Турніри клубу:'));
+    const tt = T.data.filter(x => x.student === Y.student);
+    const ul2 = el('ul'); tt.forEach(x => ul2.append(el('li', null, `${Y.fmtDate(x.date)}, ${x.event}: ` + (x.points == null ? 'не грав' : `${x.points} з ${x.rounds}, місце ${x.place}`)))); box.append(ul2);
+  });
+
+  dash.draw('st_recs', (ol) => {
+    const R = dash.data('recs'); ol.replaceChildren();
+    if (R.status !== 'ok') return;
+    R.data.filter(x => x.student === Y.student).forEach(x => ol.append(el('li', null, x.text)));
+  });
+
+  dash.draw('debchart', {
+    mount: (box) => { const tip = el('div','ys-tip'); tip.hidden = true; const svg = d3.create('svg').attr('role','img').node(); const msg = el('p','ys-muted'); box.append(msg, svg, tip); return {svg, tip, msg}; },
+    update: (box, {svg, tip, msg}) => {
+      const D = dash.data('debuty'); const g = d3.select(svg); g.selectAll('*').remove(); msg.textContent = '';
+      if (D.status !== 'ok') { msg.textContent = D.status === 'error' ? 'Звіти не завантажилися.' : '—'; return; }
+      const rows = D.data.filter(x => x.student === Y.student);
+      if (!rows.some(x => x.stars != null)) { msg.textContent = `Звіту ${Y.student} з «Дебютів» ще немає.`; g.attr('height', 0); return; }
+      const W = Math.max(280, box.clientWidth), rh = 20, m = {t: 4, r: 40, b: 4, l: Math.min(230, W * 0.5)};
+      const H = m.t + m.b + rows.length * rh;
+      g.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('aria-label', `Помилки ${Y.student} у кожному уроці «Дебютів»`);
+      const x = d3.scaleLinear().domain([0, Math.max(5, d3.max(rows, r => r.mistakes || 0))]).range([m.l, W - m.r]);
+      const yy = (i) => m.t + i * rh;
+      const gg = g.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${yy(i)})`);
+      gg.append('text').attr('class','lbl').attr('x', m.l - 6).attr('y', rh/2 + 4).attr('text-anchor','end').text(r => (r.stars == null ? '' : '★'.repeat(r.stars) + ' ') + r.lesson).each(function(){ const max = m.l - 10; let t = this.textContent; while (this.getComputedTextLength && this.getComputedTextLength() > max && t.length > 4) { t = t.slice(0, -2); this.textContent = t + '…'; } });
+      gg.append('rect').attr('x', m.l).attr('y', 3).attr('height', rh - 6).attr('width', r => Math.max(0, x(r.mistakes || 0) - m.l)).attr('rx', 3)
+        .style('fill', r => r.stars == null ? 'var(--cds-chart-muted)' : r.mistakes >= 10 ? 'var(--cds-chart-status-critical)' : dash.colors[0])
+        .on('pointerenter', (ev, r) => { tip.hidden = false; tip.textContent = `${r.module} · ${r.lesson}: ${r.stars ?? 0} зірки, ${r.mistakes ?? 0} помилок`; const bx = box.getBoundingClientRect(); tip.style.left = Math.max(0, Math.min(ev.clientX - bx.left + 10, bx.width - 260)) + 'px'; tip.style.top = (ev.clientY - bx.top - 34) + 'px'; })
+        .on('pointerleave', () => { tip.hidden = true; });
+      gg.append('text').attr('class','lbl').attr('x', r => x(r.mistakes || 0) + 5).attr('y', rh/2 + 4).text(r => r.stars == null ? 'не почато' : r.mistakes);
+    }
+  });
+})();
+</script>
+
+<script>
+// Group tab
+(function(){
+  const Y = window.YS;
+  dash.draw('groupdate', (p) => {
+    const S = dash.data('snapshots');
+    if (S.status !== 'ok') { p.textContent = '—'; return; }
+    const d = S.data.map(r => r.date).sort().pop();
+    p.textContent = `Зріз з chess.com від ${Y.fmtDate(d)}.`;
+  });
+  dash.draw('grouprows', (tb) => {
+    const L = dash.data('latest'); tb.replaceChildren();
+    if (L.status === 'error') { const r = tb.insertRow(); const c = r.insertCell(); c.colSpan = 12; c.textContent = 'Дані не завантажилися.'; return; }
+    if (L.status !== 'ok') return;
+    L.data.forEach(r => {
+      const tr = tb.insertRow();
+      const cell = (v, cls) => { const c = tr.insertCell(); if (cls) c.className = cls; c.textContent = v == null ? '—' : v; return c; };
+      cell(r.student);
+      cell(r.rapid, 'num');
+      const ch = cell(Y.sign(r.rapid_change) || '—', 'num'); if (r.rapid_change) ch.classList.add(r.rapid_change > 0 ? 'good' : 'bad');
+      cell(r.tactics, 'num');
+      const pn = cell(r.puzzles_new, 'num'); if (r.puzzles_new === 0) pn.classList.add('bad');
+      cell(r.accuracy, 'num');
+      cell(r.games, 'num');
+      const g5 = cell(r.games_105, 'num'); if (r.games_105 === 0) g5.classList.add('bad');
+      const gf = cell(r.games_fast, 'num'); if (r.games_fast > r.games / 2) gf.classList.add('bad');
+      const ab = cell(r.abandoned, 'num'); if (r.abandoned > 0) ab.classList.add('warn');
+      cell(r.debuty_stars, 'num');
+      cell(r.polgar_best);
+    });
+  });
+})();
+</script>
+
+</div>
+</body>
+</html>
