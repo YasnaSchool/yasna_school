@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<script src="../../../report.js"></script>
 <script src="../../../gate.js" data-scope="6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Математика 6 клас — Тема 1</title>
@@ -948,6 +949,7 @@ function startExpress() {
 function endExpress() {
   const R = S.run, st = sst(S.cur), sec = SECS[S.cur], n = R.qs.length;
   const bad_ = sec.rules.filter(r => !R.res[r.id]).map(r => r.id);
+  window.ysReport?.({subject:'math', nick:S.name, grade:S.cls, trainer:document.title, section:`Розділ ${S.cur+1}. ${sec.title} · Експрес-перевірка`, score:R.c, max:n});
   st.x = {c:R.c, n, at:new Date().toLocaleString('uk-UA', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
   const res = {}; sec.rules.forEach(r => { if (R.res[r.id]) res[r.id] = 'x'; });
   if (!bad_.length) { st.l = {i:sec.steps.length - 1, res}; st.done = true; }
@@ -1003,6 +1005,7 @@ function endQuiz() {
   if (S.run.k === 'X') return endExpress();
   const R = S.run, n = R.qs.length, g = grade(R.c, n, lv(R.k).max), st = sst(S.cur), was = secPassed(S.cur);
   tests(S.cur, R.k).push({c:R.c, n, g, at:new Date().toLocaleString('uk-UA', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});
+  window.ysReport?.({subject:'math', nick:S.name, grade:S.cls, trainer:document.title, section: R.k === 'F' ? FLV.name : `Розділ ${S.cur+1}. ${SECS[S.cur].title} · ${LV[R.k].name.split(' —')[0]}`, score:g, max:lv(R.k).max});
   const k = R.k; S.run = null; save(); hdr();
   const now = secPassed(S.cur);
   const fail_ = k !== 'F' && g < lv(k).max * PASS;
