@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="../../../gate.js" data-scope="5"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Математика 5 клас — Тема 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#0f1626);--card:light-dark(#fff,#18223a);--ink:light-dark(#14213d,#e9eef8);--mute:light-dark(#5b6782,#9fb0cf);--blue:#1f4e8c;--band:light-dark(#1f4e8c,#14305a);--acc:#f2a81d;--ok:#1f9d55;--bad:#d64545;--line:light-dark(#dde3ee,#2a3756);--soft:light-dark(#eef3fb,#1d2a47);--warm:light-dark(#fff6e3,#2d2614);--grn:light-dark(#e8f6ee,#15301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px 22px}
+header .in,main{max-width:680px;margin:0 auto}
+header h1{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 6px;font-weight:800}
+header p{margin:0;opacity:.85;font-size:15px}
+.steps{display:flex;gap:6px;margin-top:14px}
+.steps span{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+.steps span.on{background:var(--acc)}.steps span.done{background:#fff}
+main{padding:16px 14px 60px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+h3{font-size:14px;margin:0 0 6px;color:var(--blue);font-weight:700}
+:root[data-theme=dark] h3{color:#8fb6ee}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h3{color:#8fb6ee}}
+.rules{background:var(--soft);border-left:5px solid var(--blue)}
+.rules p{margin:0 0 8px}
+.ex{background:var(--warm);border-left:5px solid var(--acc)}
+.ex ol{margin:6px 0 0;padding-left:22px}
+.try{background:var(--grn);border-left:5px solid var(--ok)}
+button,.btn{font:inherit;font-weight:500;border:0;border-radius:12px;min-height:48px;padding:10px 18px;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:10px}
+button.sec{background:var(--soft);color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:17px;width:100%;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:block;font-weight:500;margin:10px 0 4px}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1}.row button{width:auto;margin:0}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);border:2px solid transparent;margin-top:8px}
+.opt.sel{border-color:var(--blue)}
+.opt.right{background:var(--grn);border-color:var(--ok)}.opt.wrong{background:light-dark(#fde8e8,#3a1717);border-color:var(--bad)}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-weight:500}
+.fb.ok{background:var(--grn);color:var(--ok)}.fb.no{background:light-dark(#fde8e8,#3a1717);color:var(--bad)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.1;margin:0 2px}
+.fr b{font-weight:inherit;border-bottom:1.5px solid currentColor;padding:0 2px}.fr i{font-style:normal;padding:0 2px}
+.top{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--acc)}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:12px;background:var(--soft);margin-top:10px}
+.tile .g{font-size:30px;font-weight:800;color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .tile .g{color:#8fb6ee}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .g{color:#8fb6ee}}
+.tile small{display:block;color:var(--mute);font-size:14px}
+.lock{color:var(--mute);font-size:15px;margin-top:8px}
+.big{font-size:64px;font-weight:800;line-height:1;color:var(--blue);text-align:center;margin:10px 0}
+.res td{padding:7px 4px;border-bottom:1px solid var(--line);font-size:15px}.res{width:100%;border-collapse:collapse}
+.res td:last-child{text-align:right;font-weight:700}
+.chk{display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--soft);cursor:pointer}
+.chk input{width:22px;min-height:22px;height:22px}
+.pair{margin-top:10px}.pair b{display:block;margin-bottom:4px}
+.code{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:2px;text-align:center;background:var(--warm);padding:8px;border-radius:10px}
+.secnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.secnav button{width:auto;min-height:40px;padding:6px 12px;margin:0;background:var(--soft);color:var(--ink);font-size:15px}
+.secnav button.cur{background:var(--blue);color:#fff}.secnav button.ok{box-shadow:inset 0 0 0 2px var(--ok)}
+
+:root{--pz:light-dark(#f3ead9,#2b3550)}
+.kn{color:#e8590c;font-weight:700}.kd{color:#1f6fd1;font-weight:700}
+:root[data-theme=dark] .kd{color:#6fa8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kd{color:#6fa8ff}}
+.fr.big2{font-size:1.15em}.kw{font-weight:700;font-size:1.15em;margin-right:1px}
+.say{display:flex;gap:10px;align-items:flex-end;margin:12px 0}.say svg{flex:none}
+.bub{background:var(--warm);border:2px solid var(--acc);border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:16px}
+.bugb{background:light-dark(#eefbe3,#1e2f14);border-color:#7bd13f}
+.pic{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.eq{font-size:26px;display:flex;flex-direction:column;align-items:center}.eq small{font-size:13px;color:var(--mute)}
+.rule{background:var(--soft);border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px;margin:10px 0}.rule p{margin:0 0 6px}.rule p:last-child{margin:0}
+.steps2{display:flex;flex-direction:column;gap:6px;background:var(--grn);border-radius:10px;padding:10px 12px;font-size:18px}
+.l5 h3{font-size:19px;color:var(--ink);margin:4px 0 8px}
+.qq{font-size:19px;margin:6px 0}
+.pz path{cursor:pointer}
+.cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:60px;margin:10px 0}
+.fc{width:auto;min-width:64px;min-height:64px;margin:0;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:20px;padding:6px 10px}
+.fc.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}.fc.wrongc{border-color:var(--bad);background:light-dark(#fde8e8,#3a1717)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bin{border:2px dashed var(--blue);border-radius:14px;padding:8px;min-height:120px;text-align:center;cursor:pointer;background:var(--soft)}
+.bc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.bc .fc{min-width:52px;min-height:52px;font-size:17px}
+.fl{font-size:19px;margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.fi{width:64px;min-height:44px;text-align:center;font-size:19px;padding:4px}
+.fi.good{border-color:var(--ok);background:var(--grn)}.fi.badi{border-color:var(--bad)}
+.word{display:flex;gap:8px;justify-content:center;margin:12px 0}.word span{width:46px;height:54px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--mute)}
+.word span.on{background:var(--acc);color:#14213d}
+.opt .fr{font-size:1.2em}.ci{margin:10px 0}.co{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.opt.sm{margin:0;text-align:center;font-size:18px}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.stars{display:inline-block;background:rgba(255,255,255,.15);border-radius:14px;padding:2px 10px;font-size:15px;margin-right:6px}
+.stars.pop{animation:pop .5s ease}@keyframes pop{40%{transform:scale(1.5)}}
+.mute{width:auto;min-height:32px;padding:2px 8px;margin:0;background:rgba(255,255,255,.15);font-size:16px}
+.back{width:auto;min-height:40px;padding:6px 14px;margin:0 0 10px;font-size:15px}
+.secrow{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);color:var(--ink);margin-top:8px}
+.secrow .num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800}
+.secrow.pass .num{background:var(--ok)}.secrow small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.secrow:disabled{opacity:.55}.secrow:disabled .num{background:var(--line);color:var(--ink)}
+.plt{border-collapse:collapse;margin:10px auto;font-size:20px;text-align:center}.plt th{font-size:11px;color:var(--mute);font-weight:500;padding:2px 6px}
+.plt td{border:1.5px solid var(--line);width:44px;height:40px;font-weight:700}.plt .hi{background:var(--warm);color:#e8590c;border-color:var(--acc)}.plt td.em{border-color:transparent;width:14px}
+.expr{font-size:26px;text-align:center;margin:18px 0 10px;font-weight:500}.opn{position:relative;display:inline-block;padding:0 3px}.opn sup{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:13px;background:var(--acc);color:#14213d;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pills span{background:var(--warm);border:2px solid var(--acc);border-radius:20px;padding:4px 12px;font-weight:700}
+.seq{display:flex;flex-direction:column;gap:6px;min-height:50px;margin:8px 0;padding:8px;border:2px dashed var(--line);border-radius:12px}
+.sq{display:flex;gap:8px;align-items:center;font-size:18px;animation:pop .3s}.sq em{font-style:normal;background:var(--blue);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px;flex:none}
+.ph{color:var(--mute);font-size:15px}
+.fc.chip.sel{background:var(--warm);border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.fc:disabled{opacity:.35}
+.res tr.sh td{text-align:left!important;padding-top:14px;border-bottom:2px solid var(--line)}.res td.ind{padding-left:12px;font-size:14px}
+.conf{position:fixed;left:0;right:0;top:60%;height:0;pointer-events:none;z-index:50}
+.conf i{position:absolute;top:0;width:10px;height:14px;animation:cf 1.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0)}45%{transform:translate(calc(var(--x)*.8),var(--y)) rotate(calc(var(--r)*.6))}100%{transform:translate(var(--x),calc(var(--y)*-.2 + 260px)) rotate(var(--r));opacity:0}}
+.shk{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.trophy{font-size:64px;animation:pop .8s}
+.starbig{font-size:22px;font-weight:800;margin-top:8px}
+.say svg{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.fb.ok{animation:pop .35s}
+.opt.right{animation:pop .35s}
+.machine{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0;font-weight:800;font-size:18px}
+.machine span{padding:10px 12px;border-radius:12px}.machine .in{background:var(--warm);border:2px solid var(--acc)}.machine .box{background:var(--blue);color:#fff;position:relative}.machine .out{background:var(--grn);border:2px solid var(--ok)}
+.machine .box::before,.machine .box::after{content:'→';position:absolute;top:50%;transform:translateY(-50%);color:var(--ink)}.machine .box::before{left:-14px}.machine .box::after{right:-14px}
+.machine .out{animation:pop 1.2s infinite alternate}
+.car{animation:drive 3s linear infinite}@keyframes drive{from{transform:translateX(0)}to{transform:translateX(260px)}}
+.comp{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}.comp td{padding:5px 6px;border-bottom:1px solid var(--line)}.comp td:first-child{font-weight:700;color:#e8590c}
+.angs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.ang{margin:0;text-align:center}.ang figcaption{font-size:14px}
+.anglesum{display:flex;justify-content:center;margin:6px 0}.anglesum span{width:60px;height:10px}
+.pgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}.pgrid span{text-align:center;padding:6px 0;border-radius:6px;background:var(--soft);font-weight:700;font-size:15px}
+.pgrid span.pr{background:#e8590c;color:#fff;animation:pop .6s}.pgrid span.one{opacity:.4}
+.ladder{display:flex;flex-direction:column;align-items:center;margin:10px 0;font-size:22px;font-weight:800}.ladder div{display:grid;grid-template-columns:70px 50px}.ladder b{text-align:right;padding-right:10px;border-right:3px solid var(--blue)}.ladder i{font-style:normal;color:#e8590c;padding-left:10px}
+.cookies{display:flex;gap:8px;justify-content:center;margin:8px 0}.cookies span{background:var(--warm);border:2px solid var(--acc);border-radius:12px;padding:8px 12px;font-weight:800;font-size:18px}
+.lastd{display:flex;flex-direction:column;gap:4px;font-size:20px;margin:8px 0}.lastd b{color:#e8590c;font-size:26px}
+.units{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:19px;margin:8px 0;align-items:center}.units span{font-weight:800;background:var(--soft);border-radius:8px;padding:4px 10px;text-align:center}.units em{font-style:normal}
+.colc{font-size:24px;font-weight:700;background:var(--soft);border-radius:12px;padding:10px 16px;width:max-content;margin:10px auto;line-height:1.3}
+.jump{font-size:20px;text-align:center;margin:8px 0}.jump span{display:block;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.xbox{margin-top:12px;padding-top:10px;border-top:2px dashed #e3e8f2}
+.res td.sg{text-align:right;white-space:nowrap}
+.res td.sg small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.rvw{margin:10px 0;padding:10px;border-radius:14px;background:#f7f9fd}
+.rv{display:flex;gap:5px;justify-content:center;margin:4px 0}
+.rv span{width:36px;height:44px;border-radius:9px;background:#e6edf8;display:grid;place-items:center;font-weight:800;font-size:23px;color:var(--ink)}
+.rv span.cm{width:10px;background:none}
+.rv .tg{background:#1f6fd1;color:#fff}
+.rv .tg.chg{animation:zpop .6s .2s both}
+.rv .nx{background:#f2a81d;color:#14213d}
+.rv .tail{background:#fde2d0}
+.rv .zero{background:#e8590c;color:#fff;animation:zpop .5s both}
+.rv .drop{background:#eee;color:#bbb;text-decoration:line-through;animation:dropA .6s both}
+.rva{text-align:center;font-size:13px;color:var(--mute)}
+.rva .lg{display:inline-block;padding:1px 6px;border-radius:6px;margin:0 2px}
+.rva .tgk{background:#1f6fd1;color:#fff}.rva .nxk{background:#f2a81d;color:#14213d}
+.rvc{text-align:center;font-size:15px;margin-top:4px}
+@keyframes zpop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.2)}100%{transform:none;opacity:1}}
+@keyframes dropA{0%{opacity:1;transform:none}100%{opacity:.45;transform:translateY(6px) rotate(8deg)}}
+.story{display:flex;gap:12px;align-items:flex-start;margin:6px 0 12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fff4d6,#ffe3ec);border:2px solid #ffd38a;animation:storyIn .6s both}
+.story .se{font-size:40px;line-height:1;flex:none;animation:wob 2.4s ease-in-out infinite}
+.story p{margin:0;font-size:16px;line-height:1.4}
+.story .sl{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#c2410c;margin-bottom:2px}
+@keyframes storyIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.story,.story .se,.rv span{animation:none!important}}
+.pbar{position:relative;height:46px;border-radius:12px;background:#e6edf8;margin:10px 0;overflow:hidden;border:2px solid #1f6fd1}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f2a81d,#e8590c);display:flex;align-items:center;justify-content:flex-start;animation:pgrow 1.2s ease-out both;font-style:normal}
+.pbar i b{white-space:nowrap;padding-left:8px;color:#fff;font-size:14px;text-shadow:0 1px 2px #0005}
+.pbar span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-weight:800;color:#1f3b73;font-size:14px}
+@keyframes pgrow{from{width:0}}
+.pzrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.pzrow figure{margin:0;text-align:center}.pzrow figcaption{font-weight:800;font-size:15px}
+.pbl{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}.pbl .pin{color:#e8590c}.pbl .pout{color:#1f3b73}
+.pbar{height:30px;margin:4px 0 10px}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+.kg{color:#1f9d55;font-weight:700}
+.pt{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px;text-align:center}.pt th{color:#fff;padding:4px 2px;font-weight:700;border:2px solid #fff}
+.pt td{border:2px solid #e3e8f2;padding:3px 1px}.pt .rk{font-size:11px;color:var(--mute)}.pt .dg{font-size:24px;font-weight:800;height:34px;animation:pop .5s both}.pt .hi{background:#ffe9a8}
+.uld{display:flex;flex-direction:column;gap:2px;margin:8px 0}.uld span{display:flex;align-items:center;gap:10px}.uld b{background:#e7f1ff;border:2px solid #1f6fd1;border-radius:10px;padding:4px 12px;min-width:64px;text-align:center}.uld i{font-style:normal;color:#e8590c;font-weight:700;font-size:14px}
+.fg{margin:0;text-align:center}
+
+</style>
+</head>
+<body>
+<header><div class="in"><div class="hrow"><span style="font-size:14px;opacity:.8">Математика · 5 клас</span><span><b id="stars" class="stars">⭐ 0</b><button id="mute" class="mute" aria-label="Звук">🔊</button></span></div><h1>Тема 1. Повторюємо математику початкової школи</h1><p id="who">Розділи по черзі: пригадай → нові правила → практика</p><div class="steps" id="steps"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></header>
+<main id="app"><div class="card">Завантаження…</div></main>
+<script>
+{
+window.THEME = {key:'math5-t1-v1', hello:'Разом повторимо все важливе з початкової школи: числа, дії, дроби, величини, рівняння й фігури — крок за кроком!'};
+window.T2 = {"P": [{"L1": {"A": [{"type": "one", "text": "Яке найменше натуральне число?", "options": ["0", "1", "10", "Його не існує"], "answer": "1", "why": "Ряд натуральних чисел починається з 1."}, {"type": "num", "text": "Запиши цифрами: п’ятнадцять тисяч триста.", "answer": "15300", "why": "15 тисяч і 300: 15 300."}, {"type": "one", "text": "Скільки цифр у записі числа 200 007?", "options": ["3", "5", "6", "7"], "answer": "6", "why": "2-0-0-0-0-7 — шість цифр."}, {"type": "num", "text": "Запиши число, наступне за 5392.", "answer": "5393", "why": "Наступне — на 1 більше."}, {"type": "one", "text": "Порівняй: 9857 … 9854", "options": ["<", ">", "="], "answer": ">", "why": "Відрізняються одиниці: 7 > 4."}, {"type": "one", "text": "Яка цифра стоїть у розряді десятків числа 542 397?", "options": ["9", "3", "7", "2"], "answer": "9", "why": "Справа наліво: 7 — одиниці, 9 — десятки."}], "B": [{"type": "tf", "text": "Нуль — натуральне число.", "answer": "Неправда", "why": "Нуль не використовують для лічби предметів, тому він не натуральний."}, {"type": "num", "text": "Запиши цифрами: дев’ять тисяч триста двадцять сім.", "answer": "9327", "why": "9 тисяч 327 = 9327."}, {"type": "one", "text": "Скільки цифр у записі числа 13 000?", "options": ["2", "4", "5", "3"], "answer": "5", "why": "1-3-0-0-0 — п’ять цифр."}, {"type": "num", "text": "Запиши число, попереднє числу 72 381.", "answer": "72380", "why": "Попереднє — на 1 менше."}, {"type": "one", "text": "Порівняй: 673 … 701", "options": ["<", ">", "="], "answer": "<", "why": "Сотні: 6 < 7."}, {"type": "one", "text": "Яка цифра стоїть у розряді тисяч числа 417 009?", "options": ["7", "1", "0", "9"], "answer": "7", "why": "Клас тисяч — 417, одиниці тисяч — цифра 7."}]}, "L2": {"A": [{"type": "num", "text": "Запиши цифрами: 37 мільйонів 142 тисячі 15.", "answer": "37142015", "why": "37 | 142 | 015 — порожні розряди заповнюємо нулями."}, {"type": "num", "text": "Запиши число, яке на 1 більше за 99 999.", "answer": "100000", "why": "99 999 + 1 = 100 000."}, {"type": "one", "text": "Яке число записано сумою 4 · 1000 + 5 · 10 + 8?", "options": ["4058", "4508", "458", "40 058"], "answer": "4058", "why": "Сотень немає — пишемо 0: 4058."}, {"type": "one", "text": "Порівняй: 20 002 … 19 999", "options": ["<", ">", "="], "answer": ">", "why": "П’ятицифрові. Десятки тисяч: 2 > 1."}, {"type": "one", "text": "Розташуй у порядку зростання: 17 432; 17 342; 18 179.", "options": ["17 342; 17 432; 18 179", "17 432; 17 342; 18 179", "18 179; 17 432; 17 342", "17 342; 18 179; 17 432"], "answer": "17 342; 17 432; 18 179", "why": "Порівнюємо розряди зліва направо."}, {"type": "num", "text": "Скільки всього тисяч міститься в числі 542 397?", "answer": "542", "why": "Відкидаємо клас одиниць (397): 542 тисячі."}], "B": [{"type": "num", "text": "Запиши цифрами: тринадцять мільйонів дві тисячі.", "answer": "13002000", "why": "13 | 002 | 000."}, {"type": "num", "text": "Запиши число, яке на 1 менше від 5000.", "answer": "4999", "why": "5000 − 1 = 4999."}, {"type": "one", "text": "Яке число записано сумою 3 · 100 000 + 7 · 1000 + 4 · 100 + 7?", "options": ["307 407", "370 407", "37 407", "307 470"], "answer": "307 407", "why": "Десятків тисяч і десятків немає — нулі."}, {"type": "one", "text": "Порівняй: 7052 … 7520", "options": ["<", ">", "="], "answer": "<", "why": "Сотні: 0 < 5."}, {"type": "one", "text": "Розташуй у порядку спадання: 36 831; 36 979; 36 981.", "options": ["36 981; 36 979; 36 831", "36 831; 36 979; 36 981", "36 979; 36 981; 36 831", "36 981; 36 831; 36 979"], "answer": "36 981; 36 979; 36 831", "why": "Спадання — від більшого до меншого."}, {"type": "num", "text": "Скільки всього сотень у числі 4 725?", "answer": "47", "why": "Відкидаємо десятки й одиниці (25): 47 сотень."}]}, "L3": {"A": [{"type": "num", "text": "Із цифр 0, 2, 3, 5, 7 склади найбільше п’ятицифрове число (цифри не повторюються).", "answer": "75320", "why": "Ставимо цифри від найбільшої: 7, 5, 3, 2, 0."}, {"type": "num", "text": "Із цифр 0, 2, 3, 5, 7 склади найменше п’ятицифрове число (цифри не повторюються).", "answer": "20357", "why": "На першому місці не може бути 0, тому 2, далі 0, 3, 5, 7."}, {"type": "num", "text": "Скільки існує трицифрових чисел?", "answer": "900", "why": "Від 100 до 999: 999 − 100 + 1 = 900."}, {"type": "num", "text": "Скільки натуральних чисел x задовольняють нерівність 47 < x < 53?", "answer": "5", "why": "48, 49, 50, 51, 52 — п’ять чисел."}, {"type": "num", "text": "Скільки різних трицифрових чисел можна записати цифрами 1, 5 і 8, якщо цифри не повторюються?", "answer": "6", "why": "158, 185, 518, 581, 815, 851."}, {"type": "one", "text": "Яке найбільше шестицифрове число, усі цифри якого різні?", "options": ["987 654", "999 999", "987 650", "123 456"], "answer": "987 654", "why": "Беремо цифри від найбільшої: 9, 8, 7, 6, 5, 4."}], "B": [{"type": "num", "text": "Із цифр 1, 0, 4, 6, 9 склади найбільше п’ятицифрове число (цифри не повторюються).", "answer": "96410", "why": "Від найбільшої цифри: 9, 6, 4, 1, 0."}, {"type": "num", "text": "Із цифр 1, 0, 4, 6, 9 склади найменше п’ятицифрове число (цифри не повторюються).", "answer": "10469", "why": "Починаємо з 1 (не з 0), далі 0, 4, 6, 9."}, {"type": "num", "text": "Скільки існує двоцифрових чисел?", "answer": "90", "why": "Від 10 до 99: 99 − 10 + 1 = 90."}, {"type": "num", "text": "Скільки натуральних чисел x задовольняють нерівність 96 < x < 104?", "answer": "7", "why": "97, 98, …, 103 — сім чисел."}, {"type": "num", "text": "Скільки двоцифрових чисел можна скласти з цифр 5 і 7, якщо цифри можуть повторюватися?", "answer": "4", "why": "55, 57, 75, 77."}, {"type": "one", "text": "Яке найменше п’ятицифрове число, усі цифри якого різні?", "options": ["10 234", "10 000", "12 345", "10 023"], "answer": "10 234", "why": "Починаємо з 1, далі найменші невикористані: 0, 2, 3, 4."}]}}, {"L1": {"A": [{"type": "num", "text": "Обчисли: 13 593 + 8 135.", "answer": "21728", "why": "Додаємо стовпчиком розряд за розрядом."}, {"type": "num", "text": "Обчисли: 58 019 − 18 873.", "answer": "39146", "why": "Перевірка: 39 146 + 18 873 = 58 019."}, {"type": "num", "text": "Обчисли: 82 · 57.", "answer": "4674", "why": "82 · 57 = 82 · 50 + 82 · 7 = 4100 + 574."}, {"type": "num", "text": "Обчисли: 960 : 8.", "answer": "120", "why": "8 · 120 = 960."}, {"type": "one", "text": "Як називається результат множення?", "options": ["сума", "різниця", "добуток", "частка"], "answer": "добуток", "why": "Множник · множник = добуток."}, {"type": "num", "text": "Обчисли: 25 + 36 : 9.", "answer": "29", "why": "Спочатку ділення: 36 : 9 = 4; 25 + 4 = 29."}], "B": [{"type": "num", "text": "Обчисли: 16 953 + 1 875.", "answer": "18828", "why": "Додаємо стовпчиком."}, {"type": "num", "text": "Обчисли: 51 593 − 12 871.", "answer": "38722", "why": "Перевірка: 38 722 + 12 871 = 51 593."}, {"type": "num", "text": "Обчисли: 78 · 57.", "answer": "4446", "why": "78 · 57 = 78 · 50 + 78 · 7 = 3900 + 546."}, {"type": "num", "text": "Обчисли: 3222 : 9.", "answer": "358", "why": "9 · 358 = 3222."}, {"type": "one", "text": "Як називається результат ділення?", "options": ["сума", "різниця", "добуток", "частка"], "answer": "частка", "why": "Ділене : дільник = частка."}, {"type": "num", "text": "Обчисли: 7 · 3 − 5 · 0.", "answer": "21", "why": "5 · 0 = 0; 21 − 0 = 21."}]}, "L2": {"A": [{"type": "num", "text": "Обчисли: 306 · 91.", "answer": "27846", "why": "306 · 91 = 306 · 90 + 306 = 27 540 + 306."}, {"type": "num", "text": "Обчисли: 11 638 : 23.", "answer": "506", "why": "23 · 506 = 11 638."}, {"type": "num", "text": "Обчисли: (7 + 14) · 2 − 18 : 3.", "answer": "36", "why": "21 · 2 = 42; 18 : 3 = 6; 42 − 6 = 36."}, {"type": "num", "text": "Обчисли зручним способом: 1798 + 5400 + 7600.", "answer": "14798", "why": "5400 + 7600 = 13 000; 13 000 + 1798."}, {"type": "num", "text": "Системний блок коштує 13 820 грн, а монітор — на 8725 грн дешевший. Скільки коштують разом (у грн)?", "answer": "18915", "why": "Монітор: 13 820 − 8725 = 5095; разом 13 820 + 5095 = 18 915."}, {"type": "num", "text": "Автомобіль проїхав 240 км за 3 год. З якою швидкістю він їхав (у км/год)?", "answer": "80", "why": "v = s : t = 240 : 3 = 80."}], "B": [{"type": "num", "text": "Обчисли: 209 · 85.", "answer": "17765", "why": "209 · 85 = 200 · 85 + 9 · 85 = 17 000 + 765."}, {"type": "num", "text": "Обчисли: 1058 : 23.", "answer": "46", "why": "23 · 46 = 1058."}, {"type": "num", "text": "Обчисли: 100 − (45 + 15) : 6.", "answer": "90", "why": "45 + 15 = 60; 60 : 6 = 10; 100 − 10 = 90."}, {"type": "num", "text": "Обчисли зручним способом: (7900 + 2573) + 2100.", "answer": "12573", "why": "7900 + 2100 = 10 000; 10 000 + 2573."}, {"type": "num", "text": "Родина платила за тепло 1350 грн на місяць, а після встановлення лічильника — 850 грн. Скільки заощадить родина за 5 місяців (у грн)?", "answer": "2500", "why": "1350 − 850 = 500 грн на місяць; 500 · 5 = 2500."}, {"type": "num", "text": "Велосипедист їхав зі швидкістю 15 км/год і проїхав 60 км. Скільки годин він їхав?", "answer": "4", "why": "t = s : v = 60 : 15 = 4."}]}, "L3": {"A": [{"type": "num", "text": "Обчисли: (279 + 8164 : 26) · 38 − 17 642.", "answer": "4892", "why": "8164 : 26 = 314; 279 + 314 = 593; 593 · 38 = 22 534; 22 534 − 17 642 = 4892."}, {"type": "num", "text": "Обчисли: 41 270 − (29 · 354 + 4169 · 7).", "answer": "1821", "why": "29 · 354 = 10 266; 4169 · 7 = 29 183; сума 39 449; 41 270 − 39 449 = 1821."}, {"type": "num", "text": "Дві працівниці мали прикрасити 261 тістечко. Перша працювала 7 год по 21 тістечку щогодини. Друга працювала 6 год. По скільки тістечок щогодини прикрашала друга?", "answer": "19", "why": "21 · 7 = 147; 261 − 147 = 114; 114 : 6 = 19."}, {"type": "num", "text": "Автомобіль проїхав 240 км за 3 год. Швидкість мотоцикліста на 5 км/год менша. Скільки кілометрів проїде мотоцикліст за 2 год?", "answer": "150", "why": "240 : 3 = 80; 80 − 5 = 75; 75 · 2 = 150."}, {"type": "num", "text": "У ящики по 10 кг і по 5 кг розклали 600 кг огірків. П’ятикілограмових ящиків було 26. Скільки було ящиків по 10 кг?", "answer": "47", "why": "26 · 5 = 130; 600 − 130 = 470; 470 : 10 = 47."}, {"type": "num", "text": "Обчисли зручним способом: 25 · 17 · 4.", "answer": "1700", "why": "25 · 4 = 100; 100 · 17 = 1700."}], "B": [{"type": "num", "text": "Обчисли: 29 573 + (15 012 : 54 − 109) · 78.", "answer": "42755", "why": "15 012 : 54 = 278; 278 − 109 = 169; 169 · 78 = 13 182; 29 573 + 13 182 = 42 755."}, {"type": "num", "text": "Обчисли: 3150 − (980 : 28 + 17) · 37.", "answer": "1226", "why": "980 : 28 = 35; 35 + 17 = 52; 52 · 37 = 1924; 3150 − 1924 = 1226."}, {"type": "num", "text": "Мотоциклістка має подолати 339 км. За 3 год вона проїхала 201 км, а потім збільшила швидкість на 2 км/год. За скільки годин вона подолає решту шляху?", "answer": "2", "why": "201 : 3 = 67; 67 + 2 = 69; 339 − 201 = 138; 138 : 69 = 2."}, {"type": "num", "text": "Два складальники працюють однаково швидко. Один працював 4 місяці, другий — 6 місяців і зібрав на 28 дронів більше. Скільки дронів зібрав перший?", "answer": "56", "why": "Різниця 2 місяці = 28 дронів, тобто 14 за місяць; 14 · 4 = 56."}, {"type": "num", "text": "На причепи навантажили 12 і 18 однакових ящиків помідорів, разом 480 кг. Скільки кілограмів на першому причепі?", "answer": "192", "why": "12 + 18 = 30 ящиків; 480 : 30 = 16 кг; 16 · 12 = 192."}, {"type": "num", "text": "Обчисли зручним способом: 125 · 23 · 8.", "answer": "23000", "why": "125 · 8 = 1000; 1000 · 23 = 23 000."}]}}, {"L1": {"A": [{"type": "one", "text": "Піцу розрізали на 8 рівних шматків і з’їли 3. Яку частину піци з’їли?", "options": ["3/8", "8/3", "5/8", "3/5"], "answer": "3/8", "why": "Ціле — 8 частин (знаменник), узяли 3 (чисельник)."}, {"type": "one", "text": "У дробі 7/10 чисельник дорівнює:", "options": ["7", "10", "17", "3"], "answer": "7", "why": "Чисельник пишуть зверху."}, {"type": "one", "text": "Порівняй: 13/19 … 12/19", "options": ["<", ">", "="], "answer": ">", "why": "Знаменники однакові: 13 > 12."}, {"type": "one", "text": "Порівняй: 1/18 … 1/13", "options": ["<", ">", "="], "answer": "<", "why": "Чисельники однакові: що більший знаменник, то менший дріб."}, {"type": "one", "text": "Який дріб дорівнює 1?", "options": ["15/15", "1/15", "14/15", "15/1"], "answer": "15/15", "why": "Чисельник = знаменник."}, {"type": "one", "text": "Порівняй: 4/5 … 3/5", "options": ["<", ">", "="], "answer": ">", "why": "4 > 3, знаменники однакові."}], "B": [{"type": "one", "text": "Шоколадку поділили на 12 рівних часточок і з’їли 5. Яку частину шоколадки з’їли?", "options": ["5/12", "12/5", "7/12", "5/7"], "answer": "5/12", "why": "Ціле — 12 часточок, узяли 5."}, {"type": "one", "text": "У дробі 29/37 знаменник дорівнює:", "options": ["29", "37", "66", "8"], "answer": "37", "why": "Знаменник пишуть знизу."}, {"type": "one", "text": "Порівняй: 7/29 … 5/29", "options": ["<", ">", "="], "answer": ">", "why": "7 > 5."}, {"type": "one", "text": "Порівняй: 1/14 … 1/17", "options": ["<", ">", "="], "answer": ">", "why": "Однакові чисельники: менший знаменник — більші частинки."}, {"type": "one", "text": "Який дріб дорівнює 1?", "options": ["7/7", "1/7", "7/19", "0/7"], "answer": "7/7", "why": "Чисельник = знаменник."}, {"type": "one", "text": "Порівняй: 9/29 … 8/29", "options": ["<", ">", "="], "answer": ">", "why": "9 > 8."}]}, "L2": {"A": [{"type": "one", "text": "Яку частину фігури НЕ зафарбовано, якщо з 6 рівних частин зафарбовано 4?", "options": ["2/6", "4/6", "6/2", "4/2"], "answer": "2/6", "why": "6 − 4 = 2 частини з 6."}, {"type": "one", "text": "Розташуй у порядку спадання: 10/29, 15/29, 7/29.", "options": ["15/29; 10/29; 7/29", "7/29; 10/29; 15/29", "10/29; 15/29; 7/29", "15/29; 7/29; 10/29"], "answer": "15/29; 10/29; 7/29", "why": "Знаменники однакові — порівнюємо чисельники."}, {"type": "one", "text": "Порівняй: 2/9 … 2/7", "options": ["<", ">", "="], "answer": "<", "why": "Чисельники однакові: 9 > 7, тож дев’яті частини менші."}, {"type": "multi", "text": "Познач усі дроби, що дорівнюють 1.", "options": ["9/10", "15/15", "9/9", "4/13", "2/2"], "answer": ["15/15", "9/9", "2/2"], "why": "Чисельник дорівнює знаменнику."}, {"type": "one", "text": "Який дріб більший за 1?", "options": ["11/9", "9/11", "9/9", "1/9"], "answer": "11/9", "why": "Чисельник більший за знаменник — дріб більший за 1."}, {"type": "num", "text": "Знайди найбільше натуральне x, при якому дріб x/12 менший від 1.", "answer": "11", "why": "x/12 < 1, коли x < 12. Найбільше — 11."}], "B": [{"type": "one", "text": "З 10 рівних частин зафарбовано 7. Яку частину НЕ зафарбовано?", "options": ["3/10", "7/10", "10/3", "3/7"], "answer": "3/10", "why": "10 − 7 = 3 частини з 10."}, {"type": "one", "text": "Розташуй у порядку зростання: 5/17, 9/17, 4/17.", "options": ["4/17; 5/17; 9/17", "9/17; 5/17; 4/17", "5/17; 4/17; 9/17", "4/17; 9/17; 5/17"], "answer": "4/17; 5/17; 9/17", "why": "Знаменники однакові — порівнюємо чисельники."}, {"type": "one", "text": "Порівняй: 3/8 … 3/5", "options": ["<", ">", "="], "answer": "<", "why": "Однакові чисельники: восьмі частини менші за п’яті."}, {"type": "multi", "text": "Познач усі дроби, що менші від 1.", "options": ["7/19", "7/7", "2/3", "13/12", "1/2"], "answer": ["7/19", "2/3", "1/2"], "why": "Чисельник менший за знаменник."}, {"type": "one", "text": "Який дріб менший від 1?", "options": ["4/13", "13/4", "13/13", "14/13"], "answer": "4/13", "why": "Чисельник менший за знаменник."}, {"type": "num", "text": "Знайди найменше натуральне x, при якому дріб x/7 більший за 1.", "answer": "8", "why": "x/7 > 1, коли x > 7. Найменше — 8."}]}, "L3": {"A": [{"type": "num", "text": "Скільки існує дробів зі знаменником 9, менших від 1, з натуральним чисельником?", "answer": "8", "why": "Чисельник від 1 до 8: 1/9, …, 8/9."}, {"type": "one", "text": "Розташуй у порядку спадання: 1/3, 1/10, 1/5, 1/2.", "options": ["1/2; 1/3; 1/5; 1/10", "1/10; 1/5; 1/3; 1/2", "1/3; 1/2; 1/5; 1/10", "1/2; 1/5; 1/3; 1/10"], "answer": "1/2; 1/3; 1/5; 1/10", "why": "Однакові чисельники: що менший знаменник, то більший дріб."}, {"type": "num", "text": "Знайди всі натуральні x, при яких 3/11 < x/11 < 8/11. Скільки їх?", "answer": "4", "why": "x = 4, 5, 6, 7."}, {"type": "one", "text": "Оленка з’їла 3/8 торта, а Тарас — 1/8 торта. Яку частину торта вони з’їли разом?", "options": ["4/8", "4/16", "3/8", "2/8"], "answer": "4/8", "why": "3 + 1 = 4 восьмих частини."}, {"type": "one", "text": "Що більше: 7/7 чи 9/9?", "options": ["Вони рівні", "7/7", "9/9", "Порівняти не можна"], "answer": "Вони рівні", "why": "Обидва дроби дорівнюють 1."}, {"type": "num", "text": "Від стрічки завдовжки 1 м відрізали 3/10 м. Скільки десятих частин метра залишилось?", "answer": "7", "why": "10/10 − 3/10 = 7/10."}], "B": [{"type": "num", "text": "Скільки існує дробів зі знаменником 12, менших від 1, з натуральним чисельником?", "answer": "11", "why": "Чисельник від 1 до 11."}, {"type": "one", "text": "Розташуй у порядку зростання: 1/4, 1/9, 1/6, 1/3.", "options": ["1/9; 1/6; 1/4; 1/3", "1/3; 1/4; 1/6; 1/9", "1/4; 1/3; 1/6; 1/9", "1/9; 1/4; 1/6; 1/3"], "answer": "1/9; 1/6; 1/4; 1/3", "why": "Що більший знаменник, то менший дріб."}, {"type": "num", "text": "Знайди всі натуральні x, при яких 5/13 < x/13 < 11/13. Скільки їх?", "answer": "5", "why": "x = 6, 7, 8, 9, 10."}, {"type": "one", "text": "Мама спекла пиріг і розрізала на 12 частин. Діти з’їли 5/12, тато — 4/12. Яка частина пирога залишилась?", "options": ["3/12", "9/12", "1/12", "4/12"], "answer": "3/12", "why": "12 − 5 − 4 = 3 частини з 12."}, {"type": "one", "text": "Що більше: 1 чи 12/13?", "options": ["1", "12/13", "Вони рівні", "Порівняти не можна"], "answer": "1", "why": "12/13 < 13/13 = 1."}, {"type": "num", "text": "Бідон містить 1 л води. Вилили 4/10 л. Скільки десятих частин літра залишилось?", "answer": "6", "why": "10/10 − 4/10 = 6/10."}]}}, {"L1": {"A": [{"type": "num", "text": "Знайди 1/2 від 20.", "answer": "10", "why": "20 : 2 = 10."}, {"type": "num", "text": "Знайди 1/4 від 36.", "answer": "9", "why": "36 : 4 = 9."}, {"type": "num", "text": "Знайди 3/7 від 21.", "answer": "9", "why": "21 : 7 = 3; 3 · 3 = 9."}, {"type": "num", "text": "Знайди число, 1/5 якого дорівнює 6.", "answer": "30", "why": "6 · 5 = 30."}, {"type": "num", "text": "У класі 30 учнів, 1/3 з них — хлопці. Скільки хлопців?", "answer": "10", "why": "30 : 3 = 10."}, {"type": "num", "text": "Знайди 2/5 від 40.", "answer": "16", "why": "40 : 5 = 8; 8 · 2 = 16."}], "B": [{"type": "num", "text": "Знайди 1/3 від 21.", "answer": "7", "why": "21 : 3 = 7."}, {"type": "num", "text": "Знайди 1/6 від 42.", "answer": "7", "why": "42 : 6 = 7."}, {"type": "num", "text": "Знайди 2/7 від 14.", "answer": "4", "why": "14 : 7 = 2; 2 · 2 = 4."}, {"type": "num", "text": "Знайди число, 1/8 якого дорівнює 5.", "answer": "40", "why": "5 · 8 = 40."}, {"type": "num", "text": "У книжці 120 сторінок. Петрик прочитав 1/4 книжки. Скільки сторінок він прочитав?", "answer": "30", "why": "120 : 4 = 30."}, {"type": "num", "text": "Знайди 3/4 від 24.", "answer": "18", "why": "24 : 4 = 6; 6 · 3 = 18."}]}, "L2": {"A": [{"type": "num", "text": "Знайди число, 4/5 якого дорівнюють 16.", "answer": "20", "why": "16 : 4 = 4; 4 · 5 = 20."}, {"type": "num", "text": "Фабрика виготовила 2400 пар взуття. 3/8 з них — дитяче. Скільки пар дитячого взуття?", "answer": "900", "why": "2400 : 8 = 300; 300 · 3 = 900."}, {"type": "num", "text": "Скільки хвилин у 2/5 години?", "answer": "24", "why": "1 год = 60 хв; 60 : 5 · 2 = 24."}, {"type": "num", "text": "Скільки сантиметрів у 3/10 м?", "answer": "30", "why": "1 м = 100 см; 100 : 10 · 3 = 30."}, {"type": "num", "text": "Оля прочитала 3/7 книжки — це 45 сторінок. Скільки сторінок у книжці?", "answer": "105", "why": "45 : 3 = 15; 15 · 7 = 105."}, {"type": "num", "text": "Скільки кілограмів у 2/5 ц?", "answer": "40", "why": "1 ц = 100 кг; 100 : 5 · 2 = 40."}], "B": [{"type": "num", "text": "Знайди число, 2/3 якого дорівнюють 14.", "answer": "21", "why": "14 : 2 = 7; 7 · 3 = 21."}, {"type": "num", "text": "За продаж овочів отримали 7800 грн. За моркву — 1/3 цієї суми. Скільки гривень отримали за моркву?", "answer": "2600", "why": "7800 : 3 = 2600."}, {"type": "num", "text": "Скільки секунд у 2/3 хвилини?", "answer": "40", "why": "1 хв = 60 с; 60 : 3 · 2 = 40."}, {"type": "num", "text": "Скільки сантиметрів у 4/5 дм?", "answer": "8", "why": "1 дм = 10 см; 10 : 5 · 4 = 8."}, {"type": "num", "text": "Туристи пройшли 5/9 маршруту — це 25 км. Яка довжина всього маршруту (у км)?", "answer": "45", "why": "25 : 5 = 5; 5 · 9 = 45."}, {"type": "num", "text": "Скільки кілограмів у 7/20 т?", "answer": "350", "why": "1 т = 1000 кг; 1000 : 20 · 7 = 350."}]}, "L3": {"A": [{"type": "num", "text": "За продаж моркви й буряків отримали 7800 грн. За моркву — 1/3 виторгу, решту — за буряки. На скільки гривень більше отримали за буряки?", "answer": "2600", "why": "Морква 2600, буряки 7800 − 2600 = 5200; 5200 − 2600 = 2600."}, {"type": "num", "text": "Фабрика виготовила 2400 пар взуття. 3/8 — дитяче, жіночого на 150 пар менше, ніж дитячого, решта — чоловіче. Скільки пар чоловічого взуття?", "answer": "750", "why": "Дитяче 900, жіноче 750; 2400 − 900 − 750 = 750."}, {"type": "num", "text": "Скільки секунд у 7/12 години?", "answer": "2100", "why": "1 год = 3600 с; 3600 : 12 · 7 = 2100."}, {"type": "num", "text": "Скільки сантиметрів у 7/20 км?", "answer": "35000", "why": "1 км = 100 000 см; 100 000 : 20 · 7 = 35 000."}, {"type": "num", "text": "Мама витратила 2/5 грошей, і в неї залишилось 300 грн. Скільки гривень було спочатку?", "answer": "500", "why": "Залишилось 3/5 = 300 грн; 1/5 = 100; ціле 500."}, {"type": "num", "text": "У саду 48 дерев. 1/4 — яблуні, 1/3 — груші, решта — сливи. Скільки слив?", "answer": "20", "why": "Яблуні 12, груші 16; 48 − 12 − 16 = 20."}], "B": [{"type": "num", "text": "У кошику 60 фруктів: 2/5 — яблука, 1/4 — груші, решта — сливи. Скільки слив?", "answer": "21", "why": "Яблука 24, груші 15; 60 − 24 − 15 = 21."}, {"type": "num", "text": "Шлях 190 км. За першу годину водій планував проїхати 80 км, а проїхав на 3/10 від 80 км більше. Скільки кілометрів він проїхав за годину?", "answer": "104", "why": "80 : 10 · 3 = 24; 80 + 24 = 104."}, {"type": "num", "text": "Скільки хвилин у 5/6 доби?", "answer": "1200", "why": "1 доба = 1440 хв; 1440 : 6 · 5 = 1200."}, {"type": "num", "text": "Скільки грамів у 17/20 т?", "answer": "850000", "why": "1 т = 1 000 000 г; 1 000 000 : 20 · 17 = 850 000."}, {"type": "num", "text": "Хлопчик витратив 3/4 своїх грошей, і в нього залишилось 40 грн. Скільки гривень було спочатку?", "answer": "160", "why": "Залишилось 1/4 = 40 грн; ціле 40 · 4 = 160."}, {"type": "num", "text": "Відрізок завдовжки 36 см — це 4/9 довжини стрічки. Яка довжина стрічки (у см)?", "answer": "81", "why": "36 : 4 = 9; 9 · 9 = 81."}]}}, {"L1": {"A": [{"type": "num", "text": "Скільки міліметрів у 5 см 3 мм?", "answer": "53", "why": "1 см = 10 мм: 50 + 3 = 53."}, {"type": "num", "text": "Скільки грамів у 1 кг 215 г?", "answer": "1215", "why": "1 кг = 1000 г."}, {"type": "num", "text": "Скільки секунд у 2 хв 10 с?", "answer": "130", "why": "1 хв = 60 с: 120 + 10."}, {"type": "num", "text": "Скільки метрів у 4 км 12 м?", "answer": "4012", "why": "1 км = 1000 м."}, {"type": "one", "text": "Порівняй: 5 см 2 мм … 53 мм", "options": ["<", ">", "="], "answer": "<", "why": "5 см 2 мм = 52 мм < 53 мм."}, {"type": "num", "text": "Скільки мілілітрів у 2 л 250 мл?", "answer": "2250", "why": "1 л = 1000 мл."}], "B": [{"type": "num", "text": "Скільки сантиметрів у 2 дм 7 см?", "answer": "27", "why": "1 дм = 10 см."}, {"type": "num", "text": "Скільки кілограмів у 9 т 37 кг?", "answer": "9037", "why": "1 т = 1000 кг."}, {"type": "num", "text": "Скільки секунд у 5 хв 5 с?", "answer": "305", "why": "5 · 60 + 5."}, {"type": "num", "text": "Скільки метрів у 7 км 5 м?", "answer": "7005", "why": "7000 + 5."}, {"type": "one", "text": "Порівняй: 4 ц 2 кг … 402 кг", "options": ["<", ">", "="], "answer": "=", "why": "4 ц 2 кг = 400 + 2 = 402 кг."}, {"type": "num", "text": "Скільки мілілітрів у 1 л 500 мл?", "answer": "1500", "why": "1000 + 500."}]}, "L2": {"A": [{"type": "num", "text": "Виконай дію і запиши відповідь у грамах: 4 кг 150 г + 7 кг 270 г.", "answer": "11420", "why": "4150 + 7270 = 11 420 г (11 кг 420 г)."}, {"type": "num", "text": "Виконай дію і запиши відповідь у секундах: 5 хв 20 с − 1 хв 40 с.", "answer": "220", "why": "320 − 100 = 220 с (3 хв 40 с)."}, {"type": "num", "text": "Скільки годин і хвилин у 219 хв? Запиши кількість хвилин, що залишилися після повних годин.", "answer": "39", "why": "219 = 3 · 60 + 39: 3 год 39 хв."}, {"type": "one", "text": "Порівняй: 2 год 5 хв … 127 хв", "options": ["<", ">", "="], "answer": "<", "why": "2 год 5 хв = 125 хв < 127 хв."}, {"type": "num", "text": "Маса мішка з картоплею 50 кг. Скільки центнерів у 6 таких мішках?", "answer": "3", "why": "50 · 6 = 300 кг = 3 ц."}, {"type": "num", "text": "Усі 5 сторін п’ятикутника по 12 см. Знайди периметр у дециметрах.", "answer": "6", "why": "12 · 5 = 60 см = 6 дм."}], "B": [{"type": "num", "text": "Виконай дію і запиши відповідь у кілограмах: 3 ц 21 кг + 1 т 127 кг.", "answer": "1448", "why": "321 + 1127 = 1448 кг."}, {"type": "num", "text": "Виконай дію і запиши відповідь у хвилинах: 2 год 13 хв + 3 год 47 хв.", "answer": "360", "why": "133 + 227 = 360 хв = 6 год."}, {"type": "num", "text": "Скільки повних хвилин у 605 с?", "answer": "10", "why": "605 = 10 · 60 + 5: 10 хв 5 с."}, {"type": "one", "text": "Порівняй: 370 с … 6 хв 10 с", "options": ["<", ">", "="], "answer": "=", "why": "6 хв 10 с = 6 · 60 + 10 = 370 с."}, {"type": "num", "text": "Скільки мішків по 50 кг потрібно, щоб їх маса була 1 т?", "answer": "20", "why": "1 т = 1000 кг; 1000 : 50 = 20."}, {"type": "num", "text": "Виконай дію і запиши відповідь у грамах: 3 кг 200 г · 8.", "answer": "25600", "why": "3200 · 8 = 25 600 г."}]}, "L3": {"A": [{"type": "num", "text": "Виконай дію і запиши відповідь у грамах: 4 кг 320 г : 9.", "answer": "480", "why": "4320 : 9 = 480 г."}, {"type": "num", "text": "Виконай дію: 145 м · 1200. Запиши результат у кілометрах.", "answer": "174", "why": "145 · 1200 = 174 000 м = 174 км."}, {"type": "num", "text": "Оленка виконує 2 підтягування за 15 с. Скільки підтягувань вона виконає за 3 хв у тому самому темпі?", "answer": "24", "why": "За 1 хв — 8 (60 : 15 · 2); за 3 хв — 24."}, {"type": "num", "text": "Марко й Олеся за 20 хв почистили 23 картоплини. Скільки картоплин вони почистять за 2 год?", "answer": "138", "why": "2 год = 120 хв = 6 · 20 хв; 23 · 6 = 138."}, {"type": "num", "text": "Урок почався о 8 год 30 хв і тривав 45 хв. О котрій годині він закінчився? Запиши хвилини.", "answer": "15", "why": "8:30 + 45 хв = 9:15. Хвилин — 15."}, {"type": "num", "text": "У каструлю налили 3 л 200 мл супу. Скільки тарілок по 400 мл можна налити?", "answer": "8", "why": "3200 : 400 = 8."}], "B": [{"type": "num", "text": "Виконай дію і запиши відповідь у кілограмах: 6 ц 24 кг : 3.", "answer": "208", "why": "624 : 3 = 208 кг."}, {"type": "num", "text": "Виконай дію і запиши відповідь у сантиметрах: 2 см 3 мм · 40.", "answer": "92", "why": "23 мм · 40 = 920 мм = 92 см."}, {"type": "num", "text": "Годинник відстає на 3 с щогодини. На скільки секунд він відстане за 2 доби?", "answer": "144", "why": "2 доби = 48 год; 48 · 3 = 144."}, {"type": "num", "text": "Потяг вирушив о 22 год 40 хв і був у дорозі 9 год 35 хв. О котрій годині він прибув? Запиши години.", "answer": "8", "why": "22:40 + 9 год 35 хв = 32:15, тобто 8:15 наступного дня."}, {"type": "num", "text": "Кіт спить 15 год на добу. Скільки годин кіт не спить за тиждень?", "answer": "63", "why": "24 − 15 = 9 год на добу; 9 · 7 = 63."}, {"type": "num", "text": "Скільки склянок по 250 мл можна наповнити з 2 л соку?", "answer": "8", "why": "2000 : 250 = 8."}]}}, {"L1": {"A": [{"type": "multi", "text": "Познач усі числові вирази.", "options": ["(7 + 14) · 2", "c − 2 + m", "25 + 36 : 9", "p · (2 − a)", "7 · 3 − 5 · 0"], "answer": ["(7 + 14) · 2", "25 + 36 : 9", "7 · 3 − 5 · 0"], "why": "Числовий вираз — лише числа й знаки дій."}, {"type": "num", "text": "Знайди значення виразу a + 15, якщо a = 27.", "answer": "42", "why": "27 + 15 = 42."}, {"type": "num", "text": "Розв’яжи рівняння x − 72 = 143.", "answer": "215", "why": "Невідоме зменшуване: 143 + 72 = 215."}, {"type": "num", "text": "Розв’яжи рівняння 92 − x = 75.", "answer": "17", "why": "Невідомий від’ємник: 92 − 75 = 17."}, {"type": "num", "text": "Розв’яжи рівняння x · 8 = 96.", "answer": "12", "why": "Невідомий множник: 96 : 8 = 12."}, {"type": "num", "text": "Розв’яжи рівняння 63 : x = 9.", "answer": "7", "why": "Невідомий дільник: 63 : 9 = 7."}], "B": [{"type": "multi", "text": "Познач усі буквені вирази.", "options": ["(a + b) : 7", "(7 + 14) · 2", "c − 2 + m", "25 + 36 : 9", "p · (2 − a)"], "answer": ["(a + b) : 7", "c − 2 + m", "p · (2 − a)"], "why": "У буквеному виразі є букви."}, {"type": "num", "text": "Знайди значення виразу 50 − b, якщо b = 18.", "answer": "32", "why": "50 − 18 = 32."}, {"type": "num", "text": "Розв’яжи рівняння x + 38 = 105.", "answer": "67", "why": "Невідомий доданок: 105 − 38 = 67."}, {"type": "num", "text": "Розв’яжи рівняння x − 46 = 54.", "answer": "100", "why": "Невідоме зменшуване: 54 + 46 = 100."}, {"type": "num", "text": "Розв’яжи рівняння 7 · x = 84.", "answer": "12", "why": "Невідомий множник: 84 : 7 = 12."}, {"type": "num", "text": "Розв’яжи рівняння x : 6 = 15.", "answer": "90", "why": "Невідоме ділене: 15 · 6 = 90."}]}, "L2": {"A": [{"type": "num", "text": "Обчисли значення виразу 1258 : a + 374, якщо a = 37.", "answer": "408", "why": "1258 : 37 = 34; 34 + 374 = 408."}, {"type": "num", "text": "Розв’яжи рівняння 12 492 − x = 7543.", "answer": "4949", "why": "Невідомий від’ємник: 12 492 − 7543 = 4949."}, {"type": "num", "text": "Розв’яжи рівняння x · 24 = 15 048.", "answer": "627", "why": "15 048 : 24 = 627."}, {"type": "num", "text": "Розв’яжи рівняння 29 008 : x = 37.", "answer": "784", "why": "29 008 : 37 = 784."}, {"type": "num", "text": "Остап і Орися наліпили n вареників з капустою, а з м’ясом — на 12 більше. Скільки всього вареників, якщо n = 17?", "answer": "46", "why": "З м’ясом 17 + 12 = 29; разом 17 + 29 = 46."}, {"type": "num", "text": "Від числа 11 209 відніми добуток чисел 45 і 203.", "answer": "2074", "why": "45 · 203 = 9135; 11 209 − 9135 = 2074."}], "B": [{"type": "num", "text": "Обчисли значення виразу b + a : 7 − 1599, якщо a = 18 186, b = 3879.", "answer": "4878", "why": "18 186 : 7 = 2598; 3879 + 2598 − 1599 = 4878."}, {"type": "num", "text": "Розв’яжи рівняння 35 492 − x = 9871.", "answer": "25621", "why": "35 492 − 9871 = 25 621."}, {"type": "num", "text": "Розв’яжи рівняння 56 · x = 48 552.", "answer": "867", "why": "48 552 : 56 = 867."}, {"type": "num", "text": "Розв’яжи рівняння 6426 : x = 42.", "answer": "153", "why": "6426 : 42 = 153."}, {"type": "num", "text": "Звіздар нарахував 5425 зірок у Північній півкулі, а в Південній — на m менше. Скільки зірок в обох півкулях, якщо m = 198?", "answer": "10652", "why": "5425 − 198 = 5227; 5425 + 5227 = 10 652."}, {"type": "num", "text": "До числа 1239 додай частку чисел 6084 і 39.", "answer": "1395", "why": "6084 : 39 = 156; 1239 + 156 = 1395."}]}, "L3": {"A": [{"type": "num", "text": "Розв’яжи рівняння x : 42 = 213 + 405.", "answer": "25956", "why": "213 + 405 = 618; x = 618 · 42 = 25 956."}, {"type": "num", "text": "Розв’яжи рівняння 42 · 54 + x = 3041.", "answer": "773", "why": "42 · 54 = 2268; x = 3041 − 2268 = 773."}, {"type": "num", "text": "Знайди a, щоб число 7 було коренем рівняння a − x · 3 = 9.", "answer": "30", "why": "a − 21 = 9, a = 30."}, {"type": "num", "text": "Розв’яжи рівняння (x − 14) · 6 = 90.", "answer": "29", "why": "x − 14 = 15; x = 29."}, {"type": "num", "text": "Обчисли: 2073 − (27 · 82 + 164) : 29.", "answer": "1991", "why": "27 · 82 = 2214; 2214 + 164 = 2378; 2378 : 29 = 82; 2073 − 82 = 1991."}, {"type": "num", "text": "Розв’яжи рівняння 4x + 9 = 45.", "answer": "9", "why": "4x = 36; x = 9."}], "B": [{"type": "num", "text": "Розв’яжи рівняння x − 432 = 3510 : 78.", "answer": "477", "why": "3510 : 78 = 45; x = 45 + 432 = 477."}, {"type": "num", "text": "Розв’яжи рівняння x + 15 · 8 = 300.", "answer": "180", "why": "15 · 8 = 120; x = 300 − 120 = 180."}, {"type": "num", "text": "Знайди b, щоб число 6 було коренем рівняння 30 : x + b = 12.", "answer": "7", "why": "30 : 6 = 5; 5 + b = 12; b = 7."}, {"type": "num", "text": "Розв’яжи рівняння 84 : (x + 5) = 7.", "answer": "7", "why": "x + 5 = 12; x = 7."}, {"type": "num", "text": "Від добутку чисел 307 і 48 відніми частку чисел 14 007 і 69.", "answer": "14533", "why": "307 · 48 = 14 736; 14 007 : 69 = 203; 14 736 − 203 = 14 533."}, {"type": "num", "text": "Розв’яжи рівняння 5x − 23 = 42.", "answer": "13", "why": "5x = 65; x = 13."}]}}, {"L1": {"A": [{"type": "one", "text": "Скільки кінців має відрізок?", "options": ["2", "1", "0", "безліч"], "answer": "2", "why": "Відрізок обмежений двома точками — кінцями."}, {"type": "one", "text": "Кут 90° — це:", "options": ["прямий", "гострий", "тупий", "розгорнутий"], "answer": "прямий", "why": "Прямий кут дорівнює 90°."}, {"type": "num", "text": "Знайди периметр квадрата зі стороною 5 см (у см).", "answer": "20", "why": "P = 4 · a = 4 · 5."}, {"type": "num", "text": "Знайди площу квадрата зі стороною 5 см (у см²).", "answer": "25", "why": "S = a · a = 5 · 5."}, {"type": "num", "text": "Знайди периметр прямокутника зі сторонами 3 см і 8 см (у см).", "answer": "22", "why": "P = 2 · (3 + 8) = 22."}, {"type": "num", "text": "Радіус кола 25 мм. Знайди діаметр (у мм).", "answer": "50", "why": "d = 2 · r = 50."}], "B": [{"type": "one", "text": "Скільки кінців має пряма?", "options": ["0", "1", "2", "4"], "answer": "0", "why": "Пряма нескінченна в обидва боки — кінців не має."}, {"type": "one", "text": "Кут 35° — це:", "options": ["гострий", "прямий", "тупий", "розгорнутий"], "answer": "гострий", "why": "Гострий кут менший від 90°."}, {"type": "num", "text": "Знайди периметр квадрата зі стороною 9 см (у см).", "answer": "36", "why": "4 · 9 = 36."}, {"type": "num", "text": "Знайди площу прямокутника зі сторонами 6 см і 4 см (у см²).", "answer": "24", "why": "6 · 4 = 24."}, {"type": "num", "text": "Знайди периметр прямокутника зі сторонами 7 см і 5 см (у см).", "answer": "24", "why": "2 · (7 + 5) = 24."}, {"type": "num", "text": "Діаметр кола 10 см. Знайди радіус (у см).", "answer": "5", "why": "r = d : 2 = 5."}]}, "L2": {"A": [{"type": "match", "text": "Зістав кут і його вид.", "pairs": [["35°", "гострий"], ["90°", "прямий"], ["150°", "тупий"], ["180°", "розгорнутий"]], "answer": "", "why": "Гострий < 90°, прямий = 90°, тупий між 90° і 180°, розгорнутий = 180°."}, {"type": "num", "text": "Площа прямокутника 24 см², довжина 6 см. Знайди ширину (у см).", "answer": "4", "why": "b = S : a = 24 : 6."}, {"type": "num", "text": "Знайди периметр шестикутника, у якого чотири сторони по 6 см, а дві — по 8 см (у см).", "answer": "40", "why": "6 · 4 + 8 · 2 = 24 + 16."}, {"type": "num", "text": "Сторона квадрата, площа якого 36 дм². Знайди сторону (у дм).", "answer": "6", "why": "6 · 6 = 36."}, {"type": "num", "text": "Одна сторона прямокутника 7 см, площа 28 см². Знайди периметр (у см).", "answer": "22", "why": "Друга сторона 28 : 7 = 4; P = 2 · (7 + 4) = 22."}, {"type": "num", "text": "Скільки прямих кутів у прямокутнику?", "answer": "4", "why": "Усі кути прямокутника прямі."}], "B": [{"type": "match", "text": "Зістав фігуру і скільки в неї кінців.", "pairs": [["відрізок", "2 кінці"], ["промінь", "1 кінець (початок)"], ["пряма", "немає кінців"]], "answer": "", "why": "Відрізок обмежений з двох боків, промінь — з одного, пряма — ні з якого."}, {"type": "num", "text": "Ширина прямокутника 3 см, площа 15 см². Знайди довжину (у см).", "answer": "5", "why": "15 : 3 = 5."}, {"type": "num", "text": "Знайди периметр трикутника зі сторонами 5 см, 7 см і 9 см (у см).", "answer": "21", "why": "5 + 7 + 9 = 21."}, {"type": "num", "text": "Сторона квадрата, площа якого 9 см². Знайди сторону (у см).", "answer": "3", "why": "3 · 3 = 9."}, {"type": "num", "text": "Ділянка прямокутна, площа 360 м², ширина 15 м. Знайди довжину паркану навколо ділянки (у м).", "answer": "78", "why": "Довжина 360 : 15 = 24; P = 2 · (24 + 15) = 78."}, {"type": "num", "text": "Скільки градусів у розгорнутому куті?", "answer": "180", "why": "Розгорнутий кут — 180°."}]}, "L3": {"A": [{"type": "num", "text": "Квадрат має такий самий периметр, як прямокутник зі сторонами 9 см і 15 см. Знайди площу квадрата (у см²).", "answer": "144", "why": "P = 2 · 24 = 48; сторона 48 : 4 = 12; S = 144."}, {"type": "num", "text": "Прямокутник має таку саму площу, як квадрат зі стороною 6 см. Одна сторона прямокутника 3 см. Знайди його периметр (у см).", "answer": "30", "why": "S = 36; друга сторона 12; P = 2 · (3 + 12) = 30."}, {"type": "num", "text": "Прямокутник зі стороною 4 см має такий самий периметр, як квадрат зі стороною 5 см. Знайди площу прямокутника (у см²).", "answer": "24", "why": "P = 20; 20 : 2 = 10; друга сторона 6; S = 24."}, {"type": "num", "text": "Промінь OK ділить прямий кут AOB на два кути. Кут AOK = 35°. Знайди кут KOB (у градусах).", "answer": "55", "why": "90° − 35° = 55°."}, {"type": "num", "text": "Кімната 6 м × 5 м. Скільки квадратних плиток 50 см × 50 см потрібно на підлогу?", "answer": "120", "why": "По довжині 600 : 50 = 12 плиток, по ширині 500 : 50 = 10; 12 · 10 = 120."}, {"type": "num", "text": "Радіус кола 3 см. Квадрат описано навколо кола (сторона квадрата дорівнює діаметру). Знайди периметр квадрата (у см).", "answer": "24", "why": "Діаметр 6 см; P = 4 · 6 = 24."}], "B": [{"type": "num", "text": "Квадрат має такий самий периметр, як прямокутник зі сторонами 5 см і 11 см. Знайди площу квадрата (у см²).", "answer": "64", "why": "P = 32; сторона 8; S = 64."}, {"type": "num", "text": "Прямокутник має таку саму площу, як квадрат зі стороною 8 см. Одна сторона прямокутника 4 см. Знайди його периметр (у см).", "answer": "40", "why": "S = 64; друга сторона 16; P = 2 · 20 = 40."}, {"type": "num", "text": "Довжина прямокутника 12 см, а ширина втричі менша. Знайди площу (у см²).", "answer": "48", "why": "Ширина 4 см; S = 48."}, {"type": "num", "text": "Промінь OM ділить розгорнутий кут COD на два кути. Кут COM = 130°. Знайди кут MOD (у градусах).", "answer": "50", "why": "180° − 130° = 50°."}, {"type": "num", "text": "Скільки квадратів зі стороною 2 см вміститься в прямокутнику 10 см × 6 см?", "answer": "15", "why": "10 : 2 = 5, 6 : 2 = 3; 5 · 3 = 15."}, {"type": "num", "text": "Два кола мають радіуси 3 см і 5 см. Знайди суму їхніх діаметрів (у см).", "answer": "16", "why": "6 + 10 = 16."}]}}], "X": [[{"type": "one", "text": "Яке число НЕ є натуральним?", "options": ["0", "1", "10", "100"], "answer": "0", "why": "Натуральні числа — для лічби: 1, 2, 3, … Нуль не натуральне.", "rule": "r1"}, {"type": "one", "text": "У числі 542 397 яка цифра стоїть у розряді сотень тисяч?", "options": ["5", "4", "2", "3"], "answer": "5", "why": "Класи справа наліво: 397 — одиниці, 542 — тисячі. Сотні тисяч — цифра 5.", "rule": "r2"}, {"type": "one", "text": "Яка сума розрядних доданків числа 20 730?", "options": ["2 · 10000 + 7 · 100 + 3 · 10", "2 · 1000 + 7 · 100 + 3 · 10", "20 + 730", "2 · 10000 + 73 · 10"], "answer": "2 · 10000 + 7 · 100 + 3 · 10", "why": "20 730 = 20 000 + 700 + 30.", "rule": "r3"}, {"type": "one", "text": "Порівняй: 36 981 … 36 979", "options": ["<", ">", "="], "answer": ">", "why": "Цифр порівну. Зліва: 3=3, 6=6, 9=9, далі 8 > 7.", "rule": "r4"}], [{"type": "one", "text": "Як знайти невідомий доданок?", "options": ["Від суми відняти відомий доданок", "До суми додати доданок", "Суму поділити на доданок", "Доданки перемножити"], "answer": "Від суми відняти відомий доданок", "why": "Доданок = сума − інший доданок.", "rule": "r1"}, {"type": "num", "text": "Обчисли 1876 : 7.", "answer": "268", "why": "7 · 268 = 1876.", "rule": "r2"}, {"type": "num", "text": "Обчисли: 48 − 36 : 4 · 2.", "answer": "30", "why": "Спочатку ділення й множення зліва направо: 36 : 4 = 9; 9 · 2 = 18. Потім 48 − 18 = 30.", "rule": "r3"}, {"type": "num", "text": "Обчисли зручним способом: 1300 + 5459 + 2700.", "answer": "9459", "why": "1300 + 2700 = 4000; 4000 + 5459 = 9459.", "rule": "r4"}, {"type": "num", "text": "Автомобіль їхав 3 год зі швидкістю 80 км/год. Яку відстань він проїхав (у км)?", "answer": "240", "why": "s = v · t = 80 · 3 = 240.", "rule": "r5"}], [{"type": "one", "text": "Що показує знаменник дробу 3/8?", "options": ["На скільки рівних частин поділили ціле", "Скільки частин узяли", "Скільки всього предметів", "Скільки частин залишилось"], "answer": "На скільки рівних частин поділили ціле", "why": "Знаменник (знизу) — на скільки частин ділили; чисельник — скільки взяли.", "rule": "r1"}, {"type": "one", "text": "Порівняй: 2/25 … 7/25", "options": ["<", ">", "="], "answer": "<", "why": "Знаменники однакові — більший той дріб, у якого більший чисельник.", "rule": "r2"}, {"type": "one", "text": "Порівняй: 1/14 … 1/17", "options": ["<", ">", "="], "answer": ">", "why": "Чисельники однакові — більший той, у якого менший знаменник (частинки більші).", "rule": "r3"}, {"type": "one", "text": "Який дріб дорівнює 1?", "options": ["9/9", "9/10", "1/9", "10/9"], "answer": "9/9", "why": "Дріб дорівнює 1, коли чисельник дорівнює знаменнику.", "rule": "r4"}], [{"type": "num", "text": "Знайди 1/7 від 14.", "answer": "2", "why": "Ділимо на знаменник: 14 : 7 = 2.", "rule": "r1"}, {"type": "num", "text": "Знайди 2/3 від 15.", "answer": "10", "why": "15 : 3 = 5; 5 · 2 = 10.", "rule": "r2"}, {"type": "num", "text": "Знайди число, 1/9 якого дорівнює 2.", "answer": "18", "why": "Одна дев’ята — 2, отже ціле: 2 · 9 = 18.", "rule": "r3"}, {"type": "num", "text": "Знайди число, 4/5 якого дорівнюють 16.", "answer": "20", "why": "16 : 4 = 4 (одна п’ята); 4 · 5 = 20.", "rule": "r4"}], [{"type": "num", "text": "Скільки сантиметрів у 2 м 3 см?", "answer": "203", "why": "1 м = 100 см: 200 + 3 = 203.", "rule": "r1"}, {"type": "num", "text": "Скільки кілограмів у 7 ц 18 кг?", "answer": "718", "why": "1 ц = 100 кг: 700 + 18 = 718.", "rule": "r2"}, {"type": "num", "text": "Скільки хвилин у 2 год 3 хв?", "answer": "123", "why": "1 год = 60 хв: 120 + 3 = 123.", "rule": "r3"}, {"type": "num", "text": "Скільки мілілітрів у 3 л?", "answer": "3000", "why": "1 л = 1000 мл.", "rule": "r4"}, {"type": "num", "text": "Виконай дію і відповідь запиши в сантиметрах: 8 м 12 см − 5 м 31 см.", "answer": "281", "why": "812 см − 531 см = 281 см.", "rule": "r5"}], [{"type": "one", "text": "Який вираз буквений?", "options": ["(a + b) : 7", "(7 + 14) · 2", "25 + 36 : 9", "7 · 3 − 5"], "answer": "(a + b) : 7", "why": "У буквеному виразі є букви.", "rule": "r1"}, {"type": "num", "text": "Розв’яжи рівняння x + 2971 = 5317.", "answer": "2346", "why": "Невідомий доданок: 5317 − 2971 = 2346.", "rule": "r2"}, {"type": "num", "text": "Розв’яжи рівняння x : 427 = 25.", "answer": "10675", "why": "Невідоме ділене: 25 · 427 = 10 675.", "rule": "r3"}, {"type": "num", "text": "Розв’яжи рівняння x + 2726 : 47 = 207.", "answer": "149", "why": "Спочатку 2726 : 47 = 58. Тоді x + 58 = 207, x = 149.", "rule": "r4"}], [{"type": "one", "text": "Яка фігура має початок, але не має кінця?", "options": ["промінь", "відрізок", "пряма", "точка"], "answer": "промінь", "why": "Промінь має початок і нескінченно продовжується в один бік.", "rule": "r1"}, {"type": "one", "text": "Кут 120° — це:", "options": ["тупий", "гострий", "прямий", "розгорнутий"], "answer": "тупий", "why": "Тупий — більший за 90°, але менший від 180°.", "rule": "r2"}, {"type": "num", "text": "Знайди периметр п’ятикутника, у якого три сторони по 5 см і дві — по 7 см (у см).", "answer": "29", "why": "5 · 3 + 7 · 2 = 15 + 14 = 29.", "rule": "r3"}, {"type": "num", "text": "Знайди площу прямокутника зі сторонами 3 см і 8 см (у см²).", "answer": "24", "why": "S = a · b = 3 · 8.", "rule": "r4"}, {"type": "num", "text": "Діаметр кола 4 см. Знайди радіус (у см).", "answer": "2", "why": "Радіус удвічі менший за діаметр: 4 : 2 = 2.", "rule": "r5"}]]};
+window.FINAL = {"A": [{"type": "num", "text": "Запиши цифрами: двісті сорок тисяч сімнадцять.", "answer": "240017", "why": "240 | 017."}, {"type": "one", "text": "Порівняй: 70 512 … 70 215", "options": ["<", ">", "="], "answer": ">", "why": "Сотні: 5 > 2."}, {"type": "num", "text": "Обчисли: 156 : 12 + 8 · 15.", "answer": "133", "why": "13 + 120 = 133."}, {"type": "num", "text": "Обчисли: 3408 · 25.", "answer": "85200", "why": "3408 · 25 = 85 200."}, {"type": "one", "text": "Порівняй: 5/12 … 7/12", "options": ["<", ">", "="], "answer": "<", "why": "Знаменники однакові: 5 < 7."}, {"type": "num", "text": "Знайди 3/5 від 45.", "answer": "27", "why": "45 : 5 · 3 = 27."}, {"type": "num", "text": "Знайди число, 2/7 якого дорівнюють 12.", "answer": "42", "why": "12 : 2 · 7 = 42."}, {"type": "num", "text": "Скільки сантиметрів у 3 м 8 см?", "answer": "308", "why": "300 + 8."}, {"type": "num", "text": "Скільки хвилин у 3 год 15 хв?", "answer": "195", "why": "180 + 15."}, {"type": "num", "text": "Розв’яжи рівняння 3x + 17 = 62.", "answer": "15", "why": "3x = 45; x = 15."}, {"type": "num", "text": "Знайди площу прямокутника, периметр якого 30 см, а одна сторона 6 см (у см²).", "answer": "54", "why": "Друга сторона 15 − 6 = 9; S = 54."}, {"type": "one", "text": "Кут 179° — це:", "options": ["тупий", "розгорнутий", "гострий", "прямий"], "answer": "тупий", "why": "Більший за 90°, але менший від 180°."}], "B": [{"type": "num", "text": "Запиши цифрами: три мільйони п’ятдесят тисяч.", "answer": "3050000", "why": "3 | 050 | 000."}, {"type": "one", "text": "Порівняй: 99 999 … 100 000", "options": ["<", ">", "="], "answer": "<", "why": "У п’ятицифровому числі менше цифр, ніж у шестицифровому."}, {"type": "num", "text": "Обчисли: 210 : 14 + 6 · 25.", "answer": "165", "why": "15 + 150 = 165."}, {"type": "num", "text": "Обчисли: 2408 · 35.", "answer": "84280", "why": "2408 · 35 = 84 280."}, {"type": "one", "text": "Порівняй: 1/6 … 1/9", "options": ["<", ">", "="], "answer": ">", "why": "Однакові чисельники: шості частини більші за дев’яті."}, {"type": "num", "text": "Знайди 5/8 від 64.", "answer": "40", "why": "64 : 8 · 5 = 40."}, {"type": "num", "text": "Знайди число, 3/4 якого дорівнюють 18.", "answer": "24", "why": "18 : 3 · 4 = 24."}, {"type": "num", "text": "Скільки грамів у 2 кг 40 г?", "answer": "2040", "why": "2000 + 40."}, {"type": "num", "text": "Скільки секунд у 4 хв 20 с?", "answer": "260", "why": "240 + 20."}, {"type": "num", "text": "Розв’яжи рівняння 7x − 38 = 102.", "answer": "20", "why": "7x = 140; x = 20."}, {"type": "num", "text": "Знайди периметр прямокутника, площа якого 48 см², а одна сторона 8 см (у см).", "answer": "28", "why": "Друга сторона 6; P = 2 · 14 = 28."}, {"type": "one", "text": "Кут 89° — це:", "options": ["гострий", "прямий", "тупий", "розгорнутий"], "answer": "гострий", "why": "Менший від 90°."}]};
+const C_NUM = '#e8590c', C_DEN = '#1f6fd1';
+const nu = s => `<span class="kn">${s}</span>`, de = s => `<span class="kd">${s}</span>`;
+const F = (a,b,w) => `${w ? `<span class="kw">${w}</span>` : ''}<span class="fr big2"><b class="kn">${a}</b><i class="kd">${b}</i></span>`;
+
+function pizza(n, on, opts = {}) {
+  const r = 70, cx = 80, cy = 80, size = opts.size || 160, col = opts.color || '#f4b13e', col2 = opts.color2;
+  let p = '';
+  for (let i = 0; i < n; i++) {
+    const a0 = -Math.PI/2 + i*2*Math.PI/n, a1 = a0 + 2*Math.PI/n;
+    const x0 = cx + r*Math.cos(a0), y0 = cy + r*Math.sin(a0), x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+    const f = on[i] === 2 ? col2 : on[i] ? col : 'var(--pz)';
+    const d = n === 1 ? `M ${cx} ${cy-r} A ${r} ${r} 0 1 1 ${cx-0.01} ${cy-r} Z` : `M${cx},${cy} L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`;
+    p += `<path data-i="${i}" d="${d}" fill="${f}" stroke="#7a4a12" stroke-width="2.5"/>`;
+    if (on[i] && !opts.plain) { const am = (a0+a1)/2; p += `<circle cx="${(cx+r*0.55*Math.cos(am)).toFixed(1)}" cy="${(cy+r*0.55*Math.sin(am)).toFixed(1)}" r="${Math.max(3,14-n)}" fill="#c0392b" pointer-events="none"/>`; }
+  }
+  return `<svg class="pz" viewBox="0 0 160 160" width="${size}" height="${size}" role="img" aria-label="піца з ${n} шматків">${p}</svg>`;
+}
+function bar(n, on, c1 = '#8d5a2b', c2 = '#e8590c') {
+  const w = 280 / n; let s = '';
+  for (let i = 0; i < n; i++) s += `<rect x="${i*w+2}" y="4" width="${w-4}" height="52" rx="6" fill="${on[i]===2?c2:on[i]?c1:'var(--pz)'}" stroke="#5a3515" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 284 60" width="100%" style="max-width:340px" role="img" aria-label="шоколадка з ${n} часточок">${s}</svg>`;
+}
+function mascot(mood = 'happy', size = 86) {
+  const mouth = mood === 'happy' ? 'M30 52 Q43 64 56 52' : mood === 'think' ? 'M32 56 L54 54' : 'M30 58 Q43 48 56 58';
+  return `<svg viewBox="0 0 86 86" width="${size}" height="${size}" aria-hidden="true">
+   <path d="M43 6 L80 70 Q43 86 6 70 Z" fill="#f4b13e" stroke="#7a4a12" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M6 70 Q43 86 80 70 L76 63 Q43 77 10 63Z" fill="#d98b26"/>
+   <circle cx="30" cy="62" r="4" fill="#c0392b"/><circle cx="58" cy="64" r="4" fill="#c0392b"/><circle cx="44" cy="26" r="3.5" fill="#c0392b"/>
+   <circle cx="34" cy="40" r="6" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="52" cy="40" r="6" fill="#fff" stroke="#222" stroke-width="2"/>
+   <circle cx="35" cy="41" r="2.6" fill="#222"/><circle cx="53" cy="41" r="2.6" fill="#222"/>
+   <path d="${mouth}" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+}
+function bug(size = 70) {
+  return `<svg viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">
+   <path d="M40 14 L36 4 M40 14 L46 3" stroke="#3a7d1c" stroke-width="3" stroke-linecap="round"/>
+   <ellipse cx="40" cy="46" rx="26" ry="28" fill="#7bd13f" stroke="#3a7d1c" stroke-width="3"/>
+   <path d="M14 40 L4 34 M14 52 L3 56 M66 40 L76 34 M66 52 L77 56" stroke="#3a7d1c" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="31" cy="38" r="7" fill="#fff"/><circle cx="49" cy="38" r="7" fill="#fff"/><circle cx="33" cy="39" r="3" fill="#222"/><circle cx="47" cy="39" r="3" fill="#222"/>
+   <path d="M28 56 Q40 66 52 56" stroke="#222" stroke-width="3" fill="none"/><path d="M34 59 l3 5 3-4 3 4 3-5" fill="#fff"/></svg>`;
+}
+
+
+// ===== Додаткові картинки для розділів 2–6 =====
+function scales(left, right, ok = true) {
+  const tilt = ok ? 0 : -8;
+  return `<svg viewBox="0 0 300 150" width="100%" style="max-width:340px" role="img" aria-label="терези">
+   <rect x="140" y="40" width="20" height="95" rx="4" fill="#8d6e63"/><rect x="100" y="130" width="100" height="14" rx="6" fill="#6d4c41"/>
+   <g transform="rotate(${tilt} 150 40)"><rect x="20" y="34" width="260" height="10" rx="5" fill="#a1887f"/>
+   <path d="M30 44 l-12 40 h84 l-12 -40" fill="none" stroke="#a1887f" stroke-width="2"/><rect x="14" y="84" width="92" height="10" rx="5" fill="#f2a81d"/>
+   <path d="M210 44 l-12 40 h84 l-12 -40" fill="none" stroke="#a1887f" stroke-width="2"/><rect x="194" y="84" width="92" height="10" rx="5" fill="#f2a81d"/>
+   <text x="60" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${left}</text>
+   <text x="240" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${right}</text></g>
+   <circle cx="150" cy="40" r="8" fill="#5d4037"/></svg>`;
+}
+function road(v, t) {
+  let s = `<rect x="0" y="62" width="320" height="26" fill="#555"/>`;
+  for (let k = 0; k < 8; k++) s += `<rect x="${k*42+6}" y="73" width="24" height="4" fill="#fff"/>`;
+  for (let k = 0; k <= t; k++) { const x = 20 + k * 280 / t; s += `<line x1="${x}" y1="92" x2="${x}" y2="100" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="116" font-size="12" text-anchor="middle" fill="var(--ink)">${k*v} км</text>`; }
+  s += `<g class="car"><rect x="6" y="40" width="58" height="22" rx="6" fill="#d64545"/><rect x="18" y="28" width="32" height="16" rx="5" fill="#d64545"/><rect x="22" y="31" width="11" height="10" fill="#bfe3ff"/><rect x="36" y="31" width="11" height="10" fill="#bfe3ff"/><circle cx="20" cy="64" r="7" fill="#222"/><circle cx="50" cy="64" r="7" fill="#222"/></g>`;
+  return `<svg viewBox="0 0 320 120" width="100%" style="max-width:380px" role="img" aria-label="дорога">${s}</svg>`;
+}
+function triRule() {
+  return `<svg viewBox="0 0 200 130" width="180" role="img" aria-label="трикутник формули шляху"><path d="M100 8 L192 122 H8 Z" fill="var(--soft)" stroke="var(--blue)" stroke-width="3"/><line x1="46" y1="72" x2="154" y2="72" stroke="var(--blue)" stroke-width="3"/><line x1="100" y1="72" x2="100" y2="122" stroke="var(--blue)" stroke-width="3"/>
+   <text x="100" y="58" text-anchor="middle" font-size="28" font-weight="800" fill="#e8590c">s</text><text x="62" y="108" text-anchor="middle" font-size="26" font-weight="800" fill="#1f6fd1">v</text><text x="138" y="108" text-anchor="middle" font-size="26" font-weight="800" fill="#1f9d55">t</text></svg>`;
+}
+function gridSq(cols, rows, fill = 'all', cell = 26) {
+  let s = ''; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const on = fill === 'all' || (r * cols + c) < fill;
+    s += `<rect x="${c*cell+2}" y="${r*cell+2}" width="${cell-2}" height="${cell-2}" rx="3" fill="${on ? '#9fd3ff' : 'var(--pz)'}" stroke="#1f6fd1" stroke-width="1"/>`; }
+  return `<svg viewBox="0 0 ${cols*cell+4} ${rows*cell+4}" width="${Math.min(300, cols*cell+4)}" role="img" aria-label="сітка">${s}</svg>`;
+}
+function cube3(a, b, c, u = 18, lab = true) {
+  const dx = u * 0.55, dy = u * 0.4; let s = '';
+  for (let z = 0; z < c; z++) for (let y = b - 1; y >= 0; y--) for (let x = 0; x < a; x++) {
+    const X = 20 + x*u + y*dx, Y = 20 + (c-1-z)*u + (b-1-y)*dy + (b - 1) * 0 ;
+    s += `<g><path d="M${X} ${Y+dy*0} l${u} 0 l0 ${u} l${-u} 0z" fill="#f4b13e" stroke="#7a4a12"/><path d="M${X} ${Y} l${dx} ${-dy} l${u} 0 l${-dx} ${dy}z" fill="#ffd27a" stroke="#7a4a12"/><path d="M${X+u} ${Y} l${dx} ${-dy} l0 ${u} l${-dx} ${dy}z" fill="#d98b26" stroke="#7a4a12"/></g>`; }
+  const bot = 20 + c*u + (b-1)*dy, rx = 20 + a*u + b*dx;
+  const W = rx + 70, H = bot + 26;
+  const L = lab ? `<text x="${20 + a*u/2}" y="${bot + 18}" font-size="14" text-anchor="middle" fill="#e8590c" font-weight="800">a = ${a}</text><text x="${rx + 8}" y="${20 + (b-1)*dy + c*u/2 + 5}" font-size="14" fill="#1f6fd1" font-weight="800">c = ${c}</text><text x="${rx + 4}" y="${20 + (b-1)*dy*0 - dy/2 + 2}" font-size="14" fill="#1f9d55" font-weight="800">b = ${b}</text>` : '';
+  return `<svg viewBox="0 ${4 - dy} ${W} ${H - 4 + dy}" width="${Math.min(280, W*1.4)}" role="img" aria-label="прямокутний паралелепіпед">${s}${L}</svg>`;
+}
+function angleSvg(deg, label) {
+  const r = 46, a = deg * Math.PI / 180, x = 14 + 60 * Math.cos(a) , y = 70 - 60 * Math.sin(a);
+  const ax = 14 + 22*Math.cos(a), ay = 70 - 22*Math.sin(a);
+  const arc = deg === 90 ? `<path d="M30 70 V54 H14" fill="none" stroke="#e8590c" stroke-width="2.5"/>` : `<path d="M36 70 A22 22 0 ${deg > 180 ? 1 : 0} 0 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#e8590c" stroke-width="2.5"/>`;
+  return `<figure class="ang"><svg viewBox="-60 0 140 80" width="110"><line x1="14" y1="70" x2="76" y2="70" stroke="var(--ink)" stroke-width="3"/><line x1="14" y1="70" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink)" stroke-width="3"/>${arc}</svg><figcaption><b>${label}</b><br>${deg}°</figcaption></figure>`;
+}
+function triangleSvg() {
+  return `<svg viewBox="0 0 300 150" width="100%" style="max-width:320px" role="img" aria-label="трикутник">
+   <path d="M30 130 L270 130 L110 20 Z" fill="var(--soft)" stroke="var(--blue)" stroke-width="3"/>
+   <path d="M62 130 A32 32 0 0 0 52 108" fill="none" stroke="#e8590c" stroke-width="4"/><path d="M238 130 A32 32 0 0 1 244 112" fill="none" stroke="#1f9d55" stroke-width="4"/><path d="M98 37 A26 26 0 0 0 126 38" fill="none" stroke="#1f6fd1" stroke-width="4"/>
+   <text x="68" y="122" font-size="16" font-weight="800" fill="#e8590c">∠A</text><text x="210" y="122" font-size="16" font-weight="800" fill="#1f9d55">∠B</text><text x="104" y="60" font-size="16" font-weight="800" fill="#1f6fd1">∠C</text></svg>
+   <div class="anglesum"><span style="background:#e8590c"></span><span style="background:#1f6fd1"></span><span style="background:#1f9d55"></span></div><div style="text-align:center;font-size:14px;color:var(--mute)">Три кути разом утворюють розгорнутий кут — 180°</div>`;
+}
+function primeGrid(max = 30) {
+  const isP = n => n > 1 && [...Array(n).keys()].slice(2).every(d => n % d);
+  let s = ''; for (let n = 1; n <= max; n++) s += `<span class="${n === 1 ? 'one' : isP(n) ? 'pr' : ''}">${n}</span>`;
+  return `<div class="pgrid">${s}</div>`;
+}
+function tree60() {
+  return `<div class="ladder"><div><b>60</b><i>2</i></div><div><b>30</b><i>2</i></div><div><b>15</b><i>3</i></div><div><b>5</b><i>5</i></div><div><b>1</b><i></i></div></div>`;
+}
+function venn(a, b, onlyA, both, onlyB) {
+  return `<svg viewBox="0 0 320 170" width="100%" style="max-width:360px" role="img" aria-label="діаграма спільних множників">
+   <circle cx="115" cy="88" r="72" fill="#e8590c" fill-opacity=".14" stroke="#e8590c" stroke-width="2.5"/><circle cx="205" cy="88" r="72" fill="#1f6fd1" fill-opacity=".14" stroke="#1f6fd1" stroke-width="2.5"/>
+   <text x="90" y="14" font-size="14" font-weight="800" fill="#e8590c" text-anchor="middle">${a}</text><text x="230" y="14" font-size="14" font-weight="800" fill="#1f6fd1" text-anchor="middle">${b}</text>
+   <text x="78" y="96" font-size="20" font-weight="800" text-anchor="middle" fill="var(--ink)">${onlyA}</text><text x="160" y="96" font-size="20" font-weight="800" text-anchor="middle" fill="var(--ink)">${both}</text><text x="242" y="96" font-size="20" font-weight="800" text-anchor="middle" fill="var(--ink)">${onlyB}</text></svg>`;
+}
+function hundred(n) { return gridSq(10, 10, n, 16); }
+const col = rows => `<pre class="colc">${rows}</pre>`;
+// Округлення наочно: src — цифри (може містити кому), t — індекс цифри розряду, res — результат (для натуральних тієї ж довжини)
+function roundViz(src, t, res, dec = false) {
+  const a = [...src], r = [...res];
+  const row1 = a.map((c,i) => c === ',' ? '<span class="cm">,</span>' : `<span class="${i === t ? 'tg' : i === t + 1 || (a[t+1] === ',' && i === t + 2) ? 'nx' : i > t ? 'tail' : ''}">${c}</span>`).join('');
+  const row2 = a.map((c,i) => { if (c === ',') return '<span class="cm">,</span>';
+    if (i <= t) return `<span class="${i === t ? 'tg' + (r[i] !== c ? ' chg' : '') : ''}">${r[i]}</span>`;
+    return dec ? `<span class="drop" style="animation-delay:${.4 + (i - t) * .15}s">${c}</span>` : `<span class="zero" style="animation-delay:${.4 + (i - t) * .2}s">0</span>`; }).join('');
+  return `<div class="rvw"><div class="rv">${row1}</div><div class="rva">⬇ <span class="lg tgk">розряд</span> <span class="lg nxk">сусід праворуч</span></div><div class="rv">${row2}</div>
+  <div class="rvc">${dec ? 'Цифри праворуч <b>відкидаємо</b> — їх просто не пишемо.' : 'Усі цифри праворуч <b>стають нулями</b> — інакше число «схудне» в багато разів!'}</div></div>`;
+}
+// ===== Картинки для 5 класу, Тема 1
+function owl(mood = 'happy', size = 86) {
+  const mouth = mood === 'happy' ? 'M37 50 L43 56 L49 50' : mood === 'think' ? 'M38 53 L48 53' : 'M37 55 L43 50 L49 55';
+  const brow = mood === 'think' ? '<path d="M22 24 L36 28 M64 24 L50 28" stroke="#5a3515" stroke-width="3" stroke-linecap="round"/>' : '';
+  return `<svg viewBox="0 0 86 86" width="${size}" height="${size}" aria-hidden="true">
+   <path d="M14 18 L24 30 M72 18 L62 30" stroke="#7a4a12" stroke-width="5" stroke-linecap="round"/>
+   <ellipse cx="43" cy="48" rx="31" ry="34" fill="#8e6cd8" stroke="#4b2e91" stroke-width="3"/>
+   <ellipse cx="43" cy="58" rx="19" ry="20" fill="#e9defc"/>
+   <path d="M34 60 q3 4 6 0 q3 4 6 0 q3 4 6 0" stroke="#8e6cd8" stroke-width="2" fill="none"/>
+   <circle cx="30" cy="36" r="11" fill="#fff" stroke="#4b2e91" stroke-width="2.5"/><circle cx="56" cy="36" r="11" fill="#fff" stroke="#4b2e91" stroke-width="2.5"/>
+   <circle cx="31" cy="37" r="4.5" fill="#222"/><circle cx="55" cy="37" r="4.5" fill="#222"/>
+   <circle cx="32.5" cy="35.5" r="1.5" fill="#fff"/><circle cx="56.5" cy="35.5" r="1.5" fill="#fff"/>${brow}
+   <path d="${mouth}" fill="#f2a81d" stroke="#b86b00" stroke-width="2" stroke-linejoin="round"/>
+   <rect x="25" y="4" width="36" height="7" rx="2" fill="#14213d"/><path d="M43 0 L70 7 L43 13 L16 7Z" fill="#14213d"/><path d="M66 8 v12" stroke="#f2a81d" stroke-width="2.5"/><circle cx="66" cy="21" r="3" fill="#f2a81d"/></svg>`;
+}
+const say = (txt, mood) => `<div class="say">${owl(mood)}<div class="bub">${txt}</div></div>`;
+const bugsay = txt => `<div class="say">${bug()}<div class="bub bugb">${txt}</div></div>`;
+// Таблиця класів і розрядів
+function placeTable(num, hi = -1) {
+  const d = String(num).replace(/\s/g,'').padStart(9, ' ');
+  const R = ['сот.','дес.','од.'], K = [['мільйонів','#d64545'],['тисяч','#1f6fd1'],['одиниць','#1f9d55']];
+  let h = '<table class="pt"><tr>' + K.map(([k,c]) => `<th colspan="3" style="background:${c}">клас ${k}</th>`).join('') + '</tr><tr>';
+  for (let i = 0; i < 9; i++) h += `<td class="rk">${R[i%3]}</td>`;
+  h += '</tr><tr>';
+  for (let i = 0; i < 9; i++) h += `<td class="dg${i === hi ? ' hi' : ''}" style="color:${K[Math.floor(i/3)][1]}">${d[i] === ' ' ? '' : d[i]}</td>`;
+  return h + '</tr></table>';
+}
+// Числовий промінь
+function numLine(from, to, step, marks = {}, w = 320) {
+  const n = (to - from) / step, dx = (w - 30) / n; let s = `<line x1="10" y1="40" x2="${w - 6}" y2="40" stroke="var(--ink)" stroke-width="2.5"/><path d="M${w-6} 40 l-10 -6 v12z" fill="var(--ink)"/>`;
+  for (let k = 0; k <= n; k++) { const x = 14 + k * dx, v = from + k * step;
+    s += `<line x1="${x}" y1="33" x2="${x}" y2="47" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="66" font-size="13" text-anchor="middle" fill="var(--ink)">${v}</text>`;
+    if (marks[v]) s += `<circle cx="${x}" cy="40" r="8" fill="${marks[v][1] || '#e8590c'}"/><text x="${x}" y="22" font-size="14" font-weight="800" text-anchor="middle" fill="${marks[v][1] || '#e8590c'}">${marks[v][0]}</text>`; }
+  return `<svg viewBox="0 0 ${w} 74" width="100%" style="max-width:${w + 40}px" role="img" aria-label="числовий промінь">${s}</svg>`;
+}
+// Годинник
+function clockSvg(h, m, size = 120) {
+  let s = '<circle cx="60" cy="60" r="54" fill="#fff" stroke="#1f6fd1" stroke-width="5"/>';
+  for (let k = 1; k <= 12; k++) { const a = k * Math.PI / 6; s += `<text x="${60 + 42 * Math.sin(a)}" y="${65 - 42 * Math.cos(a)}" font-size="12" text-anchor="middle" font-weight="700" fill="#14213d">${k}</text>`; }
+  const am = m * Math.PI / 30, ah = (h % 12 + m / 60) * Math.PI / 6;
+  s += `<line x1="60" y1="60" x2="${60 + 26 * Math.sin(ah)}" y2="${60 - 26 * Math.cos(ah)}" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<line x1="60" y1="60" x2="${60 + 38 * Math.sin(am)}" y2="${60 - 38 * Math.cos(am)}" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#14213d"/>`;
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="годинник">${s}</svg>`;
+}
+// Коло з радіусом і діаметром
+function circleSvg(r = 'r', d = 'd') {
+  return `<svg viewBox="0 0 220 170" width="100%" style="max-width:260px" role="img" aria-label="коло">
+  <circle cx="110" cy="85" r="70" fill="#e7f1ff" stroke="#1f6fd1" stroke-width="3"/>
+  <line x1="40" y1="85" x2="180" y2="85" stroke="#e8590c" stroke-width="4"/><line x1="110" y1="85" x2="160" y2="35" stroke="#1f9d55" stroke-width="4"/>
+  <circle cx="110" cy="85" r="5" fill="#14213d"/><text x="102" y="104" font-size="15" font-weight="800" fill="#14213d">O</text>
+  <text x="58" y="78" font-size="15" font-weight="800" fill="#e8590c">${d}</text><text x="140" y="52" font-size="15" font-weight="800" fill="#1f9d55">${r}</text></svg>`;
+}
+// Відрізок, промінь, пряма
+function linesSvg() {
+  return `<svg viewBox="0 0 340 150" width="100%" style="max-width:380px" role="img" aria-label="відрізок, промінь, пряма">
+  <line x1="30" y1="25" x2="200" y2="25" stroke="#e8590c" stroke-width="4"/><circle cx="30" cy="25" r="5" fill="#14213d"/><circle cx="200" cy="25" r="5" fill="#14213d"/>
+  <text x="22" y="48" font-size="14" font-weight="700">A</text><text x="194" y="48" font-size="14" font-weight="700">B</text><text x="215" y="30" font-size="14" font-weight="800" fill="#e8590c">відрізок AB</text>
+  <line x1="30" y1="80" x2="210" y2="80" stroke="#1f6fd1" stroke-width="4"/><path d="M214 80 l-12 -7 v14z" fill="#1f6fd1"/><circle cx="30" cy="80" r="5" fill="#14213d"/>
+  <text x="22" y="103" font-size="14" font-weight="700">O</text><text x="222" y="85" font-size="14" font-weight="800" fill="#1f6fd1">промінь OK</text>
+  <line x1="18" y1="130" x2="210" y2="130" stroke="#1f9d55" stroke-width="4"/><path d="M214 130 l-12 -7 v14z M14 130 l12 -7 v14z" fill="#1f9d55"/>
+  <text x="222" y="135" font-size="14" font-weight="800" fill="#1f9d55">пряма</text></svg>`;
+}
+// Сходинки одиниць
+const ladder5 = (units, k) => `<div class="uld">${units.map((u,i) => `<span style="margin-left:${i*14}px"><b>${u}</b>${i < units.length - 1 ? `<i>× ${k[i]} ⬇</i>` : ''}</span>`).join('')}</div>`;
+const fig = (inner, cap) => `<figure class="fg">${inner}<figcaption>${cap}</figcaption></figure>`;
+function rectSvg(a, b, u = 22, col = '#9fd3ff') {
+  let s = ''; for (let r = 0; r < b; r++) for (let c = 0; c < a; c++) s += `<rect x="${c*u+20}" y="${r*u+6}" width="${u}" height="${u}" fill="${col}" stroke="#1f6fd1" stroke-width="1"/>`;
+  return `<svg viewBox="0 0 ${a*u+60} ${b*u+34}" width="${Math.min(300, a*u+60)}" role="img" aria-label="прямокутник">${s}<rect x="20" y="6" width="${a*u}" height="${b*u}" fill="none" stroke="#14213d" stroke-width="3"/>
+  <text x="${20 + a*u/2}" y="${b*u + 26}" font-size="15" font-weight="800" text-anchor="middle" fill="#e8590c">a = ${a}</text><text x="${a*u + 26}" y="${6 + b*u/2 + 5}" font-size="15" font-weight="800" fill="#1f6fd1">b = ${b}</text></svg>`;
+}
+const f = (a,b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+const story = (e,t) => `<div class="story"><div class="se">${e}</div><p><span class="sl">Із життя</span>${t}</p></div>`;
+const warm = (q, options, answer, hint) => ({type:'choice', warm:true, html:() => `<h3>Пригадай</h3><div class="qq">${q}</div>`, options, answer, hint});
+const chk = (rule, q, options, answer, hint) => ({type:'choice', rule, html:() => `<h3>Перевір себе</h3><div class="qq">${q}</div>`, options, answer, hint});
+const bugq = (rule, said, options, answer, hint) => ({type:'choice', rule, html:() => `<h3>Знайди помилку</h3>${bugsay(said)}<p>Що скажеш Помилкуну?</p>`, options, answer, hint});
+const pzRow = (arr, size = 74) => `<div class="pzrow">${arr.map(([n,on,lab]) => `<figure>${pizza(n, on, {size, plain:true})}<figcaption>${lab || ''}</figcaption></figure>`).join('')}</div>`;
+const ones = (n, k) => Array.from({length:n}, (_,i) => i < k ? 1 : 0);
+const pbar = (p, inTxt, outTxt) => `<div class="pbl"><b class="pin">⬇ ${inTxt}</b><b class="pout">${outTxt} ⬇</b></div><div class="pbar"><i style="width:${p}%"></i></div>`;
+
+window.SECTIONS = [
+// ---------------------------------------------------------------- 1
+{ n:1, ready:true, title:'Натуральні числа. Порівняння чисел',
+  rules:[{id:'r1',name:'Цифри і натуральні числа'},{id:'r2',name:'Розряди і класи'},{id:'r3',name:'Розрядні доданки'},{id:'r4',name:'Порівняння натуральних чисел'}],
+  steps:[
+   {type:'card', warm:true, html:() => say('Привіт, п’ятикласнику! Я Сова Цифра. Разом пригадаємо все важливе з початкової школи — крок за кроком. А почнемо з чисел, якими ми рахуємо все на світі!')},
+   warm('Скільки буде 999 + 1?', ['1000','9910','10 000','9100'], 0, 'Після 999 іде наступне число — тисяча.'),
+   warm('Яке число стоїть між 49 і 51?', ['50','48','52','40'], 0, '49, 50, 51 — кожне наступне на 1 більше.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Цифри і натуральні числа</h3>
+     ${story('🍎','Рахуємо яблука в кошику: <b>одне, два, три…</b> Числа, якими ми лічимо предмети, — <b>натуральні</b>. А якщо кошик порожній — яблук 0, але «нульове яблуко» ніхто не рахує!')}
+     ${numLine(0, 8, 1, {0:['','#d64545'],1:['перше','#1f9d55']})}<div style="text-align:center;font-size:14px;color:var(--mute)">🔴 0 — не натуральне · 🟢 1 — перше натуральне</div>
+     <div class="rule"><p><b>Натуральні числа:</b> 1, 2, 3, 4, 5, … Найменше — <span class="kn">1</span>, найбільшого <b>немає</b>.</p>
+     <p><b>0 — не натуральне число.</b></p><p>Записуємо числа <b>десятьма цифрами</b>: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.</p></div>
+     ${say('Цифр лише 10, а чисел — безліч! Як букв: їх 33, а слів — безліч.')}`},
+   {type:'chips', rule:'r1', html:() => `<h3>Перевір себе</h3><p>Познач <b>усі</b> натуральні числа.</p>`, items:['0','7','1','1 000 000','15','0'], answer:[1,2,3,4], hint:'Натуральні — ті, якими рахуємо: 1, 2, 3, … Нуль — ні.'},
+   bugq('r1', 'Найбільше натуральне число — <b>1 000 000 000</b>! Більшого я не знаю.', ['Правильно','Ні: додай 1 — і буде ще більше. Найбільшого немає','Найбільше — 9 999 999 999'], 1, 'До будь-якого числа можна додати 1 — і отримаємо більше.'),
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Розряди і класи</h3>
+     ${story('🏢','Число — як будинок. Кожен <b>поверх</b> — це <b>клас</b>, у кожному класі <b>3 квартири</b> — розряди: одиниці, десятки, сотні. Ось число 37 142 015:')}
+     ${placeTable('37142015')}
+     <div class="rule"><p><b>Розряд</b> — місце цифри в записі. Рахуємо <b>справа наліво</b>.</p><p>Щоб легко читати, ділимо число на <b>класи по 3 цифри</b> справа: 37 <span class="kd">142</span> <span class="kn">015</span>.</p><p>Читаємо: <i>37 мільйонів 142 тисячі 15</i>.</p></div>
+     ${say('Порожня квартира — це <b>0</b>! Без нулів число «з’їжджає»: 37 142 015 ≠ 3 714 215.','think')}`},
+   {type:'fill', rule:'r2', html:() => `<h3>Перевір себе</h3><p>У числі <b>542 397</b> назви цифри.</p>${placeTable('542397')}`, lines:[['Розряд десятків: ',['9']],['Розряд сотень тисяч: ',['5']],['Розряд одиниць тисяч: ',['2']]], hint:'Клас одиниць — 397 (сотні 3, десятки 9, одиниці 7), клас тисяч — 542.'},
+   {type:'fill', rule:'r2', html:() => `<h3>Запиши цифрами</h3>`, lines:[['П’ятнадцять тисяч триста: ',['15300']],['Тринадцять мільйонів дві тисячі: ',['13002000']]], hint:'У кожному класі 3 цифри. Порожні розряди — нулі: 13 | 002 | 000.'},
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Розрядні доданки</h3>
+     ${story('💰','У скарбничці 4 купюри по 1000 грн, 5 монет по 10 грн і 8 монет по 1 грн. Скільки грошей? <b>4058 грн</b> — бо сотень немає, тож на місці сотень <b>0</b>.')}
+     <div class="rule"><p>Будь-яке число — це <b>сума розрядних доданків</b>:</p><p style="text-align:center;font-size:20px"><b>7383</b> = <span class="kn">7 · 1000</span> + <span class="kd">3 · 100</span> + <span class="kg">8 · 10</span> + 3</p></div>
+     <div class="steps2"><div>20 730 = 2 · 10 000 + 7 · 100 + 3 · 10</div><div>Нулі в сумі не пишемо: їх «нема в скарбничці».</div></div>`},
+   {type:'order', rule:'r3', html:() => `<h3>Збери число 307 407</h3><p>Натискай розрядні доданки від <b>найбільшого</b> до <b>найменшого</b>.</p>`, items:['3 · 100 000','7 · 1000','4 · 100','7'], hint:'Спочатку сотні тисяч, потім тисячі, сотні, одиниці.'},
+   chk('r3', 'Яке число дорівнює 5 · 1000 + 9 · 10 + 2?', ['5092','5920','592','50 092'], 0, 'Сотень немає — на їхньому місці 0: 5 0 9 2.'),
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Порівняння натуральних чисел</h3>
+     ${story('🏆','Хто з гравців набрав більше очок: <b>5392</b> чи <b>837</b>? Звісно, перший — у його числі більше цифр!')}
+     <div class="rule"><p><b>1)</b> Більше те число, у якого <b>більше цифр</b>: 5392 > 837.</p><p><b>2)</b> Якщо цифр порівну — порівнюємо <b>розряди зліва направо</b>, доки не знайдемо різні цифри:</p>
+     <p style="text-align:center;font-size:22px">36 9<span class="kn">8</span>1 <b>></b> 36 9<span class="kd">7</span>9</p></div>
+     ${say('Знак «>» — як голодний рот крокодила: відкривається до <b>більшого</b> числа! 🐊')}`},
+   {type:'sort', rule:'r4', html:() => `<h3>Більше чи менше?</h3><p>Натисни картку, а потім кошик.</p>`, bins:['Ліве число більше (>)','Ліве число менше (<)'],
+    cards:[['9857 і 9854',0],['673 і 701',1],['20 002 і 19 999',0],['7052 і 7520',1]], hint:'Спочатку кількість цифр, потім розряди зліва направо.'},
+   {type:'order', rule:'r4', html:() => `<h3>Розташуй у порядку зростання</h3><p>Від найменшого до найбільшого.</p>`, items:['17 342','17 432','18 179','18 818'], hint:'Порівнюй розряди зліва направо: 17 342 < 17 432 < 18 179 < 18 818.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('П’ять завдань — п’ять букв!','think')}`, word:'ЧИСЛО',
+    items:[{q:'Найменше натуральне число', opts:[['1'],['0'],['10']]},{q:'Скільки цифр у числі 200 007?', opts:[['6'],['5'],['7']]},{q:'Наступне за 72 399', opts:[['72 400'],['72 398'],['73 000']]},{q:'4 · 1000 + 6', opts:[['4006'],['46'],['4060']]},{q:'Більше з 9087 і 9870', opts:[['9870'],['9087'],['рівні']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 2
+{ n:2, ready:true, title:'Арифметичні дії з натуральними числами',
+  rules:[{id:'r1',name:'Додавання і віднімання'},{id:'r2',name:'Множення і ділення'},{id:'r3',name:'Порядок дій'},{id:'r4',name:'Зручні обчислення'},{id:'r5',name:'Задачі на рух'}],
+  steps:[
+   warm('Порівняй: 20 002 … 19 999', ['>','<','='], 0, 'Цифр порівну, зліва: 2 > 1.'),
+   warm('Яке число записано: 3 · 1000 + 5?', ['3005','35','3050','305'], 0, 'Сотень і десятків немає — нулі.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Додавання і віднімання</h3>
+     ${story('🛒','Системний блок коштує <b>13 820 грн</b>, а монітор — на <b>8725 грн</b> дешевший. Скільки коштує монітор? 13 820 − 8725 = 5095 грн.')}
+     <div class="rule"><p><span class="kn">доданок</span> + <span class="kn">доданок</span> = <b>сума</b></p><p><span class="kd">зменшуване</span> − <span class="kg">від’ємник</span> = <b>різниця</b></p></div>
+     ${col(' 13 820\n−  8 725\n ──────\n  5 095')}
+     <div class="steps2"><div><b>Перевірка:</b> різниця + від’ємник = зменшуване: 5095 + 8725 = 13 820 ✓</div></div>
+     ${say('Пишемо стовпчиком <b>розряд під розрядом</b>: одиниці під одиницями, десятки під десятками!')}`},
+   {type:'fill', rule:'r1', html:() => `<h3>Перевір себе</h3><p>Обчисли стовпчиком.</p>`, lines:[['13 593 + 8 135 = ',['21728']],['58 019 − 18 873 = ',['39146']]], hint:'Пам’ятай про «перехід через десяток»: запиши 1 «у голові».'},
+   {type:'sort', rule:'r1', html:() => `<h3>Назви компонентів</h3><p>Розклади: де що в прикладі <b>500 − 120 = 380</b>?</p>`, bins:['Зменшуване','Від’ємник','Різниця'],
+    cards:[['500',0],['120',1],['380',2]], hint:'Зменшуване — від якого віднімаємо, від’ємник — що віднімаємо.'},
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Множення і ділення</h3>
+     ${story('🍬','У 7 коробках по 21 цукерці. Скільки всього? <b>21 · 7 = 147</b>. А якщо 147 цукерок розкласти порівну в 7 коробок — по <b>147 : 7 = 21</b>.')}
+     <div class="rule"><p><span class="kn">множник</span> · <span class="kn">множник</span> = <b>добуток</b></p><p><span class="kd">ділене</span> : <span class="kg">дільник</span> = <b>частка</b></p><p>a · 0 = 0; 0 : a = 0. <b>На нуль ділити не можна!</b></p></div>
+     ${col('   82\n×  57\n ────\n  574\n 410\n ────\n 4674')}
+     ${say('Ділення перевіряємо множенням: частка · дільник = ділене. 4674 : 57 = 82, бо 82 · 57 = 4674 ✓')}`},
+   {type:'fill', rule:'r2', html:() => `<h3>Перевір себе</h3>`, lines:[['306 · 91 = ',['27846']],['11 638 : 23 = ',['506']]], hint:'306 · 91 = 306 · 90 + 306. Для ділення: 23 · 5 = 115, далі 23 · 6 = 138.'},
+   bugq('r2', 'Я обчислив: <b>45 : 0 = 0</b>, бо нуль — це нічого!', ['Правильно','Ні: на нуль ділити не можна','Ні: 45 : 0 = 45'], 1, 'Немає числа, яке при множенні на 0 дасть 45. Тому на нуль ділити НЕ можна.'),
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Порядок дій</h3>
+     ${story('👕','Одягаємось по порядку: спочатку шкарпетки, потім кросівки. Навпаки — смішно! У прикладах теж є свій порядок.')}
+     <div class="rule"><p><b>1)</b> дії в <b>дужках</b>;</p><p><b>2)</b> <span class="kn">множення і ділення</span> — зліва направо;</p><p><b>3)</b> <span class="kd">додавання і віднімання</span> — зліва направо.</p></div>
+     <div class="steps2"><div style="font-size:19px">48 − 36 : 4 · (7 − 5)</div><div>① 7 − 5 = 2 &nbsp; ② 36 : 4 = 9 &nbsp; ③ 9 · 2 = 18 &nbsp; ④ 48 − 18 = <b>30</b></div></div>
+     ${say('Хитрість: перед обчисленням постав над знаками номери дій ①②③ — і не заплутаєшся!')}`},
+   {type:'order', rule:'r3', html:() => `<h3>Сплануй дії</h3><p class="qq">(279 + 8164 : 26) · 38 − 17 642</p><p>Натискай дії по черзі.</p>`, items:['8164 : 26','279 + …','… · 38','… − 17 642'], hint:'У дужках спочатку ділення, потім додавання. За дужками — множення, потім віднімання.'},
+   chk('r3', 'Обчисли: 60 − 8 · (12 − 7)', ['20','260','45','4'], 0, '12 − 7 = 5; 8 · 5 = 40; 60 − 40 = 20.'),
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Зручні обчислення</h3>
+     ${story('🧠','Як швидко порахувати 1300 + 5459 + 2700? Хитрун спершу додає «круглі»: 1300 + 2700 = <b>4000</b>, а тоді 4000 + 5459 = <b>9459</b>.')}
+     <div class="rule"><p>Доданки і множники можна <b>переставляти</b> і <b>групувати</b>:</p><p>a + b = b + a; (a + b) + c = a + (b + c)</p><p>a · b = b · a; (a · b) · c = a · (b · c)</p></div>
+     <div class="pills"><span>2 · 5 = 10</span><span>4 · 25 = 100</span><span>8 · 125 = 1000</span></div>
+     ${say('Шукай «друзів», що разом дають круглі числа: 25 і 4, 125 і 8, 2 і 5!')}`},
+   {type:'fill', rule:'r4', html:() => `<h3>Порахуй зручно</h3>`, lines:[['25 · 17 · 4 = ',['1700']],['(7900 + 2573) + 2100 = ',['12573']]], hint:'25 · 4 = 100. 7900 + 2100 = 10 000.'},
+
+   {type:'card', rule:'r5', html:() => `<h3>Правило 5. Задачі на рух</h3>
+     ${story('🚗','Автомобіль їде зі швидкістю <b>80 км/год</b> — кожну годину долає 80 км. За 3 години — 240 км.')}
+     ${road(80, 3)}
+     <div style="text-align:center">${triRule()}</div>
+     <div class="rule"><p><span class="kn">s</span> = <span class="kd">v</span> · <span class="kg">t</span> (шлях = швидкість · час)</p><p><span class="kd">v</span> = s : t; &nbsp; <span class="kg">t</span> = s : v</p></div>
+     ${say('Закрий пальцем у трикутнику те, що шукаєш, — і побачиш формулу!')}`},
+   {type:'fill', rule:'r5', html:() => `<h3>Перевір себе</h3><p>Автомобіль проїхав 240 км за 3 год, а мотоцикліст їде на 5 км/год повільніше.</p>`, lines:[['Швидкість автомобіля: ',['80'],' км/год'],['Швидкість мотоцикліста: ',['75'],' км/год'],['Мотоцикліст за 2 год проїде: ',['150'],' км']], hint:'v = 240 : 3. Потім − 5. Потім · 2.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('Шість прикладів — шість букв!','think')}`, word:'УСПІХИ',
+    items:[{q:'960 : 8', opts:[['120'],['12'],['102']]},{q:'25 + 36 : 9', opts:[['29'],['61'],['7']]},{q:'4 · 37 · 25', opts:[['3700'],['370'],['1480']]},{q:'0 : 15', opts:[['0'],['15'],['на 0 не ділять']]},{q:'s при v = 60, t = 4', opts:[['240'],['15'],['64']]},{q:'t при s = 90, v = 30', opts:[['3'],['2700'],['60']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 3
+{ n:3, ready:true, title:'Поняття дробу. Порівняння дробів',
+  rules:[{id:'r1',name:'Чисельник і знаменник'},{id:'r2',name:'Однакові знаменники'},{id:'r3',name:'Однакові чисельники'},{id:'r4',name:'Дріб, що дорівнює 1'}],
+  steps:[
+   warm('Обчисли: 24 : 8', ['3','4','16','32'], 0, '8 · 3 = 24.'),
+   warm('Піцу розрізали навпіл. Скільки шматків?', ['2','1','4','8'], 0, 'Навпіл — на 2 рівні частини.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Чисельник і знаменник</h3>
+     ${story('🍕',`Піцу розрізали на <b>8</b> рівних шматків, і ти з’їв <b>3</b>. Ти з’їв ${f(3,8)} піци — «три восьмих».`)}
+     <div class="pic">${pizza(8, ones(8,3), {size:150})}<div style="font-size:30px">${F(3,8)}</div></div>
+     <div class="rule"><p><span class="kd">Знаменник</span> (знизу) — на скільки <b>рівних</b> частин поділили ціле.</p><p><span class="kn">Чисельник</span> (зверху) — скільки таких частин <b>узяли</b>.</p></div>
+     ${say('Запам’ятовувалка: <b>З</b>наменник — <b>З</b>низу!')}`},
+   {type:'pizza', rule:'r1', html:() => `<h3>Зафарбуй ${f(5,6)} піци</h3><p>Натискай на шматки.</p>`, n:6, need:5, hint:'Піцу поділено на 6 частин (знаменник). Зафарбуй 5 (чисельник).'},
+   chk('r1', `Яку частину фігури зафарбовано?<div class="pic">${bar(10, ones(10,7))}</div>`, ['7/10','3/10','10/7','7/3'], 0, 'Усього 10 часточок, зафарбовано 7.'),
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Однакові знаменники</h3>
+     ${story('🍫',`Тарас з’їв ${f(2,5)} шоколадки, а Оля — ${f(4,5)}. Хто з’їв більше? Часточки однакові, тож більше з’їв той, хто взяв <b>більше часточок</b> — Оля!`)}
+     <div class="pic" style="flex-direction:column">${bar(5, ones(5,2))}<b>${f(2,5)}</b>${bar(5, ones(5,4))}<b>${f(4,5)}</b></div>
+     <div class="rule"><p>З двох дробів з <span class="kd">однаковими знаменниками</span> більший той, у якого <span class="kn">більший чисельник</span>.</p><p style="text-align:center;font-size:20px">${f(4,5)} > ${f(2,5)}</p></div>`},
+   {type:'order', rule:'r2', html:() => `<h3>Розташуй у порядку спадання</h3><p>Від найбільшого до найменшого.</p>`, items:['18/29','15/29','10/29','5/29'], hint:'Знаменники однакові — дивимося лише на чисельники.'},
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Однакові чисельники</h3>
+     ${story('🎂',`Один торт ділять на <b>4</b> гостей, а такий самий — на <b>10</b>. Де шматок більший? Там, де гостей <b>менше</b>! ${f(1,4)} > ${f(1,10)}.`)}
+     ${pzRow([[4, ones(4,1), '1/4'],[10, ones(10,1), '1/10']], 110)}
+     <div class="rule"><p>З двох дробів з <span class="kn">однаковими чисельниками</span> більший той, у якого <span class="kd">менший знаменник</span>.</p></div>
+     ${say('Що на більше частин ділимо, то <b>менші</b> шматочки. Ділити піцу на 100 — отримаєш крихти!','think')}`},
+   chk('r3', 'Порівняй: 1/14 і 1/17', ['1/14 > 1/17','1/14 < 1/17','1/14 = 1/17'], 0, 'Чисельники однакові. 14 < 17, тому чотирнадцяті частини більші.'),
+   bugq('r3', `Дріб ${f(1,9)} більший за ${f(1,5)}, бо 9 більше за 5!`, ['Правильно','Ні: дев’яті частини менші, тож 1/9 < 1/5','Вони рівні'], 1, 'Що більший знаменник (при однакових чисельниках), то менший дріб.'),
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Дріб, що дорівнює 1</h3>
+     ${story('🍕',`Піцу розрізали на 6 шматків і з’їли <b>всі 6</b>. Це ${f(6,6)} — ціла піца, тобто <b>1</b>.`)}
+     ${pzRow([[6, ones(6,6), '6/6 = 1'],[6, ones(6,4), '4/6 < 1']], 100)}
+     <div class="rule"><p>Якщо <b>чисельник = знаменник</b>, дріб дорівнює <b>1</b>: ${f(9,9)} = ${f(15,15)} = 1.</p><p>Якщо чисельник <b>менший</b> — дріб менший від 1; якщо <b>більший</b> — більший за 1.</p></div>`},
+   {type:'sort', rule:'r4', html:() => `<h3>Розклади дроби</h3>`, bins:['Менше 1','Дорівнює 1','Більше 1'],
+    cards:[['9/10',0],['15/15',1],['11/9',2],['2/2',1],['4/13',0],['7/5',2]], hint:'Порівнюй чисельник зі знаменником.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('П’ять прикладів — п’ять букв!','think')}`, word:'ДРОБИ',
+    items:[{q:'Більший з 7/9 і 5/9', opts:[['7/9'],['5/9'],['рівні']]},{q:'Більший з 1/3 і 1/8', opts:[['1/3'],['1/8'],['рівні']]},{q:'Дріб, рівний 1', opts:[['12/12'],['1/12'],['12/1']]},{q:'Чисельник дробу 3/11', opts:[['3'],['11'],['14']]},{q:'Скільки дробів зі знаменником 5 менші від 1 (чисельник натуральний)?', opts:[['4'],['5'],['6']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 4
+{ n:4, ready:true, title:'Дріб від числа і число за дробом',
+  rules:[{id:'r1',name:'Частина від числа'},{id:'r2',name:'Дріб від числа'},{id:'r3',name:'Число за його частиною'},{id:'r4',name:'Число за дробом'}],
+  steps:[
+   warm('Порівняй: 3/7 і 5/7', ['3/7 < 5/7','3/7 > 5/7','рівні'], 0, 'Знаменники однакові: 3 < 5.'),
+   warm('Обчисли: 36 : 4', ['9','8','32','40'], 0, '4 · 9 = 36.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Частина від числа</h3>
+     ${story('🍬',`У тебе <b>20 цукерок</b>, і ти віддаєш ${f(1,4)} другові. Ділимо 20 на 4 рівні купки — у кожній по <b>5</b>. Отже, ${f(1,4)} від 20 = 5.`)}
+     <div class="pic">${gridSq(5, 4, 5, 30)}</div>
+     <div class="rule"><p>Щоб знайти ${f(1,'n')} від числа — <b>ділимо</b> число на <span class="kd">n</span>.</p><p style="text-align:center">${f(1,4)} від 20 = 20 : 4 = <b>5</b></p></div>`},
+   {type:'fill', rule:'r1', html:() => `<h3>Перевір себе</h3>`, lines:[['1/2 від 20 = ',['10']],['1/7 від 14 = ',['2']],['1/3 від 30 = ',['10']]], hint:'Ділимо число на знаменник.'},
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Дріб від числа</h3>
+     ${story('👟',`Фабрика пошила <b>2400</b> пар взуття, з них ${f(3,8)} — дитяче. Скільки дитячих пар?`)}
+     <div class="rule"><p>Щоб знайти ${f('a','b')} від числа: <b>1)</b> ділимо число на <span class="kd">знаменник</span>; <b>2)</b> множимо на <span class="kn">чисельник</span>.</p></div>
+     <div class="steps2"><div>${f(1,8)} від 2400 = 2400 : 8 = 300</div><div>${f(3,8)} від 2400 = 300 · 3 = <b>900</b> пар</div></div>
+     ${say('Як ліфт: спершу спускаємось до однієї частинки (ділимо), а потім піднімаємось на потрібну кількість (множимо)!')}`},
+   {type:'fill', rule:'r2', html:() => `<h3>Перевір себе</h3><p>Знайди ${f(2,3)} від 15.</p>`, lines:[['1/3 від 15 = 15 : 3 = ',['5']],['2/3 від 15 = 5 · 2 = ',['10']]], hint:'Спочатку 15 : 3, потім помнож на 2.'},
+   bugq('r2', `Щоб знайти ${f(3,4)} від 24, я множу 24 на 4 і ділю на 3: виходить <b>32</b>!`, ['Правильно','Ні: ділимо на знаменник 4 і множимо на чисельник 3 — буде 18','Буде 72'], 1, '24 : 4 = 6; 6 · 3 = 18.'),
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Число за його частиною</h3>
+     ${story('🧩',`Ти склав ${f(1,9)} пазла — це <b>2</b> деталі. Скільки деталей у всьому пазлі? Одна дев’ята — 2 деталі, а цілих дев’ятих — 9: 2 · 9 = <b>18</b>.`)}
+     <div class="pic">${gridSq(9, 1, 1, 30)}</div>
+     <div class="rule"><p>Якщо ${f(1,'n')} числа дорівнює b, то все число = <b>b · n</b>.</p></div>`},
+   chk('r3', 'Знайди число, 1/5 якого дорівнює 6.', ['30','11','1','65'], 0, 'Одна п’ята — 6, ціле — 6 · 5 = 30.'),
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Число за значенням дробу</h3>
+     ${story('📖',`Оля прочитала ${f(3,7)} книжки — це <b>45</b> сторінок. Скільки сторінок у книжці?`)}
+     <div class="rule"><p>Щоб знайти число за його дробом ${f('a','b')}: <b>1)</b> ділимо значення на <span class="kn">чисельник</span> (знаходимо одну частинку); <b>2)</b> множимо на <span class="kd">знаменник</span>.</p></div>
+     <div class="steps2"><div>${f(1,7)} книжки = 45 : 3 = 15 сторінок</div><div>${f(7,7)} книжки = 15 · 7 = <b>105</b> сторінок</div></div>
+     ${say(`Як не сплутати? «${f(3,7)} <b>від</b> числа» — ціле відоме, шукаємо шматок. «${f(3,7)} числа — це 45» — шматок відомий, шукаємо ціле.`,'think')}`},
+   {type:'fill', rule:'r4', html:() => `<h3>Перевір себе</h3><p>${f(4,5)} числа дорівнюють 16. Знайди число.</p>`, lines:[['1/5 числа = 16 : 4 = ',['4']],['Число = 4 · 5 = ',['20']]], hint:'Спочатку ділимо на чисельник (4), потім множимо на знаменник (5).'},
+   {type:'sort', rule:'r4', html:() => `<h3>Що шукаємо?</h3>`, bins:['Частину від числа','Ціле число'],
+    cards:[['2/5 від 40',0],['1/9 числа — це 2',1],['3/8 від 2400 пар',0],['3/7 книжки — 45 стор.',1]], hint:'Ціле відоме — шукаємо частину. Частина відома — шукаємо ціле.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('П’ять прикладів — п’ять букв!','think')}`, word:'СУПЕР',
+    items:[{q:'1/2 від 18', opts:[['9'],['36'],['20']]},{q:'3/4 від 20', opts:[['15'],['5'],['80']]},{q:'Число, 1/6 якого — 5', opts:[['30'],['11'],['1']]},{q:'Число, 2/3 якого — 10', opts:[['15'],['20'],['30']]},{q:'Скільки хвилин у 1/4 год?', opts:[['15'],['25'],['4']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 5
+{ n:5, ready:true, title:'Величини: довжина, маса, час, місткість',
+  rules:[{id:'r1',name:'Одиниці довжини'},{id:'r2',name:'Одиниці маси'},{id:'r3',name:'Одиниці часу'},{id:'r4',name:'Місткість'},{id:'r5',name:'Дії з величинами'}],
+  steps:[
+   warm('Знайди 1/10 від 100.', ['10','1','1000','90'], 0, '100 : 10 = 10.'),
+   warm('Знайди 3/4 від 100.', ['75','25','300','34'], 0, '100 : 4 · 3 = 75.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Одиниці довжини</h3>
+     ${story('📏','Мураха — кілька <b>міліметрів</b>, олівець — 15 <b>сантиметрів</b>, парта — 1 <b>метр</b>, а від Києва до Львова — понад 500 <b>кілометрів</b>.')}
+     ${ladder5(['1 км','1 м','1 дм','1 см','1 мм'], ['1000','10','10','10'])}
+     <div class="rule"><p>1 см = <b>10 мм</b>; 1 дм = <b>10 см</b>; 1 м = <b>100 см</b>; 1 км = <b>1000 м</b>.</p></div>
+     ${say('«Кіло-» означає тисяча: кілометр = 1000 м, кілограм = 1000 г!')}`},
+   {type:'fill', rule:'r1', html:() => `<h3>Заповни пропуски</h3>`, lines:[['5 см 3 мм = ',['53'],' мм'],['2 м 3 см = ',['203'],' см'],['4 км 12 м = ',['4012'],' м']], hint:'Переводимо більшу одиницю в меншу і додаємо: 2 м = 200 см, + 3 см.'},
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Одиниці маси</h3>
+     ${story('🐘','Цукерка важить кілька <b>грамів</b>, кавун — кілька <b>кілограмів</b>, мішок картоплі — пів <b>центнера</b>, а слон — кілька <b>тонн</b>!')}
+     ${ladder5(['1 т','1 ц','1 кг','1 г'], ['10','100','1000'])}
+     <div class="rule"><p>1 кг = <b>1000 г</b>; 1 ц = <b>100 кг</b>; 1 т = <b>1000 кг</b> = 10 ц.</p></div>`},
+   {type:'fill', rule:'r2', html:() => `<h3>Заповни пропуски</h3>`, lines:[['1 кг 215 г = ',['1215'],' г'],['7 ц 18 кг = ',['718'],' кг'],['9 т 37 кг = ',['9037'],' кг']], hint:'9 т = 9000 кг; 9000 + 37 = 9037 (не 937!).'},
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Одиниці часу</h3>
+     ${story('⏰','Урок триває <b>45 хв</b>, перерва — 10 хв. Годинник показує 8:30 — урок почався. Закінчиться о 9:15.')}
+     <div class="pic">${clockSvg(8, 30)}${clockSvg(9, 15)}</div>
+     <div class="rule"><p>1 хв = <b>60 с</b>; 1 год = <b>60 хв</b>; 1 доба = <b>24 год</b>; 1 тиждень = 7 діб; 1 рік = 12 місяців.</p></div>
+     ${say('Час — підступний: тут не 100, а <b>60</b>! 1 год 30 хв — це 90 хв, а не 130.','think')}`},
+   {type:'fill', rule:'r3', html:() => `<h3>Заповни пропуски</h3>`, lines:[['2 хв 10 с = ',['130'],' с'],['2 год 3 хв = ',['123'],' хв'],['219 хв = 3 год ',['39'],' хв']], hint:'1 хв = 60 с; 1 год = 60 хв. 219 − 180 = 39.'},
+   bugq('r3', '1 год 47 хв = <b>147 хв</b>. Просто дописав!', ['Правильно','Ні: 1 год = 60 хв, тому 60 + 47 = 107 хв','Ні: 1047 хв'], 1, 'У годині 60 хвилин, а не 100.'),
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Місткість</h3>
+     ${story('🥤','Пляшка соку — <b>1 літр</b>, склянка — <b>250 мл</b>. Скільки склянок наллємо з пляшки? 1000 : 250 = <b>4</b>.')}
+     <div class="rule"><p>Місткість (об’єм рідини) вимірюють у <b>літрах</b> і <b>мілілітрах</b>: 1 л = <b>1000 мл</b>.</p></div>
+     <div class="pills"><span>🥄 ложка ≈ 5 мл</span><span>🥛 склянка ≈ 250 мл</span><span>🪣 відро ≈ 10 л</span></div>`},
+   chk('r4', 'Скільки склянок по 250 мл можна наповнити з 2 л соку?', ['8','4','80','2'], 0, '2 л = 2000 мл; 2000 : 250 = 8.'),
+
+   {type:'card', rule:'r5', html:() => `<h3>Правило 5. Дії з величинами</h3>
+     ${story('🧵','Від шматка тканини завдовжки <b>8 м 12 см</b> відрізали <b>5 м 31 см</b>. Скільки залишилось?')}
+     <div class="rule"><p><b>1)</b> Переводимо величини в <b>меншу одиницю</b>; <b>2)</b> виконуємо дію; <b>3)</b> за потреби переводимо назад.</p></div>
+     <div class="steps2"><div>8 м 12 см = 812 см; 5 м 31 см = 531 см</div><div>812 − 531 = 281 см = <b>2 м 81 см</b></div></div>`},
+   {type:'fill', rule:'r5', html:() => `<h3>Перевір себе</h3><p>4 кг 150 г + 7 кг 270 г</p>`, lines:[['4150 г + 7270 г = ',['11420'],' г'],['Це ',['11'],' кг ',['420'],' г']], hint:'Переведи в грами, додай, потім розбий на кг і г.'},
+   {type:'sort', rule:'r5', html:() => `<h3>Порівняй величини</h3>`, bins:['Ліва більша','Рівні','Ліва менша'],
+    cards:[['5 см 2 мм і 53 мм',2],['4 ц 2 кг і 402 кг',1],['7 км 520 м і 7052 м',0],['2 год 5 хв і 127 хв',2]], hint:'Переведи обидві величини в однакові (менші) одиниці.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('П’ять прикладів — п’ять букв!','think')}`, word:'МЕТРИ',
+    items:[{q:'1 м = … см', opts:[['100'],['10'],['1000']]},{q:'1 т = … кг', opts:[['1000'],['100'],['10']]},{q:'1 год = … хв', opts:[['60'],['100'],['24']]},{q:'3 л = … мл', opts:[['3000'],['300'],['30']]},{q:'2 дм 7 см = … см', opts:[['27'],['207'],['270']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 6
+{ n:6, ready:true, title:'Числові та буквені вирази. Рівняння',
+  rules:[{id:'r1',name:'Числові й буквені вирази'},{id:'r2',name:'Рівняння з додаванням і відніманням'},{id:'r3',name:'Рівняння з множенням і діленням'},{id:'r4',name:'Складніші рівняння'}],
+  steps:[
+   warm('Скільки сантиметрів у 1 м 5 см?', ['105','15','150','1005'], 0, '100 + 5 = 105.'),
+   warm('Обчисли: 7 · 3 − 5 · 0', ['21','16','0','26'], 0, '5 · 0 = 0; 21 − 0 = 21.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Числові й буквені вирази</h3>
+     ${story('🥟','Остап і Орися наліпили <b>n</b> вареників з капустою, а з м’ясом — на 12 більше: <b>n + 12</b>. Якщо n = 17, то з м’ясом 17 + 12 = <b>29</b>.')}
+     <div class="rule"><p><b>Числовий вираз</b> — лише числа і знаки дій: (7 + 14) · 2.</p><p><b>Буквений вираз</b> — є букви: <span class="kn">a</span> + 15, (<span class="kn">a</span> + <span class="kd">b</span>) : 7.</p><p>Щоб знайти значення буквеного виразу, <b>підставляємо</b> числа замість букв.</p></div>
+     ${say('Буква — як порожня коробочка: поклади в неї число — і обчислюй!')}`},
+   {type:'sort', rule:'r1', html:() => `<h3>Розклади вирази</h3>`, bins:['Числовий','Буквений'],
+    cards:[['(7 + 14) · 2',0],['(a + b) : 7',1],['c − 2 + m',1],['25 + 36 : 9',0],['p · (2 − a)',1]], hint:'Є хоча б одна буква — вираз буквений.'},
+   {type:'fill', rule:'r1', html:() => `<h3>Знайди значення</h3><p>1258 : a + 374, якщо a = 37</p>`, lines:[['1258 : 37 = ',['34']],['34 + 374 = ',['408']]], hint:'Підстав 37 замість a і виконуй дії по порядку.'},
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Рівняння з + і −</h3>
+     ${story('⚖️','На терезах: ліворуч коробка з невідомою масою <b>x</b> і гиря 25 кг, праворуч — 48 кг. Терези в рівновазі. Скільки важить коробка?')}
+     ${scales('x + 25','48')}
+     <div class="rule"><p><b>Рівняння</b> — рівність з невідомим. <b>Корінь</b> — число, яке робить рівність правильною.</p>
+     <p><span class="kn">доданок</span> = сума − інший доданок</p><p><span class="kd">зменшуване</span> = різниця + від’ємник</p><p><span class="kg">від’ємник</span> = зменшуване − різниця</p></div>
+     <div class="steps2"><div>x + 25 = 48 &nbsp;→&nbsp; x = 48 − 25 = <b>23</b></div><div>Перевірка: 23 + 25 = 48 ✓</div></div>`},
+   {type:'fill', rule:'r2', html:() => `<h3>Розв’яжи</h3>`, lines:[['x + 2971 = 5317; x = ',['2346']],['x − 72 = 143; x = ',['215']],['92 − x = 75; x = ',['17']]], hint:'Визнач, чим є x: доданком, зменшуваним чи від’ємником.'},
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Рівняння з · і :</h3>
+     ${story('📦','У кожну коробку вміщається <b>x</b> олівців. 8 коробок — це 96 олівців: x · 8 = 96. У коробці 96 : 8 = <b>12</b> олівців.')}
+     <div class="rule"><p><span class="kn">множник</span> = добуток : інший множник</p><p><span class="kd">ділене</span> = частка · дільник</p><p><span class="kg">дільник</span> = ділене : частка</p></div>
+     ${say('Завжди роби <b>перевірку</b>: підстав корінь у рівняння. Сходиться — молодець!')}`},
+   {type:'sort', rule:'r3', html:() => `<h3>Чим є x?</h3>`, bins:['Множник','Ділене','Дільник'],
+    cards:[['x · 24 = 15 048',0],['x : 427 = 25',1],['29 008 : x = 37',2],['56 · x = 48 552',0]], hint:'x перед «:» — ділене; після «:» — дільник.'},
+   {type:'fill', rule:'r3', html:() => `<h3>Розв’яжи</h3>`, lines:[['x · 8 = 96; x = ',['12']],['x : 6 = 15; x = ',['90']],['63 : x = 9; x = ',['7']]], hint:'Множник = добуток : множник; ділене = частка · дільник; дільник = ділене : частка.'},
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Складніші рівняння</h3>
+     ${story('🕵️','Детектив спершу прибирає все зайве, а потім ловить x! У рівнянні <b>x + 2726 : 47 = 207</b> спочатку обчислюємо те, що можна.')}
+     <div class="steps2"><div>① 2726 : 47 = 58 &nbsp;→&nbsp; x + 58 = 207</div><div>② x = 207 − 58 = <b>149</b></div></div>
+     <div class="steps2"><div><b>4x + 9 = 45</b>: 4x — невідомий доданок: 4x = 45 − 9 = 36</div><div>x — невідомий множник: x = 36 : 4 = <b>9</b></div></div>`},
+   {type:'fill', rule:'r4', html:() => `<h3>Розв’яжи по кроках</h3><p class="qq">x : 42 = 213 + 405</p>`, lines:[['213 + 405 = ',['618']],['x = 618 · 42 = ',['25956']]], hint:'Спочатку права частина, потім невідоме ділене.'},
+   bugq('r4', 'Розв’язую 3x + 12 = 42: <b>3x = 42 + 12 = 54, x = 18</b>.', ['Правильно','Ні: 3x — доданок, тому 3x = 42 − 12 = 30, x = 10','Ні: x = 14'], 1, 'Невідомий доданок = сума − відомий доданок. Перевірка: 3 · 10 + 12 = 42 ✓'),
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('П’ять рівнянь — п’ять букв!','think')}`, word:'ВІРНО',
+    items:[{q:'x + 38 = 105', opts:[['67'],['143'],['77']]},{q:'x − 27 = 46', opts:[['73'],['19'],['63']]},{q:'7x = 91', opts:[['13'],['84'],['637']]},{q:'x : 6 = 14', opts:[['84'],['20'],['8']]},{q:'2x + 5 = 25', opts:[['10'],['15'],['20']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 7
+{ n:7, ready:true, title:'Геометричні фігури на площині',
+  rules:[{id:'r1',name:'Відрізок, промінь, пряма'},{id:'r2',name:'Види кутів'},{id:'r3',name:'Многокутники і периметр'},{id:'r4',name:'Площа прямокутника і квадрата'},{id:'r5',name:'Коло: радіус і діаметр'}],
+  steps:[
+   warm('Розв’яжи: x · 4 = 28', ['7','32','24','112'], 0, '28 : 4 = 7.'),
+   warm('Скільки сантиметрів у 1 дм?', ['10','100','1000','1'], 0, '1 дм = 10 см.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Відрізок, промінь, пряма</h3>
+     ${story('🔦','Олівцем між двома точками малюємо <b>відрізок</b>. Промінь ліхтарика починається в ліхтарику і летить далеко-далеко — це <b>промінь</b>. А <b>пряма</b> не має ні початку, ні кінця.')}
+     ${linesSvg()}
+     <div class="rule"><p><span class="kn">Відрізок</span> — 2 кінці, його можна виміряти. <span class="kd">Промінь</span> — 1 кінець (початок). <span class="kg">Пряма</span> — кінців немає.</p></div>`},
+   {type:'sort', rule:'r1', html:() => `<h3>Скільки кінців?</h3>`, bins:['Відрізок (2)','Промінь (1)','Пряма (0)'],
+    cards:[['Олівець',0],['Сонячний промінь',1],['Нескінченна дорога в обидва боки',2],['Сторона квадрата',0]], hint:'Відрізок обмежений з обох боків, промінь — з одного.'},
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Види кутів</h3>
+     ${story('🕐','Стрілки годинника утворюють кути. О 3:00 — <b>прямий</b> кут, о 1:00 — <b>гострий</b>, о 5:00 — <b>тупий</b>, о 6:00 — <b>розгорнутий</b>.')}
+     <div class="angs">${angleSvg(40,'гострий')}${angleSvg(90,'прямий')}${angleSvg(130,'тупий')}${angleSvg(180,'розгорнутий')}</div>
+     <div class="rule"><p><b>Гострий</b> — менший від 90°; <b>прямий</b> = 90°; <b>тупий</b> — від 90° до 180°; <b>розгорнутий</b> = 180°.</p></div>
+     ${say('Перевіряй прямий кут <b>косинцем</b> або кутом зошита!')}`},
+   {type:'sort', rule:'r2', html:() => `<h3>Розклади кути</h3>`, bins:['Гострий','Прямий','Тупий','Розгорнутий'],
+    cards:[['35°',0],['90°',1],['120°',2],['180°',3],['89°',0],['179°',2]], hint:'Порівнюй з 90° і 180°.'},
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Многокутники і периметр</h3>
+     ${story('🐜','Мураха обходить грядку-п’ятикутник по краю. Довжина всього її шляху — це <b>периметр</b>.')}
+     <div class="rule"><p>Многокутник: трикутник, чотирикутник, п’ятикутник… <b>Периметр (P)</b> — сума довжин усіх сторін.</p></div>
+     <div class="steps2"><div>П’ятикутник: три сторони по 5 см, дві — по 7 см</div><div>P = 5 · 3 + 7 · 2 = 15 + 14 = <b>29 см</b></div></div>`},
+   {type:'fill', rule:'r3', html:() => `<h3>Перевір себе</h3>`, lines:[['Трикутник 5 см, 7 см, 9 см: P = ',['21'],' см'],['Шестикутник: 4 сторони по 6 см і 2 по 8 см: P = ',['40'],' см']], hint:'Додай довжини всіх сторін.'},
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Прямокутник і квадрат</h3>
+     ${story('🏠','Підлогу кімнати застеляють плитками 1 × 1. Скільки плиток? Стільки, скільки квадратних одиниць — це <b>площа</b>.')}
+     <div class="pic">${rectSvg(6, 4)}</div>
+     <div class="rule"><p><b>Прямокутник:</b> P = 2 · (a + b); S = a · b.</p><p><b>Квадрат:</b> P = 4 · a; S = a · a.</p><p>Площу вимірюють у <b>квадратних</b> одиницях: см², м².</p></div>
+     <div class="steps2"><div>a = 6 см, b = 4 см: S = 6 · 4 = <b>24 см²</b>; P = 2 · (6 + 4) = <b>20 см</b></div></div>
+     ${say('Периметр — це <b>паркан</b> навколо (см), площа — це <b>газон</b> усередині (см²)!')}`},
+   {type:'fill', rule:'r4', html:() => `<h3>Перевір себе</h3><p>Квадрат зі стороною 5 см і прямокутник 3 см × 8 см.</p>`, lines:[['Квадрат: P = ',['20'],' см, S = ',['25'],' см²'],['Прямокутник: P = ',['22'],' см, S = ',['24'],' см²']], hint:'P квадрата = 4 · a; S = a · a. P прямокутника = 2 · (a + b); S = a · b.'},
+   bugq('r4', 'Площа прямокутника 24 см², довжина 6 см. Ширина = <b>24 − 6 = 18 см</b>!', ['Правильно','Ні: S = a · b, тож ширина = 24 : 6 = 4 см','Ні: 30 см'], 1, 'Невідомий множник = добуток : відомий множник.'),
+
+   {type:'card', rule:'r5', html:() => `<h3>Правило 5. Коло: радіус і діаметр</h3>
+     ${story('🎯','Циркуль: голка — в <b>центрі</b>, олівець малює коло. Відстань від голки до олівця — <b>радіус</b>.')}
+     ${circleSvg('r','d')}
+     <div class="rule"><p><span class="kg">Радіус (r)</span> — відрізок від центра до кола.</p><p><span class="kn">Діаметр (d)</span> — відрізок через центр, що з’єднує дві точки кола.</p><p style="text-align:center;font-size:20px">d = 2 · r; &nbsp; r = d : 2</p></div>`},
+   {type:'fill', rule:'r5', html:() => `<h3>Перевір себе</h3>`, lines:[['r = 25 мм, d = ',['50'],' мм'],['d = 4 см, r = ',['2'],' см']], hint:'Діаметр удвічі більший за радіус.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('Шість завдань — шість букв!','think')}`, word:'ФІГУРА',
+    items:[{q:'P квадрата зі стороною 9 см', opts:[['36 см'],['81 см'],['18 см']]},{q:'S прямокутника 7 см × 5 см', opts:[['35 см²'],['24 см²'],['12 см²']]},{q:'Кут 150° —', opts:[['тупий'],['гострий'],['розгорнутий']]},{q:'r = 6 см, d = ?', opts:[['12 см'],['3 см'],['36 см']]},{q:'Скільки кінців у променя?', opts:[['1'],['2'],['0']]},{q:'S квадрата 49 см². Сторона?', opts:[['7 см'],['12 см'],['24 см']]}]},
+   {type:'done'}]},
+];
+
+window.SECTIONS.forEach((s,i) => { if (window.T2.P[i]) s.practice = window.T2.P[i]; });
+window.EXPRESS = window.T2.X;
+
+
+const app = document.getElementById('app');
+const TH = window.THEME || {key:'math6-t1-v2', hello:'Разом повторимо все важливе з 5 класу — крок за кроком.'};
+const KEY = TH.key, MAXTRY = 5, PASS = 0.6;
+const LV = {L1:{name:'Рівень 1 — базовий', max:6}, L2:{name:'Рівень 2 — середній', max:9}, L3:{name:'Рівень 3 — високий', max:12}};
+const FLV = {name:'Підсумковий тест теми', max:12};
+const lv = k => k === 'F' ? FLV : LV[k];
+let S;
+const fresh = () => ({name:'', cls:'', view:'start', cur:0, sec:{}, run:null, final:[], stars:0, mute:false});
+try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e) { S = fresh(); }
+const hot = window.claude?.hot;
+if (hot?.data && hot.data.view) S = hot.data;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} hot?.snapshot?.(() => S); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr = (a,b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+const fx = s => String(s)
+  .replace(/\[(?:(\d+) )?([^\[\]\/]+)\/([^\[\]]+)\]/g, (m,w,a,b) => (w ? w : '') + fr(a,b))
+  .replace(/(^|[^\d\s,])(\s?)(\d+) (\d+)\/(\d+)/g, (m,p,s1,w,a,b) => p + s1 + w + fr(a,b))
+  .replace(/(^|[^\d>])(\d+)\/(\d+)/g, (m,p,a,b) => p + fr(a,b));
+const tx = s => fx(esc(s));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/\s+/g,'').replace(/\./g,',').replace(/[°]/g,'');
+const grade = (c, n, max) => c ? Math.max(1, Math.round(c * max / n)) : 0;
+const SECS = window.SECTIONS;
+const sst = i => (S.sec[i] = S.sec[i] || {l:{i:0, res:{}}, done:false, tests:{L1:[],L2:[],L3:[]}});
+const tests = (i,k) => k === 'F' ? S.final : sst(i).tests[k];
+const best = (i,k) => { const t = tests(i,k); return t.length ? Math.max(...t.map(r => r.g)) : null; };
+const secPassed = i => { const s = sst(i); return s.done && Object.keys(LV).some(k => (best(i,k) ?? 0) >= LV[k].max * PASS); };
+const secGrade = i => { for (const k of ['L3','L2','L1']) { const b = best(i,k); if (b !== null && b >= LV[k].max * PASS) return {k, b}; } return null; };
+const open_ = i => i === 0 || (secPassed(i - 1) && SECS[i].ready);
+const badge = v => v === 'x' ? '⚡' : v === 'ok' ? '✅' : v === 'hint' ? '💡' : v === 'no' ? '❌' : '—';
+
+
+// ---------- ефекти
+let AC;
+function tone(ok) { if (S.mute) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t0 = AC.currentTime;
+  (ok ? [[660,0],[880,.09],[1320,.18]] : [[220,0],[180,.12]]).forEach(([f,d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ok ? 'triangle' : 'sawtooth'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t0+d); g.gain.exponentialRampToValueAtTime(ok ? .18 : .08, t0+d+.02); g.gain.exponentialRampToValueAtTime(.0001, t0+d+.22); o.connect(g).connect(AC.destination); o.start(t0+d); o.stop(t0+d+.25); }); } catch(e) {} }
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n = 40, big = false) { if (RM) return; const cols = ['#f2a81d','#e8590c','#1f6fd1','#1f9d55','#d64545','#9b59b6'];
+  const box = document.createElement('div'); box.className = 'conf'; document.body.appendChild(box);
+  for (let i = 0; i < n; i++) { const p = document.createElement('i'); const x = (Math.random() - .5) * (big ? 900 : 420), y = -(Math.random() * (big ? 700 : 380) + 120);
+    p.style.cssText = `background:${cols[i % cols.length]};left:${big ? 50 : 50 + (Math.random()-.5)*20}%;--x:${x}px;--y:${y}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s;${Math.random() < .3 ? 'border-radius:50%' : ''}`; box.appendChild(p); }
+  setTimeout(() => box.remove(), 1900); }
+function shake(el) { if (RM || !el) return; el.classList.remove('shk'); void el.offsetWidth; el.classList.add('shk'); }
+function addStar(n = 1) { S.stars = (S.stars || 0) + n; save(); const st = document.getElementById('stars'); if (st) { st.textContent = '⭐ ' + S.stars; st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop'); } }
+function good(el) { tone(true); confetti(26); if (el) { el.classList.add('bump'); } }
+function bad(el) { tone(false); shake(el || document.querySelector('.card')); if (navigator.vibrate) try { navigator.vibrate(60); } catch(e) {} }
+
+function hdr() {
+  const st = document.getElementById('stars'); if (st) st.textContent = '⭐ ' + (S.stars || 0);
+  const mu = document.getElementById('mute'); if (mu) { mu.textContent = S.mute ? '🔇' : '🔊'; mu.onclick = () => { S.mute = !S.mute; save(); hdr(); }; }
+  document.querySelectorAll('#steps span').forEach((e,i) => e.className = secPassed(i) ? 'done' : (S.view !== 'start' && S.view !== 'menu' && S.cur === i) ? 'on' : '');
+  document.getElementById('who').textContent = S.name ? `${S.name}${S.cls ? ', ' + S.cls : ''}` : SECS.length + ' розділів · кожен: пригадай → нові правила → практика';
+}
+function go(v) { S.view = v; save(); render(); scrollTo(0,0); }
+function render() {
+  if (!S.name || S.view === 'start') return startView();
+  ({menu:menuView, sec:secView, lesson:lessonView, quiz:quizView, result:resultView}[S.view] || menuView)();
+  hdr();
+}
+
+function startView() {
+  hdr();
+  app.innerHTML = `<div class="card">${say('Привіт! Я Сова Цифра. ' + TH.hello)}
+  <ol><li>Тема складається з <b>${SECS.length} розділів</b>. Проходь їх <b>по черзі</b>.</li>
+  <li>У кожному розділі: <b>пригадай</b> → <b>нові правила</b> з картинками й завданнями → <b>практика</b> на обраному рівні.</li>
+  <li>Наступний розділ відкривається, коли в практиці набереш хоча б 60% балів рівня.</li>
+  <li>Наприкінці зроби скриншот «Мого підсумку» для ДЗ.</li></ol>
+  <form id="f"><label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="name" required value="${esc(S.name)}">
+  <label for="cl">Клас</label><input id="cl" placeholder="наприклад, 5-А" value="${esc(S.cls)}">
+  <button type="submit">Почати</button></form></div>`;
+  document.getElementById('f').onsubmit = e => { e.preventDefault(); const n = document.getElementById('nm').value.trim(); if (!n) return; S.name = n; S.cls = document.getElementById('cl').value.trim(); go('menu'); };
+}
+
+function menuView() {
+  app.innerHTML = `<div class="card"><h2>Розділи теми</h2>${SECS.map((s,i) => {
+    const o = open_(i), p = secPassed(i), st = sst(i);
+    const sub = !s.ready ? 'Готується' : p ? 'Пройдено' : o ? (st.done ? 'Урок пройдено, далі — практика' : st.l.i ? 'Продовжити урок' : 'Відкрито') : 'Відкриється після розділу ' + i;
+    return `<button class="secrow ${p ? 'pass' : ''}" data-i="${i}" ${o ? '' : 'disabled'}><span class="num">${p ? '✓' : o ? i + 1 : '🔒'}</span><span><b>${s.title}</b><small>${sub}</small></span></button>`; }).join('')}</div>
+  <div class="card"><h2>Підсумковий тест теми</h2>${(() => { const allp = SECS.every((_,i) => secPassed(i)), b = S.final.length ? Math.max(...S.final.map(r => r.g)) : null;
+    return `<div class="tile"><div><b>12 питань з усіх розділів</b><small>${allp ? 'Відкрито' : '🔒 Відкриється, коли пройдеш усі ' + SECS.length + ' розділів'} · спроб ${S.final.length} з ${MAXTRY}</small></div><div class="g">${b === null ? '—' : b + '<span style="font-size:16px;color:var(--mute)">/12</span>'}</div></div><button id="fin" ${allp && S.final.length < MAXTRY ? '' : 'disabled'}>${S.final.length ? 'Пройти ще раз' : 'Почати'}</button>`; })()}</div>
+  <button id="sum" style="background:var(--acc);color:#14213d">Мій підсумок для ДЗ</button><button class="sec" id="chg">Змінити ім’я</button>`;
+  document.getElementById('fin').onclick = () => startQuiz('F');
+  app.querySelectorAll('.secrow').forEach(b => b.onclick = () => { S.cur = +b.dataset.i; go('sec'); });
+  document.getElementById('sum').onclick = () => go('result');
+  document.getElementById('chg').onclick = () => go('start');
+}
+
+function secView() {
+  const i = S.cur, s = SECS[i], st = sst(i);
+  const tile = k => { const t = st.tests[k], b = best(i,k), left = MAXTRY - t.length;
+    return `<div class="tile"><div><b>${LV[k].name}</b><small>${s.practice[k].A.length} завдань · до ${LV[k].max} балів · спроб ${t.length} з ${MAXTRY}</small></div><div class="g">${b === null ? '—' : b + '<span style="font-size:16px;color:var(--mute)">/' + LV[k].max + '</span>'}</div></div>
+    <button data-k="${k}" ${!st.done || left <= 0 ? 'disabled' : ''}>${left <= 0 ? 'Спроби вичерпано' : t.length ? 'Пройти ще раз' : 'Почати'}</button>`; };
+  app.innerHTML = `<button class="sec back" id="bk">← До розділів</button>
+  <div class="card"><div class="top"><span>Розділ ${i+1} з ${SECS.length}</span></div><h2>${s.title}</h2>
+  <div class="tile"><div><b>Крок 1. Урок</b><small>Пригадай → правила → завдання</small></div><div class="g">${st.done ? '✓' : Math.round(st.l.i / s.steps.length * 100) + '%'}</div></div>
+  <button id="ls">${st.done ? 'Повторити урок' : st.l.only ? 'Продовжити урок (правила з помилками)' : st.l.i ? 'Продовжити урок' : 'Почати урок'}</button>
+  ${!st.done && !st.x && !st.l.only ? `<div class="xbox">${say('Вже добре знаєш ці правила? Пройди <b>експрес-перевірку</b>: по одному питанню на кожне правило. Усе правильно — одразу до практики. Є помилки — повториш тільки ті правила. Спроба лише <b>одна</b>!','think')}<button id="xp" style="background:var(--acc);color:#14213d">⚡ Я це знаю — перевір мене</button></div>` : ''}
+  ${st.x ? `<div style="font-size:14px;color:var(--mute);margin-top:8px">⚡ Експрес-перевірка: ${st.x.c} з ${st.x.n} правильно</div>` : ''}</div>
+  <div class="card"><h2>Крок 2. Практика — обери рівень</h2>${st.done ? '<div style="font-size:15px;color:var(--mute);margin-bottom:6px">Обирай сам: упевнений у собі — починай одразу з Рівня 3.</div>' : '<div class="lock">🔒 Відкриється після уроку або експрес-перевірки.</div>'}${tile('L1')}${tile('L2')}${tile('L3')}
+  ${secPassed(i) && i < SECS.length - 1 ? `<div class="fb ok">Розділ пройдено! ${SECS[i+1].ready ? 'Відкрито наступний розділ.' : 'Наступний розділ готується.'}</div>` : st.done ? `<div class="lock">Щоб відкрити наступний розділ, набери на будь-якому рівні хоча б 60% (Р1 — 4, Р2 — 6, Р3 — 8 балів).</div>` : ''}</div>`;
+  document.getElementById('bk').onclick = () => go('menu');
+  document.getElementById('ls').onclick = () => { if (st.done) st.l = {i:0, res:st.l.res}; go('lesson'); };
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => startQuiz(b.dataset.k));
+  const xp = document.getElementById('xp'); if (xp) xp.onclick = startExpress;
+}
+function startExpress() {
+  const st = sst(S.cur); if (st.x || st.done) return;
+  const qs = shuffle(window.EXPRESS[S.cur]).map(q => ({...q, options: q.options ? shuffle(q.options) : undefined}));
+  S.run = {k:'X', qs, i:0, c:0, res:{}}; go('quiz');
+}
+function endExpress() {
+  const R = S.run, st = sst(S.cur), sec = SECS[S.cur], n = R.qs.length;
+  const bad_ = sec.rules.filter(r => !R.res[r.id]).map(r => r.id);
+  st.x = {c:R.c, n, at:new Date().toLocaleString('uk-UA', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  const res = {}; sec.rules.forEach(r => { if (R.res[r.id]) res[r.id] = 'x'; });
+  if (!bad_.length) { st.l = {i:sec.steps.length - 1, res}; st.done = true; }
+  else { st.l = {i:0, res, only:bad_}; }
+  S.run = null; save(); hdr();
+  if (!bad_.length) { confetti(90, true); tone(true); addStar(3); } else bad();
+  app.innerHTML = `<div class="card" style="text-align:center"><div class="top"><span>Розділ ${S.cur+1} · Експрес-перевірка</span></div>
+  ${!bad_.length ? '<div class="trophy">⚡</div>' : ''}<div class="big">${R.c}<span style="font-size:24px;color:var(--mute)"> / ${n}</span></div>
+  <table class="res" style="text-align:left">${sec.rules.map(r => `<tr><td>${r.name}</td><td>${R.res[r.id] ? '✅' : '❌'}</td></tr>`).join('')}</table>
+  ${!bad_.length ? say('Блискуче! Ти справді знаєш усі правила. Практика відкрита — обирай рівень!','happy') + '<button id="m">До практики →</button>'
+   : say(`Майже! Повтори ${bad_.length === 1 ? 'одне правило' : bad_.length + ' правила'}, де була помилка, — решту я вже зарахував.`,'think') + '<button id="m">Повторити правила →</button>'}</div>`;
+  document.getElementById('m').onclick = () => go(bad_.length ? 'lesson' : 'sec');
+}
+
+// ---------- практика
+function startQuiz(k) {
+  const P = k === 'F' ? window.FINAL : SECS[S.cur].practice[k];
+  const qs = shuffle(P.A.map((q,i) => Math.random() < .5 ? q : P.B[i])).map(q => { const o = {...q};
+    if (q.options) o.options = q.options.every(x => /^[<>=]$/.test(x)) ? q.options : shuffle(q.options);
+    if (q.pairs) o.right = shuffle(q.pairs.map(p => p[1])); return o; });
+  S.run = {k, qs, i:0, c:0}; go('quiz');
+}
+function quizView() {
+  const R = S.run; if (!R) return go('sec');
+  const q = R.qs[R.i], n = R.qs.length;
+  let body = '';
+  if (q.type === 'one' || q.type === 'tf') body = (q.type === 'tf' ? ['Правда','Неправда'] : q.options).map(o => `<button class="opt" data-o="${esc(o)}">${tx(o)}</button>`).join('');
+  else if (q.type === 'multi') body = q.options.map(o => `<label class="chk"><input type="checkbox" value="${esc(o)}"> ${tx(o)}</label>`).join('') + `<button id="ok">Відповісти</button>`;
+  else if (q.type === 'match') body = q.pairs.map((p,j) => `<div class="pair"><b>${tx(p[0])}</b><select id="m${j}"><option value="">— обери —</option>${q.right.map(r => `<option>${esc(r)}</option>`).join('')}</select></div>`).join('') + `<button id="ok">Відповісти</button>`;
+  else body = `<label for="num">Відповідь</label><input id="num" inputmode="decimal" autocomplete="off" placeholder="Лише число"><button id="ok">Відповісти</button>`;
+  app.innerHTML = `<div class="card"><div class="top"><span>${R.k === 'F' ? FLV.name : R.k === 'X' ? 'Розділ ' + (S.cur+1) + ' · ⚡ Експрес-перевірка' : 'Розділ ' + (S.cur+1) + ' · ' + LV[R.k].name}</span><span>${R.i+1} / ${n}</span></div><div class="bar"><i style="width:${R.i/n*100}%"></i></div>
+  <div class="qq">${tx(q.text)}</div><div id="ans">${body}</div><div id="fb"></div></div>`;
+  const finish = ok_ => { const good_ = ok_;
+    if (good_) { R.c++; tone(true); confetti(18); } else bad();
+    if (R.res && q.rule) R.res[q.rule] = good_;
+    const good = good_;
+    app.querySelectorAll('#ans button, #ans input, #ans select').forEach(e => e.disabled = true);
+    const right = q.type === 'match' ? q.pairs.map(p => p[0] + ' — ' + p[1]).join('; ') : Array.isArray(q.answer) ? q.answer.join(', ') : q.answer;
+    document.getElementById('fb').innerHTML = `<div class="fb ${good ? 'ok' : 'no'}">${good ? 'Правильно!' : 'Неправильно. Правильна відповідь: ' + tx(right)}${!good && q.why ? '<br><span style="font-weight:400">' + tx(q.why) + '</span>' : ''}</div><button id="nx">${R.i < n - 1 ? 'Наступне →' : 'Завершити'}</button>`;
+    document.getElementById('nx').onclick = () => { if (R.i < n - 1) { R.i++; save(); quizView(); scrollTo(0,0); } else endQuiz(); };
+    document.getElementById('nx').focus(); save();
+  };
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => { const g = b.dataset.o === q.answer; b.classList.add(g ? 'right' : 'wrong'); if (!g) app.querySelectorAll('.opt').forEach(x => x.dataset.o === q.answer && x.classList.add('right')); finish(g); });
+  const ok = document.getElementById('ok');
+  if (ok) ok.onclick = () => { let g;
+    if (q.type === 'multi') { const sel = [...app.querySelectorAll('.chk input:checked')].map(e => e.value); if (!sel.length) return; g = sel.length === q.answer.length && sel.every(x => q.answer.includes(x)); }
+    else if (q.type === 'match') { const v = q.pairs.map((p,j) => document.getElementById('m'+j).value); if (v.some(x => !x)) return; g = q.pairs.every((p,j) => p[1] === v[j]); }
+    else { const v = document.getElementById('num').value; if (!v.trim()) return; g = norm(v) === norm(q.answer); }
+    finish(g); };
+  const num = document.getElementById('num'); if (num) num.onkeydown = e => { if (e.key === 'Enter') ok.click(); };
+}
+function endQuiz() {
+  if (S.run.k === 'X') return endExpress();
+  const R = S.run, n = R.qs.length, g = grade(R.c, n, lv(R.k).max), st = sst(S.cur), was = secPassed(S.cur);
+  tests(S.cur, R.k).push({c:R.c, n, g, at:new Date().toLocaleString('uk-UA', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});
+  const k = R.k; S.run = null; save(); hdr();
+  const now = secPassed(S.cur);
+  const fail_ = k !== 'F' && g < lv(k).max * PASS;
+  const again = fail_ && tests(S.cur,k).length < MAXTRY;
+  const lower = fail_ ? ['L1','L2'].filter(x => x < k && st.tests[x].length < MAXTRY) : [];
+  const nk = {L1:'L2', L2:'L3'}[k], up = g >= lv(k).max * PASS && nk && !st.tests[nk].length ? nk : null;
+  if (g >= lv(k).max * .75) { confetti(90, true); tone(true); addStar(3); } else if (g >= lv(k).max * PASS) { confetti(40); addStar(1); }
+  app.innerHTML = `<div class="card" style="text-align:center"><div class="top"><span>${k === 'F' ? FLV.name : 'Розділ ' + (S.cur+1) + ' · ' + LV[k].name}</span><span>Спроба ${tests(S.cur,k).length} з ${MAXTRY}</span></div>
+  ${g >= lv(k).max * .75 ? '<div class="trophy">🏆</div>' : ''}<div style="color:var(--mute)">Твоя оцінка</div><div class="big">${g}<span style="font-size:24px;color:var(--mute)"> / ${lv(k).max}</span></div>
+  <div>Правильних: <b>${R.c} з ${n}</b></div>
+  ${k === 'F' ? '' : now && !was ? say('Супер! Розділ пройдено — наступний відкрито!') : !now ? say(lower.length ? 'Не засмучуйся! Можеш пройти цей рівень ще раз або обрати нижчий — вирішуй сам.' : 'Повтори правила в уроці й спробуй ще раз — у тебе вийде!','think') : ''}
+  ${again ? `<button id="again" style="background:var(--acc);color:#14213d">Пройти ${LV[k].name.split(' —')[0]} ще раз</button>` : ''}
+  ${lower.map(x => `<button class="sec" data-lo="${x}">Обрати ${LV[x].name.toLowerCase()}</button>`).join('')}
+  ${up ? say(`А може, спробуєш <b>${LV[up].name}</b>? Там цікавіші завдання і більше балів — до ${LV[up].max}!`,'think') + `<button id="up" style="background:var(--acc);color:#14213d">Спробувати ${LV[up].name.split(' —')[0]}</button>` : ''}
+  <button id="m" class="${up ? 'sec' : ''}">${up ? 'Ні, далі' : 'Назад до розділу'}</button></div>`;
+  document.getElementById('m').onclick = () => go(k === 'F' ? 'menu' : 'sec');
+  if (up) document.getElementById('up').onclick = () => startQuiz(up);
+  const ag = document.getElementById('again'); if (ag) ag.onclick = () => startQuiz(k);
+  app.querySelectorAll('[data-lo]').forEach(b => b.onclick = () => startQuiz(b.dataset.lo));
+}
+
+// ---------- урок
+function lessonView() {
+  const i = S.cur, sec = SECS[i], st = sst(i), L = st.l, STEPS = sec.steps, n = STEPS.length;
+  if (L.only) while (L.i < n - 1 && !(STEPS[L.i].rule && L.only.includes(STEPS[L.i].rule)) && STEPS[L.i].type !== 'done') L.i++;
+  const step = STEPS[Math.min(L.i, n - 1)];
+  const ruleN = step.rule ? sec.rules.findIndex(r => r.id === step.rule) + 1 : 0;
+  const head = `<button class="sec back" id="bk">← До розділу</button><div class="card l5"><div class="top"><span>${esc(sec.title)}${ruleN ? ' · правило ' + ruleN + ' з ' + sec.rules.length : step.warm ? ' · пригадай' : ''}</span><span>${Math.min(L.i,n-1)+1}/${n}</span></div><div class="bar"><i style="width:${L.i/(n-1)*100}%"></i></div>`;
+  const RANK = {ok:0, hint:1, no:2};
+  const mark = (ok, hinted) => { if (!step.rule) return; const v = !ok ? 'no' : hinted ? 'hint' : 'ok'; const cur = L.res[step.rule]; if (cur === undefined || RANK[v] > RANK[cur]) L.res[step.rule] = v; save(); };
+  const next = () => { L.i++; save(); lessonView(); scrollTo(0,0); };
+  const fbBox = `<div id="lfb"></div>`;
+  let tries = 0;
+  const success = msg => { good(); if (tries === 0 && step.rule) addStar(); document.getElementById('lfb').innerHTML = `<div class="fb ok">${msg || 'Правильно! 🎉'}</div>${step.after ? '<div class="steps2">' + step.after + '</div>' : ''}<button id="lnx">Далі →</button>`; document.getElementById('lnx').onclick = next; document.getElementById('lnx').focus(); };
+  const fail = show => { bad(); tries++; document.getElementById('lfb').innerHTML = `<div class="fb no">${tries === 1 ? 'Майже! Підказка: ' : 'Ще раз уважно: '}${step.hint}</div>` + (tries >= 2 ? `<button class="sec" id="show">Показати відповідь</button>` : ''); const b = document.getElementById('show'); if (b) b.onclick = () => { mark(false); show(); success('Розберися з відповіддю і йди далі.'); }; };
+  let body = '';
+  const t = step.type;
+  if (t === 'card') body = step.html() + `<button id="lnx">${L.i === 0 ? 'Почнімо!' : 'Зрозуміло, далі →'}</button>`;
+  else if (t === 'pizza') body = step.html() + `<div class="pic" id="pzw"></div><div class="eq" id="pzv" style="text-align:center"></div><button id="chk">Перевірити</button>` + fbBox;
+  else if (t === 'choice') body = step.html() + step.options.map((o,j) => `<button class="opt" data-j="${j}">${tx(o)}</button>`).join('') + fbBox;
+  else if (t === 'chips') body = step.html() + `<div class="cards">${step.items.map((o,j) => `<button class="fc chip" data-j="${j}" aria-pressed="false">${tx(o)}</button>`).join('')}</div><button id="chk">Перевірити</button>` + fbBox;
+  else if (t === 'order') body = step.html() + `<div class="cards" id="pool">${shuffle(step.items.map((o,j) => [o,j])).map(([o,j]) => `<button class="fc" data-j="${j}">${tx(o)}</button>`).join('')}</div><div class="seq" id="seq"></div><div class="row"><button class="sec" id="clr">Почати знову</button><button id="chk">Перевірити</button></div>` + fbBox;
+  else if (t === 'sort') body = step.html() + `<div class="cards" id="cards">${step.cards.map((c,j) => `<button class="fc" data-j="${j}">${fx(c[0])}</button>`).join('')}</div><div class="bins">${step.bins.map((b,j) => `<div class="bin" data-b="${j}" role="button" tabindex="0"><b>${b}</b><div class="bc" id="bin${j}"></div></div>`).join('')}</div>` + fbBox;
+  else if (t === 'fill') body = step.html() + step.lines.map(ln => `<div class="fl">${ln.map(p => Array.isArray(p) ? `<input class="fi" data-a="${p[0]}" inputmode="decimal" aria-label="пропуск" style="width:${Math.max(64, p[0].length * 16 + 24)}px">` : fx(p)).join('')}</div>`).join('') + `<button id="chk">Перевірити</button>` + fbBox;
+  else if (t === 'cipher') body = step.html() + `<div class="word">${[...step.word].map((c,j) => `<span id="wl${j}">?</span>`).join('')}</div>` + step.items.map((it,j) => `<div class="ci"><div class="qq">${j+1}) ${it.q}</div><div class="co">${shuffle(it.opts.map((o,k) => [o,k])).map(([[v],k]) => `<button class="opt sm" data-i="${j}" data-k="${k}">${tx(v)}</button>`).join('')}</div></div>`).join('') + fbBox;
+  else if (t === 'done') {
+    body = say(`Чудово! Урок «${esc(sec.title)}» пройдено. Ось як ти засвоїв правила:`) + `<table class="res">${sec.rules.map(r => `<tr><td>${r.name}</td><td>${badge(L.res[r.id])}</td></tr>`).join('')}</table>
+    <p style="font-size:15px;color:var(--mute)">✅ — з першої спроби, 💡 — з підказкою, ❌ — подивився відповідь${L.only || Object.values(L.res).includes('x') ? ', ⚡ — знав одразу (експрес-перевірка)' : ''}.</p>${say('Тепер — практика! Обери свій рівень.','happy')}<button id="lnx">До практики →</button>`;
+    st.done = true; delete L.only; save();
+  }
+  app.innerHTML = head + body + '</div>';
+  document.getElementById('bk').onclick = () => go('sec');
+  const lnx = document.getElementById('lnx');
+  if (lnx) lnx.onclick = t === 'done' ? () => go('sec') : next;
+  const chk = document.getElementById('chk');
+
+  if (t === 'pizza') { const on = Array(step.n).fill(0);
+    const draw = () => { document.getElementById('pzw').innerHTML = pizza(step.n, on, {size:200}); document.getElementById('pzv').innerHTML = `Зафарбовано: ${F(on.filter(Boolean).length, step.n)}`; document.querySelectorAll('#pzw path').forEach(p => p.onclick = () => { on[+p.dataset.i] ^= 1; draw(); }); };
+    draw(); chk.onclick = () => { const c = on.filter(Boolean).length; if (c === step.need) { mark(true, tries > 0); success(); } else fail(() => { on.fill(0); for (let k = 0; k < step.need; k++) on[k] = 1; draw(); }); }; }
+  if (t === 'choice') app.querySelectorAll('.opt').forEach(b => b.onclick = () => { const j = +b.dataset.j;
+    if (j === step.answer) { b.classList.add('right'); app.querySelectorAll('.opt').forEach(x => x.disabled = true); mark(true, tries > 0); success(); }
+    else { b.classList.add('wrong'); b.disabled = true; fail(() => app.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.j === step.answer) x.classList.add('right'); })); } });
+  if (t === 'chips') { app.querySelectorAll('.chip').forEach(c => c.onclick = () => { const p = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', p); c.classList.toggle('sel', p); });
+    chk.onclick = () => { const sel = [...app.querySelectorAll('.chip.sel')].map(c => +c.dataset.j).sort(); const ans = step.answer.slice().sort();
+      if (sel.join() === ans.join()) { mark(true, tries > 0); success(); } else fail(() => app.querySelectorAll('.chip').forEach(c => { const on = step.answer.includes(+c.dataset.j); c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on); })); }; }
+  if (t === 'order') { const seq = [];
+    const drawSeq = () => document.getElementById('seq').innerHTML = seq.length ? seq.map((j,k) => `<span class="sq"><em>${k+1}</em>${tx(step.items[j])}</span>`).join('') : '<span class="ph">Натискай картки по черзі…</span>';
+    drawSeq();
+    app.querySelectorAll('#pool .fc').forEach(c => c.onclick = () => { seq.push(+c.dataset.j); c.disabled = true; drawSeq(); });
+    document.getElementById('clr').onclick = () => { seq.length = 0; app.querySelectorAll('#pool .fc').forEach(c => c.disabled = false); drawSeq(); };
+    chk.onclick = () => { if (seq.length < step.items.length) return; if (seq.every((j,k) => j === k)) { mark(true, tries > 0); success(); }
+      else { fail(() => { seq.length = 0; step.items.forEach((_,k) => seq.push(k)); app.querySelectorAll('#pool .fc').forEach(c => c.disabled = true); drawSeq(); }); seq.length = 0; app.querySelectorAll('#pool .fc').forEach(c => c.disabled = false); drawSeq(); } }; }
+  if (t === 'sort') { let sel = null; const placed = {};
+    const put = b => { if (sel === null) return; placed[sel] = +b.dataset.b; const el = app.querySelector(`.fc[data-j="${sel}"]`); el.classList.remove('sel'); document.getElementById('bin' + b.dataset.b).appendChild(el); sel = null;
+      if (Object.keys(placed).length === step.cards.length) { const wrong = step.cards.map((c,j) => placed[j] !== c[1] ? j : -1).filter(j => j >= 0);
+        if (!wrong.length) { mark(true, tries > 0); success(); }
+        else { wrong.forEach(j => { delete placed[j]; const e = app.querySelector(`.fc[data-j="${j}"]`); e.classList.add('wrongc'); document.getElementById('cards').appendChild(e); setTimeout(() => e.classList.remove('wrongc'), 900); });
+          fail(() => step.cards.forEach((c,j) => { placed[j] = c[1]; document.getElementById('bin' + c[1]).appendChild(app.querySelector(`.fc[data-j="${j}"]`)); })); } } };
+    app.querySelectorAll('.fc').forEach(c => c.onclick = e => { e.stopPropagation(); const inBin = c.closest('.bin'); if (sel !== null && sel !== +c.dataset.j && inBin) return put(inBin); app.querySelectorAll('.fc').forEach(x => x.classList.remove('sel')); sel = +c.dataset.j; c.classList.add('sel'); });
+    app.querySelectorAll('.bin').forEach(b => { b.onclick = () => put(b); b.onkeydown = e => { if (e.key === 'Enter') put(b); }; }); }
+  if (t === 'fill') chk.onclick = () => { const ins = [...app.querySelectorAll('.fi')]; let all = true;
+    ins.forEach(x => { const g = norm(x.value) === norm(x.dataset.a); x.classList.toggle('good', g); x.classList.toggle('badi', !g); if (!g) all = false; });
+    if (all) { mark(true, tries > 0); success(); } else fail(() => ins.forEach(x => { x.value = x.dataset.a; x.classList.add('good'); x.classList.remove('badi'); })); };
+  if (t === 'cipher') { let got = 0;
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => { const j = +b.dataset.i, k = +b.dataset.k;
+      if (k === 0) { app.querySelectorAll(`.opt[data-i="${j}"]`).forEach(x => x.disabled = true); b.classList.add('right'); const w = document.getElementById('wl' + j); w.textContent = step.word[j]; w.classList.add('on'); tone(true); got++;
+        if (got === step.items.length) success(`Слово розшифровано: <b>${step.word}</b>! 🏆`); }
+      else { b.classList.add('wrong'); b.disabled = true; bad(b); } }); }
+}
+
+// ---------- підсумок
+function code() {
+  const s = JSON.stringify([S.name, S.cls, S.final, S.stars, SECS.map((_,i) => [sst(i).done, sst(i).l.res, sst(i).tests, sst(i).x || 0])]);
+  let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36).toUpperCase().padStart(7,'0').slice(-6);
+}
+function resultView() {
+  const rows = SECS.map((s,i) => { if (!s.ready || !open_(i)) return ''; const st = sst(i);
+    const sg = secGrade(i);
+    return `<tr class="sh"><td><b>${i+1}. ${s.title}</b></td><td class="sg">${sg ? `<b>${sg.b}/${LV[sg.k].max}</b><small>${LV[sg.k].name.split(' —')[0]}</small>` : '<small>не пройдено</small>'}</td></tr>
+    ${st.x ? `<tr><td class="ind">⚡ Експрес-перевірка</td><td>${st.x.c} / ${st.x.n}</td></tr>` : ''}
+    ${s.rules.map(r => `<tr><td class="ind">${r.name}</td><td>${badge(st.l.res[r.id])}</td></tr>`).join('')}
+    ${Object.keys(LV).map(k => { const t = st.tests[k], b = best(i,k); return t.length ? `<tr><td class="ind">${LV[k].name} <small>(спроб: ${t.length})</small></td><td>${b} / ${LV[k].max}</td></tr>` : ''; }).join('')}`; }).join('');
+  app.innerHTML = `<div class="card"><h2>Мій підсумок</h2>
+  <div style="font-size:20px;font-weight:700">${esc(S.name)}</div><div style="color:var(--mute)">${esc(S.cls)} · ${new Date().toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+  <div class="starbig">⭐ ${S.stars || 0} зірок</div><table class="res" style="margin-top:12px">${rows}${S.final.length ? `<tr class="sh"><td colspan="2"><b>Підсумковий тест теми</b></td></tr><tr><td class="ind">Найкраща оцінка <small>(спроб: ${S.final.length})</small></td><td>${Math.max(...S.final.map(r => r.g))} / 12</td></tr>` : ''}</table>
+  <p style="font-size:14px;color:var(--mute)">Праворуч від назви розділу — загальна оцінка: найвищий пройдений рівень (від 60%) і найкращий бал на ньому.<br>✅ — правило засвоєно з першої спроби, 💡 — з підказкою, ❌ — подивився відповідь, ⚡ — знав одразу (експрес-перевірка).</p>
+  <div style="margin-top:8px;color:var(--mute);font-size:14px;text-align:center">Код перевірки</div><div class="code">${code()}</div>
+  <p style="font-size:15px">📸 Зроби скриншот цього екрана і додай до виконаного ДЗ разом із фото розв’язань із зошита.</p>
+  <button id="m" class="sec">До розділів</button></div>`;
+  document.getElementById('m').onclick = () => go('menu');
+}
+window.__t = {get S(){return S}, SECS};
+render();
+}
+
+</script>
+</script>
+</body>
+</html>
