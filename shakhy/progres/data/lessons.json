@@ -1,1 +1,178 @@
-[{"week": 1, "day": "Варіанти постановки мату", "block": "Ендшпіль", "lesson": "Мат двома турами", "url": "https://www.chess.com/endgames/checkmates", "n": 1}, {"week": 1, "day": "Варіанти постановки мату", "block": "Ендшпіль", "lesson": "Мат ферзем", "url": "https://www.chess.com/endgames/checkmates", "n": 2}, {"week": 1, "day": "Варіанти постановки мату", "block": "Ендшпіль", "lesson": "Мат турою", "url": "https://www.chess.com/endgames/checkmates", "n": 3}, {"week": 1, "day": "Варіанти постановки мату", "block": "Ендшпіль", "lesson": "Мат двома слонами", "url": "https://www.chess.com/endgames/checkmates", "n": 4}, {"week": 1, "day": "Варіанти постановки мату", "block": "Ендшпіль", "lesson": "Мат слоном та конем", "url": "https://www.chess.com/endgames/checkmates", "n": 5}, {"week": 1, "day": "Варіанти постановки мату", "block": "Ендшпіль", "lesson": "Ферзь проти тури", "url": "https://www.chess.com/endgames/checkmates", "n": 6}, {"week": 2, "day": "Пішак", "block": "Ендшпіль", "lesson": "Виграш королем і пішаком", "url": "https://www.chess.com/endgames/pawn", "n": 7}, {"week": 2, "day": "Пішак", "block": "Ендшпіль", "lesson": "Нічия королем і пішаком", "url": "https://www.chess.com/endgames/pawn", "n": 8}, {"week": 2, "day": "Пішак", "block": "Ендшпіль", "lesson": "Перемоги середньої складності", "url": "https://www.chess.com/endgames/pawn", "n": 9}, {"week": 2, "day": "Пішак", "block": "Ендшпіль", "lesson": "Нічиї середньої складності", "url": "https://www.chess.com/endgames/pawn", "n": 10}, {"week": 2, "day": "Пішак", "block": "Ендшпіль", "lesson": "Перемоги високої складності", "url": "https://www.chess.com/endgames/pawn", "n": 11}, {"week": 2, "day": "Пішак", "block": "Ендшпіль", "lesson": "Нічиї високої складності", "url": "https://www.chess.com/endgames/pawn", "n": 12}, {"week": 3, "day": "Легка фігура", "block": "Ендшпіль", "lesson": "Слон", "url": "https://www.chess.com/endgames/minor-piece", "n": 13}, {"week": 3, "day": "Легка фігура", "block": "Ендшпіль", "lesson": "Кінь", "url": "https://www.chess.com/endgames/minor-piece", "n": 14}, {"week": 3, "day": "Легка фігура", "block": "Ендшпіль", "lesson": "Кінь проти слона", "url": "https://www.chess.com/endgames/minor-piece", "n": 15}, {"week": 3, "day": "Легка фігура", "block": "Ендшпіль", "lesson": "Кінь проти пішаків", "url": "https://www.chess.com/endgames/minor-piece", "n": 16}, {"week": 3, "day": "Легка фігура", "block": "Ендшпіль", "lesson": "Слон проти пішаків", "url": "https://www.chess.com/endgames/minor-piece", "n": 17}, {"week": 3, "day": "Тура", "block": "Ендшпіль", "lesson": "Виграш турових ендшпілів", "url": "https://www.chess.com/endgames/rook", "n": 18}, {"week": 3, "day": "Тура", "block": "Ендшпіль", "lesson": "Зведення у нічию турових ендшпілів", "url": "https://www.chess.com/endgames/rook", "n": 19}, {"week": 3, "day": "Тура", "block": "Ендшпіль", "lesson": "Тура проти пішаків", "url": "https://www.chess.com/endgames/rook", "n": 20}, {"week": 4, "day": "Ферзь", "block": "Ендшпіль", "lesson": "Прості ферзеві ендшпілі", "url": "https://www.chess.com/endgames/queen", "n": 21}, {"week": 4, "day": "Ферзь", "block": "Ендшпіль", "lesson": "Оборона у ферзевих ендшпілях", "url": "https://www.chess.com/endgames/queen", "n": 22}, {"week": 4, "day": "Ферзь", "block": "Ендшпіль", "lesson": "Складні ферзеві ендшпілі", "url": "https://www.chess.com/endgames/queen", "n": 23}, {"week": 4, "day": "Ферзь", "block": "Ендшпіль", "lesson": "Ферзь проти пішаків", "url": "https://www.chess.com/endgames/queen", "n": 24}, {"week": 4, "day": "Диспропорції", "block": "Ендшпіль", "lesson": "Тура проти легкої фігури", "url": "https://www.chess.com/endgames/imbalances", "n": 25}, {"week": 4, "day": "Диспропорції", "block": "Ендшпіль", "lesson": "Тура проти двох легких фігур", "url": "https://www.chess.com/endgames/imbalances", "n": 26}, {"week": 4, "day": "Диспропорції", "block": "Ендшпіль", "lesson": "Ферзь проти двох тур", "url": "https://www.chess.com/endgames/imbalances", "n": 27}, {"week": 4, "day": "Диспропорції", "block": "Ендшпіль", "lesson": "Прості диспропорції", "url": "https://www.chess.com/endgames/imbalances", "n": 28}, {"week": 4, "day": "Диспропорції", "block": "Ендшпіль", "lesson": "Складні диспропорції", "url": "https://www.chess.com/endgames/imbalances", "n": 29}]
+[
+ {
+  "week": 1,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат двома турами",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 1
+ },
+ {
+  "week": 1,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат ферзем",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 2
+ },
+ {
+  "week": 1,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат турою",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 3
+ },
+ {
+  "week": 1,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат двома слонами",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 4
+ },
+ {
+  "week": 1,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат слоном та конем",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 5
+ },
+ {
+  "week": 1,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Ферзь проти тури",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 6
+ },
+ {
+  "week": 2,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат двома турами",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 7
+ },
+ {
+  "week": 2,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат ферзем",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 8
+ },
+ {
+  "week": 2,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат турою",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 9
+ },
+ {
+  "week": 2,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат двома слонами",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 10
+ },
+ {
+  "week": 2,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Мат слоном та конем",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 11
+ },
+ {
+  "week": 2,
+  "day": "Варіанти постановки мату",
+  "block": "Ендшпіль",
+  "lesson": "Ферзь проти тури",
+  "url": "https://www.chess.com/endgames/checkmates",
+  "n": 12
+ },
+ {
+  "week": 3,
+  "day": "Пішак",
+  "block": "Ендшпіль",
+  "lesson": "Виграш королем і пішаком",
+  "url": "https://www.chess.com/endgames/pawn",
+  "n": 13
+ },
+ {
+  "week": 3,
+  "day": "Пішак",
+  "block": "Ендшпіль",
+  "lesson": "Нічия королем і пішаком",
+  "url": "https://www.chess.com/endgames/pawn",
+  "n": 14
+ },
+ {
+  "week": 3,
+  "day": "Пішак",
+  "block": "Ендшпіль",
+  "lesson": "Перемоги середньої складності",
+  "url": "https://www.chess.com/endgames/pawn",
+  "n": 15
+ },
+ {
+  "week": 3,
+  "day": "Пішак",
+  "block": "Ендшпіль",
+  "lesson": "Нічиї середньої складності",
+  "url": "https://www.chess.com/endgames/pawn",
+  "n": 16
+ },
+ {
+  "week": 3,
+  "day": "Пішак",
+  "block": "Ендшпіль",
+  "lesson": "Перемоги високої складності",
+  "url": "https://www.chess.com/endgames/pawn",
+  "n": 17
+ },
+ {
+  "week": 3,
+  "day": "Пішак",
+  "block": "Ендшпіль",
+  "lesson": "Нічиї високої складності",
+  "url": "https://www.chess.com/endgames/pawn",
+  "n": 18
+ },
+ {
+  "week": 4,
+  "day": "Тура",
+  "block": "Ендшпіль",
+  "lesson": "Виграш турових ендшпілів",
+  "url": "https://www.chess.com/endgames/rook",
+  "n": 19
+ },
+ {
+  "week": 4,
+  "day": "Тура",
+  "block": "Ендшпіль",
+  "lesson": "Зведення у нічию турових ендшпілів",
+  "url": "https://www.chess.com/endgames/rook",
+  "n": 20
+ },
+ {
+  "week": 4,
+  "day": "Тура",
+  "block": "Ендшпіль",
+  "lesson": "Тура проти пішаків",
+  "url": "https://www.chess.com/endgames/rook",
+  "n": 21
+ },
+ {
+  "week": 4,
+  "day": "Ферзь",
+  "block": "Ендшпіль",
+  "lesson": "Прості ферзеві ендшпілі",
+  "url": "https://www.chess.com/endgames/queen",
+  "n": 22
+ }
+]
