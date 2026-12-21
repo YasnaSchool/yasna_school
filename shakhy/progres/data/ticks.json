@@ -25,7 +25,7 @@
   "week": 1,
   "student": "GOLDA3000",
   "block": "games",
-  "done": false
+  "done": true
  },
  {
   "id": "w1_Bloxxer15_puzzles",
@@ -53,7 +53,7 @@
   "week": 1,
   "student": "Bloxxer15",
   "block": "games",
-  "done": false
+  "done": true
  },
  {
   "id": "w1_FUDFA_puzzles",
@@ -81,7 +81,7 @@
   "week": 1,
   "student": "FUDFA",
   "block": "games",
-  "done": false
+  "done": true
  },
  {
   "id": "w1_RaabbitLover_puzzles",
