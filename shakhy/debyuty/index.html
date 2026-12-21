@@ -2106,7 +2106,7 @@ function setup(){const NICKS=['GOLDA3000','Bloxxer15','FUDFA','RaabbitLover','Ch
  '<div class="sec"><h3>Вже займався на іншому пристрої?</h3><p class="mut">Встав останній код зі звіту — прогрес відновиться.</p><textarea id="rc" placeholder="DBT1…"></textarea><p><button id="rb">Відновити прогрес</button></p></div><p class="note"><a href="#trener">Я тренер — перейти до сторінки тренера</a></p></div>';
  $('#nm').onchange=()=>$('#ow').classList.toggle('hide',$('#nm').value!=='*');
  $('#sf').onsubmit=e=>{e.preventDefault();const v=$('#nm').value;const nm=v==='*'?$('#nm2').value.trim():v;if(!nm)return toast('Обери свій нік зі списку');if(nm!==S.name){if(S.name)save('debyuty.p.'+S.name,S);const all=S.all;S=Object.assign({name:'',cls:'',prog:{},days:[],badges:[],all:false},load('debyuty.p.'+nm)||{});S.all=all}S.name=nm;S.cls='';store();go({view:'home'})};
- $('#rb').onclick=()=>{const r=parseCodes($('#rc').value)[0];if(!r)return toast('Код не знайдено. Скопіюй повідомлення звіту повністю.');restore(r);toast('Прогрес відновлено');go({view:'home'})}}
+ $('#rb').onclick=()=>{const r=parseCodes($('#rc').value)[0];if(!r)return toast('Код не знайдено. Скопіюй повідомлення звіту повністю.');restore(r);for(const [id,a] of Object.entries(r.p)){if(L[id]&&a[0]>0)window.ysReport?.({subject:'chess',nick:S.name,grade:'',trainer:'Дебюти',section:L[id].title+' · перенесено зі старої версії',score:a[0],max:3})}toast('Прогрес відновлено');go({view:'home'})}}
 
 function modStars(m){return m.lessons.reduce((a,l)=>a+st(l),0)}
 function home(){
