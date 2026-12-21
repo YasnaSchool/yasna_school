@@ -177,7 +177,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg)}
             <th class="num" data-field="games_105">З них 10+5</th>
             <th class="num" data-field="games_fast">Бліц і куля</th>
             <th class="num" data-field="abandoned">Кинуті</th>
-            <th class="num" data-field="debuty_stars">«Дебюти», зірок з 54</th>
+            <th class="num" data-field="debuty_stars">«Дебюти», зірок з 69</th>
             <th data-field="polgar_best">Тест Полгар</th>
           </tr></thead>
           <tbody data-draw="grouprows"></tbody>
@@ -190,7 +190,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg)}
   <section id="method" class="ys-panel ys-method" hidden>
     <div class="ys-grid">
       <div class="ys-card ys-block" data-b="Ендшпіль"><h4>Ендшпіль</h4><p>Розділ «Ендшпілі» в «Тренуватися»: 29 тем у 6 розділах, усі по черзі, по розділу-два на тиждень. У кожній темі 5 позицій у Тренуванні, потім Виклик на час.</p><p class="ys-muted">Контроль: найкращий час кожного учня з таблиці лідерів «Друзі» (90 днів) і ваші відмітки.</p></div>
-      <div class="ys-card ys-block" data-b="Дебюти"><h4>Дебюти</h4><p>Програма «Дебюти» (18 уроків, 54 зірки) і уроки принципів на chess.com.</p><p class="ys-muted">Контроль: суботні турніри 10+5 і зіграні партії 10+0 і 10+5 з людьми.</p></div>
+      <div class="ys-card ys-block" data-b="Дебюти"><h4>Дебюти</h4><p>Програма «Дебюти» (23 уроки, 69 зірок) і уроки принципів на chess.com.</p><p class="ys-muted">Контроль: суботні турніри 10+5 і зіграні партії 10+0 і 10+5 з людьми.</p></div>
       <div class="ys-card ys-block" data-b="Головоломки"><h4>Головоломки</h4><p>Щодня «Щоденна головоломка», потім «Вирішуйте головоломки» 15–20 хвилин: усі теми, 0–3000, складність «Випадковий». Теми не ділимо.</p><p class="ys-muted">Контроль: рейтинг у «Вирішуйте головоломки» — головний показник; також кількість розв'язаних. Знімаю щопонеділка.</p></div>
       <div class="ys-card ys-block"><h4>Тест Полгар</h4><p>Незалежна перевірка: задачі з книжки Ласло Полгар на час, без підказок.</p><p class="ys-muted">Вхідний тест на початку і підсумковий в кінці етапу.</p></div>
     </div>
@@ -492,8 +492,8 @@ dash.calc('latest', {
       const stars = mine.reduce((s,x) => s + x.stars, 0), mist = mine.reduce((s,x) => s + (x.mistakes||0), 0);
       const p = el('p'); const sv = el('b', null, String(stars)); sv.setAttribute('data-source','latest'); sv.setAttribute('data-field','debuty_stars'); sv.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
       const mv = el('b', null, String(mist)); mv.setAttribute('data-source','latest'); mv.setAttribute('data-field','debuty_mistakes'); mv.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
-      p.append(document.createTextNode('Зірок: '), sv, document.createTextNode(' з 54 · помилок: '), mv);
-      const bar = el('div','ys-bar'); const fill = el('span'); fill.style.width = (100*stars/54) + '%'; bar.append(fill);
+      p.append(document.createTextNode('Зірок: '), sv, document.createTextNode(' з 69 · помилок: '), mv);
+      const bar = el('div','ys-bar'); const fill = el('span'); fill.style.width = (100*stars/69) + '%'; bar.append(fill);
       box.append(p, bar, el('p','ys-muted', `Звіт від ${Y.fmtDate(mine[0].report_date)}.`));
       const top = mine.filter(x => x.mistakes > 0).sort((a,b) => b.mistakes - a.mistakes).slice(0,3);
       if (top.length) { box.append(el('p', null, 'Повторити першими:')); const ul = el('ul'); top.forEach(x => ul.append(el('li', null, `${x.lesson} — ${x.mistakes} помилок`))); box.append(ul); }
