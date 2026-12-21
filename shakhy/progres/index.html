@@ -110,7 +110,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg)}
     <div id="week-card" class="ys-card" data-source="weeks lessons" data-draw="weekcard">—</div>
     <div id="week-ticks" class="ys-card">
       <h3>Виконання завдань тижня</h3>
-      <p class="ys-muted">Відмітки ставить Claude щопонеділка за даними chess.com: головоломки, ендшпілі (таблиця «Друзі»), партії 10+0 і 10+5, коди звітів «Дебютів». Тренер може виправити будь-яку клітинку натисканням.</p>
+      <p class="ys-muted">Відмітки ставить Claude щопонеділка за даними chess.com: головоломки, ендшпілі (таблиця «Друзі»), партії 10+0 і 10+5, «Дебюти» і Тест Полгар із сайту школи. Тренер може виправити будь-яку клітинку натисканням.</p>
       <p class="ys-muted" data-source="ticks" data-draw="tickcount">—</p>
       <div class="ys-scroll"><table class="ys-table" data-source="ticks" data-draw="ticks"></table></div>
       <p class="ys-muted bad" id="unsaved" hidden>Відмітка не збереглася. Ставити відмітки може лише редактор сторінки.</p>
@@ -487,7 +487,7 @@ dash.calc('latest', {
     box.replaceChildren();
     if (D.status !== 'ok') { box.textContent = D.status === 'error' ? 'Звіти не завантажилися.' : '—'; return; }
     const mine = D.data.filter(x => x.student === Y.student && x.stars != null);
-    if (!mine.length) { box.append(el('p', null, 'Звіту з «Дебютів» ще немає.'), el('p', 'ys-muted', 'Попросіть учня надіслати код звіту, і я додам його сюди.')); }
+    if (!mine.length) { box.append(el('p', null, 'Звіту з «Дебютів» ще немає.'), el('p', 'ys-muted', 'Результати з'являться автоматично, щойно учень пройде уроки на сайті школи (код TURA-48).')); }
     else {
       const stars = mine.reduce((s,x) => s + x.stars, 0), mist = mine.reduce((s,x) => s + (x.mistakes||0), 0);
       const p = el('p'); const sv = el('b', null, String(stars)); sv.setAttribute('data-source','latest'); sv.setAttribute('data-field','debuty_stars'); sv.setAttribute('data-where','student=' + encodeURIComponent(Y.student));
