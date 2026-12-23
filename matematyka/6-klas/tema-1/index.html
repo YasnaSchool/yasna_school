@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script src="../../../report.js"></script>
+<script src="../../../sync.js"></script>
 <script src="../../../gate.js" data-scope="6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Математика 6 клас — Тема 1</title>
@@ -847,7 +848,7 @@ const fresh = () => ({name:'', cls:'', view:'start', cur:0, sec:{}, run:null, fi
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e) { S = fresh(); }
 const hot = window.claude?.hot;
 if (hot?.data && hot.data.view) S = hot.data;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} hot?.snapshot?.(() => S); };
+const save = () => { window.ysSync?.touch(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} hot?.snapshot?.(() => S); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fr = (a,b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
 const fx = s => String(s)
@@ -859,6 +860,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const norm = s => String(s).toLowerCase().replace(/\s+/g,'').replace(/\./g,',').replace(/[°]/g,'');
 const grade = (c, n, max) => c ? Math.max(1, Math.round(c * max / n)) : 0;
 const SECS = window.SECTIONS;
+window.ysSync?.attach({key:KEY, grade:'6', max:MAXTRY, get:() => S, set:v => { S = v; }, fresh, render:() => render()});
 const sst = i => (S.sec[i] = S.sec[i] || {l:{i:0, res:{}}, done:false, tests:{L1:[],L2:[],L3:[]}});
 const tests = (i,k) => k === 'F' ? S.final : sst(i).tests[k];
 const best = (i,k) => { const t = tests(i,k); return t.length ? Math.max(...t.map(r => r.g)) : null; };
@@ -891,13 +893,14 @@ function hdr() {
 }
 function go(v) { S.view = v; save(); render(); scrollTo(0,0); }
 function render() {
-  if (!S.name || S.view === 'start') return startView();
+  if (window.ysSync?.gate() || !S.name || S.view === 'start') return startView();
   ({menu:menuView, sec:secView, lesson:lessonView, quiz:quizView, result:resultView}[S.view] || menuView)();
   hdr();
 }
 
 function startView() {
   hdr();
+  if (window.ysSync?.start(app)) return;
   app.innerHTML = `<div class="card">${say('Привіт! Я Дробик. Разом повторимо все важливе з 5 класу — крок за кроком.')}
   <ol><li>Тема складається з <b>6 розділів</b>. Проходь їх <b>по черзі</b>.</li>
   <li>У кожному розділі: <b>пригадай</b> → <b>нові правила</b> з картинками й завданнями → <b>практика</b> на обраному рівні.</li>
@@ -916,7 +919,7 @@ function menuView() {
     return `<button class="secrow ${p ? 'pass' : ''}" data-i="${i}" ${o ? '' : 'disabled'}><span class="num">${p ? '✓' : o ? i + 1 : '🔒'}</span><span><b>${s.title}</b><small>${sub}</small></span></button>`; }).join('')}</div>
   <div class="card"><h2>Підсумковий тест теми</h2>${(() => { const allp = SECS.every((_,i) => secPassed(i)), b = S.final.length ? Math.max(...S.final.map(r => r.g)) : null;
     return `<div class="tile"><div><b>12 питань з усіх розділів</b><small>${allp ? 'Відкрито' : '🔒 Відкриється, коли пройдеш усі 6 розділів'} · спроб ${S.final.length} з ${MAXTRY}</small></div><div class="g">${b === null ? '—' : b + '<span style="font-size:16px;color:var(--mute)">/12</span>'}</div></div><button id="fin" ${allp && S.final.length < MAXTRY ? '' : 'disabled'}>${S.final.length ? 'Пройти ще раз' : 'Почати'}</button>`; })()}</div>
-  <button id="sum" style="background:var(--acc);color:#14213d">Мій підсумок для ДЗ</button><button class="sec" id="chg">Змінити ім’я</button>`;
+  <button id="sum" style="background:var(--acc);color:#14213d">Мій підсумок для ДЗ</button><button class="sec" id="chg">${window.ysSync?.on() ? 'Мій вхід' : 'Змінити ім’я'}</button>`;
   document.getElementById('fin').onclick = () => startQuiz('F');
   app.querySelectorAll('.secrow').forEach(b => b.onclick = () => { S.cur = +b.dataset.i; go('sec'); });
   document.getElementById('sum').onclick = () => go('result');
