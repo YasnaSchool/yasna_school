@@ -177,10 +177,34 @@ label{display:block;font-weight:500;margin:10px 0 4px}
 .uld{display:flex;flex-direction:column;gap:2px;margin:8px 0}.uld span{display:flex;align-items:center;gap:10px}.uld b{background:#e7f1ff;border:2px solid #1f6fd1;border-radius:10px;padding:4px 12px;min-width:64px;text-align:center}.uld i{font-style:normal;color:#e8590c;font-weight:700;font-size:14px}
 .fg{margin:0;text-align:center}
 
+/* v2: зручність — компактна шапка, «де я», нижня панель дій */
+body.inner header{position:sticky;top:0;z-index:30;padding:6px 12px 8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+body.inner header h1,body.inner #who{display:none}
+body.inner .steps{margin-top:6px}body.inner .steps span{height:4px}
+body.inner main{padding-top:10px}
+#where:empty{display:none}
+#where{margin-top:6px;font-size:14px}
+.wh{display:flex;align-items:center;gap:8px}.wh .wt{flex:1;min-width:0;font-weight:500;line-height:1.25}.wh .wt small{display:block;opacity:.8;font-weight:400;font-size:12px}
+.wb{width:auto;min-height:36px;padding:2px 12px;margin:0;background:rgba(255,255,255,.18);font-size:15px;flex:none}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dots i{flex:1;min-width:14px;height:20px;border-radius:6px;background:rgba(255,255,255,.18);font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;color:#fff}
+.dots i.on{background:var(--acc);color:#14213d}.dots i.ok{background:#2fb36a}.dots i.no{background:#e05555}.dots i.ps{background:rgba(255,255,255,.55);color:#14213d}
+.dock{position:sticky;bottom:0;z-index:5;background:var(--card);margin:12px -16px -16px;padding:2px 16px 12px;border-radius:0 0 14px 14px;box-shadow:0 -8px 12px -10px rgba(0,0,0,.35)}
+.dock:not(:has(*)){display:none}
+.dock #lfb,.dock #fb{max-height:46vh;overflow:auto}
+.dock .fb{margin-top:10px}.dock button{margin-top:10px}
+.dock .row button{flex:1;margin-top:10px}
+.ci[hidden]{display:none}
+.cip{text-align:center;color:var(--mute);font-size:14px}
+.sr{display:flex;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line)}
+.sr .st{flex:1;min-width:0;font-size:15px;line-height:1.25}.sr .bd{font-size:13px;color:var(--mute);margin-top:2px}
+.sr .sg{text-align:right;white-space:nowrap;font-weight:800;font-size:18px}.sr .sg small{display:block;color:var(--mute);font-size:11px;font-weight:400}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.rhead .code{font-size:18px;padding:4px 10px}
 </style>
 </head>
 <body>
-<header><div class="in"><div class="hrow"><span style="font-size:14px;opacity:.8">Математика · 5 клас</span><span><b id="stars" class="stars">⭐ 0</b><button id="mute" class="mute" aria-label="Звук">🔊</button></span></div><h1>Тема 1. Повторюємо математику початкової школи</h1><p id="who">Розділи по черзі: пригадай → нові правила → практика</p><div class="steps" id="steps"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></header>
+<header><div class="in"><div class="hrow"><span style="font-size:14px;opacity:.8">Математика · 5 клас</span><span><b id="stars" class="stars">⭐ 0</b><button id="mute" class="mute" aria-label="Звук">🔊</button></span></div><h1>Тема 1. Повторюємо математику початкової школи</h1><p id="who">Розділи по черзі: пригадай → нові правила → практика</p><div class="steps" id="steps"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div id="where"></div></div></header>
 <main id="app"><div class="card">Завантаження…</div></main>
 <script>
 {
@@ -750,7 +774,19 @@ function hdr() {
   document.getElementById('who').textContent = S.name ? `${S.name}${S.cls ? ', ' + S.cls : ''}` : SECS.length + ' розділів · кожен: пригадай → нові правила → практика';
 }
 function go(v) { S.view = v; save(); render(); scrollTo(0,0); }
+function inner(on) { document.body.classList.toggle('inner', !!on); }
+function whereSet(h) { const w = document.getElementById('where'); if (w) w.innerHTML = h || ''; }
+function splitCard(html) {
+  const d = document.createElement('div'); d.innerHTML = html;
+  const kids = [...d.childNodes].filter(e => e.nodeType === 1 || e.textContent.trim());
+  const ri = kids.findIndex(e => e.nodeType === 1 && e.classList.contains('rule'));
+  if (ri < 2) return [html];
+  const o = e => e.nodeType === 1 ? e.outerHTML : e.textContent;
+  const h3 = kids[0].nodeType === 1 && kids[0].tagName === 'H3' ? kids[0].outerHTML : '';
+  return [kids.slice(0, ri).map(o).join(''), h3 + kids.slice(ri).map(o).join('')];
+}
 function render() {
+  inner(S.name && !['start','menu'].includes(S.view)); whereSet('');
   if (!S.name || S.view === 'start') return startView();
   ({menu:menuView, sec:secView, lesson:lessonView, quiz:quizView, result:resultView}[S.view] || menuView)();
   hdr();
@@ -840,11 +876,17 @@ function quizView() {
   else if (q.type === 'multi') body = q.options.map(o => `<label class="chk"><input type="checkbox" value="${esc(o)}"> ${tx(o)}</label>`).join('') + `<button id="ok">Відповісти</button>`;
   else if (q.type === 'match') body = q.pairs.map((p,j) => `<div class="pair"><b>${tx(p[0])}</b><select id="m${j}"><option value="">— обери —</option>${q.right.map(r => `<option>${esc(r)}</option>`).join('')}</select></div>`).join('') + `<button id="ok">Відповісти</button>`;
   else body = `<label for="num">Відповідь</label><input id="num" inputmode="decimal" autocomplete="off" placeholder="Лише число"><button id="ok">Відповісти</button>`;
-  app.innerHTML = `<div class="card"><div class="top"><span>${R.k === 'F' ? FLV.name : R.k === 'X' ? 'Розділ ' + (S.cur+1) + ' · ⚡ Експрес-перевірка' : 'Розділ ' + (S.cur+1) + ' · ' + LV[R.k].name}</span><span>${R.i+1} / ${n}</span></div><div class="bar"><i style="width:${R.i/n*100}%"></i></div>
-  <div class="qq">${tx(q.text)}</div><div id="ans">${body}</div><div id="fb"></div></div>`;
+  const okb = /<button id="ok">[^<]*<\/button>$/.exec(body); if (okb) body = body.slice(0, okb.index);
+  inner(true); R.a = R.a || [];
+  whereSet(`<div class="wh"><div class="wt">${R.k === 'F' ? FLV.name : R.k === 'X' ? 'Розділ ' + (S.cur+1) + ' · ⚡ Експрес-перевірка' : 'Розділ ' + (S.cur+1) + ' · ' + LV[R.k].name}<small>Завдання ${R.i+1} з ${n}</small></div></div>
+  <div class="dots">${R.qs.map((_,j) => `<i class="${j === R.i ? 'on' : R.a[j] === true ? 'ok' : R.a[j] === false ? 'no' : j < R.i ? 'ps' : ''}">${j === R.i ? j+1 : R.a[j] === true ? '✓' : R.a[j] === false ? '✗' : j+1}</i>`).join('')}</div>`);
+  app.innerHTML = `<div class="card">
+  <div class="qq">${tx(q.text)}</div><div id="ans">${body}</div><div class="dock"><div id="fb"></div>${okb ? okb[0] : ''}</div></div>`;
   const finish = ok_ => { const good_ = ok_;
     if (good_) { R.c++; tone(true); confetti(18); } else bad();
     if (R.res && q.rule) R.res[q.rule] = good_;
+    R.a = R.a || []; R.a[R.i] = good_; const dt = document.querySelectorAll('#where .dots i')[R.i]; if (dt) { dt.className = good_ ? 'ok' : 'no'; dt.textContent = good_ ? '✓' : '✗'; }
+    document.getElementById('ok')?.remove();
     const good = good_;
     app.querySelectorAll('#ans button, #ans input, #ans select').forEach(e => e.disabled = true);
     const right = q.type === 'match' ? q.pairs.map(p => p[0] + ' — ' + p[1]).join('; ') : Array.isArray(q.answer) ? q.answer.join(', ') : q.answer;
@@ -862,6 +904,7 @@ function quizView() {
   const num = document.getElementById('num'); if (num) num.onkeydown = e => { if (e.key === 'Enter') ok.click(); };
 }
 function endQuiz() {
+  whereSet(''); scrollTo(0,0);
   if (S.run.k === 'X') return endExpress();
   const R = S.run, n = R.qs.length, g = grade(R.c, n, lv(R.k).max), st = sst(S.cur), was = secPassed(S.cur);
   tests(S.cur, R.k).push({c:R.c, n, g, at:new Date().toLocaleString('uk-UA', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});
@@ -893,33 +936,45 @@ function lessonView() {
   if (L.only) while (L.i < n - 1 && !(STEPS[L.i].rule && L.only.includes(STEPS[L.i].rule)) && STEPS[L.i].type !== 'done') L.i++;
   const step = STEPS[Math.min(L.i, n - 1)];
   const ruleN = step.rule ? sec.rules.findIndex(r => r.id === step.rule) + 1 : 0;
-  const head = `<button class="sec back" id="bk">← До розділу</button><div class="card l5"><div class="top"><span>${esc(sec.title)}${ruleN ? ' · правило ' + ruleN + ' з ' + sec.rules.length : step.warm ? ' · пригадай' : ''}</span><span>${Math.min(L.i,n-1)+1}/${n}</span></div><div class="bar"><i style="width:${L.i/(n-1)*100}%"></i></div>`;
+  const head = `<div class="card l5">`;
+  const firstRule = STEPS.findIndex(s_ => s_.rule);
+  const segOf = s_ => s_.rule ? sec.rules.findIndex(r => r.id === s_.rule) + 1 : s_.type === 'done' || (firstRule >= 0 && STEPS.indexOf(s_) > firstRule) ? sec.rules.length + 1 : 0;
+  const curSeg = segOf(step), hasWarm = STEPS.some(s_ => segOf(s_) === 0);
+  const segs = [...(hasWarm ? [0] : []), ...sec.rules.map((_,k) => k + 1), sec.rules.length + 1];
+  const inSeg = STEPS.map((s_,k) => [s_,k]).filter(([s_]) => segOf(s_) === curSeg), posIn = inSeg.findIndex(([,k]) => k === Math.min(L.i, n-1)) + 1;
+  const cardP = step.type === 'card' ? splitCard(step.html()) : null, pg = cardP ? Math.min(L.p || 0, cardP.length - 1) : 0;
+  inner(true);
+  whereSet(`<div class="wh"><button class="wb" id="bk" aria-label="До розділу">←</button><div class="wt">Розділ ${i+1} · ${ruleN ? 'Правило ' + ruleN + ' з ' + sec.rules.length : step.type === 'done' ? 'Підсумок уроку' : curSeg ? 'Фінал уроку' : 'Пригадай'}<small>${ruleN ? esc(sec.rules[ruleN-1].name) + ' · ' : ''}${step.type === 'done' ? esc(sec.title) : 'крок ' + posIn + ' з ' + inSeg.length}${cardP && cardP.length > 1 ? (pg ? ' · правило' : ' · приклад') : ''}</small></div></div>
+  <div class="dots">${segs.map(g_ => `<i class="${g_ === curSeg ? 'on' : g_ < curSeg ? 'ok' : ''}">${g_ === 0 ? 'П' : g_ > sec.rules.length ? '★' : g_}</i>`).join('')}</div>`);
   const RANK = {ok:0, hint:1, no:2};
   const mark = (ok, hinted) => { if (!step.rule) return; const v = !ok ? 'no' : hinted ? 'hint' : 'ok'; const cur = L.res[step.rule]; if (cur === undefined || RANK[v] > RANK[cur]) L.res[step.rule] = v; save(); };
-  const next = () => { L.i++; save(); lessonView(); scrollTo(0,0); };
-  const fbBox = `<div id="lfb"></div>`;
+  const next = () => { L.i++; delete L.p; save(); lessonView(); scrollTo(0,0); };
+  const dock = acts => `<div class="dock"><div id="lfb"></div>${acts ? '<div id="acts">' + acts + '</div>' : ''}</div>`;
+  const CHK = `<button id="chk">Перевірити</button>`;
   let tries = 0;
-  const success = msg => { good(); if (tries === 0 && step.rule) addStar(); document.getElementById('lfb').innerHTML = `<div class="fb ok">${msg || 'Правильно! 🎉'}</div>${step.after ? '<div class="steps2">' + step.after + '</div>' : ''}<button id="lnx">Далі →</button>`; document.getElementById('lnx').onclick = next; document.getElementById('lnx').focus(); };
+  const success = msg => { good(); if (tries === 0 && step.rule) addStar(); document.getElementById('acts')?.remove(); document.getElementById('lfb').innerHTML = `<div class="fb ok">${msg || 'Правильно! 🎉'}</div>${step.after ? '<div class="steps2">' + step.after + '</div>' : ''}<button id="lnx">Далі →</button>`; document.getElementById('lnx').onclick = next; document.getElementById('lnx').focus(); };
   const fail = show => { bad(); tries++; document.getElementById('lfb').innerHTML = `<div class="fb no">${tries === 1 ? 'Майже! Підказка: ' : 'Ще раз уважно: '}${step.hint}</div>` + (tries >= 2 ? `<button class="sec" id="show">Показати відповідь</button>` : ''); const b = document.getElementById('show'); if (b) b.onclick = () => { mark(false); show(); success('Розберися з відповіддю і йди далі.'); }; };
   let body = '';
   const t = step.type;
-  if (t === 'card') body = step.html() + `<button id="lnx">${L.i === 0 ? 'Почнімо!' : 'Зрозуміло, далі →'}</button>`;
-  else if (t === 'pizza') body = step.html() + `<div class="pic" id="pzw"></div><div class="eq" id="pzv" style="text-align:center"></div><button id="chk">Перевірити</button>` + fbBox;
-  else if (t === 'choice') body = step.html() + step.options.map((o,j) => `<button class="opt" data-j="${j}">${tx(o)}</button>`).join('') + fbBox;
-  else if (t === 'chips') body = step.html() + `<div class="cards">${step.items.map((o,j) => `<button class="fc chip" data-j="${j}" aria-pressed="false">${tx(o)}</button>`).join('')}</div><button id="chk">Перевірити</button>` + fbBox;
-  else if (t === 'order') body = step.html() + `<div class="cards" id="pool">${shuffle(step.items.map((o,j) => [o,j])).map(([o,j]) => `<button class="fc" data-j="${j}">${tx(o)}</button>`).join('')}</div><div class="seq" id="seq"></div><div class="row"><button class="sec" id="clr">Почати знову</button><button id="chk">Перевірити</button></div>` + fbBox;
-  else if (t === 'sort') body = step.html() + `<div class="cards" id="cards">${step.cards.map((c,j) => `<button class="fc" data-j="${j}">${fx(c[0])}</button>`).join('')}</div><div class="bins">${step.bins.map((b,j) => `<div class="bin" data-b="${j}" role="button" tabindex="0"><b>${b}</b><div class="bc" id="bin${j}"></div></div>`).join('')}</div>` + fbBox;
-  else if (t === 'fill') body = step.html() + step.lines.map(ln => `<div class="fl">${ln.map(p => Array.isArray(p) ? `<input class="fi" data-a="${p[0]}" inputmode="decimal" aria-label="пропуск" style="width:${Math.max(64, p[0].length * 16 + 24)}px">` : fx(p)).join('')}</div>`).join('') + `<button id="chk">Перевірити</button>` + fbBox;
-  else if (t === 'cipher') body = step.html() + `<div class="word">${[...step.word].map((c,j) => `<span id="wl${j}">?</span>`).join('')}</div>` + step.items.map((it,j) => `<div class="ci"><div class="qq">${j+1}) ${it.q}</div><div class="co">${shuffle(it.opts.map((o,k) => [o,k])).map(([[v],k]) => `<button class="opt sm" data-i="${j}" data-k="${k}">${tx(v)}</button>`).join('')}</div></div>`).join('') + fbBox;
+  if (t === 'card') body = cardP[pg] + dock(cardP.length > 1 && pg === 0 ? `<button id="pnx">Далі: правило →</button>` : cardP.length > 1 ? `<div class="row"><button class="sec" id="ppv">← Приклад</button><button id="lnx">Зрозуміло, далі →</button></div>` : `<button id="lnx">${L.i === 0 ? 'Почнімо!' : 'Зрозуміло, далі →'}</button>`);
+  else if (t === 'pizza') body = step.html() + `<div class="pic" id="pzw"></div><div class="eq" id="pzv" style="text-align:center"></div>` + dock(CHK);
+  else if (t === 'choice') body = step.html() + step.options.map((o,j) => `<button class="opt" data-j="${j}">${tx(o)}</button>`).join('') + dock();
+  else if (t === 'chips') body = step.html() + `<div class="cards">${step.items.map((o,j) => `<button class="fc chip" data-j="${j}" aria-pressed="false">${tx(o)}</button>`).join('')}</div>` + dock(CHK);
+  else if (t === 'order') body = step.html() + `<div class="cards" id="pool">${shuffle(step.items.map((o,j) => [o,j])).map(([o,j]) => `<button class="fc" data-j="${j}">${tx(o)}</button>`).join('')}</div><div class="seq" id="seq"></div>` + dock(`<div class="row"><button class="sec" id="clr">Почати знову</button><button id="chk">Перевірити</button></div>`);
+  else if (t === 'sort') body = step.html() + `<div class="cards" id="cards">${step.cards.map((c,j) => `<button class="fc" data-j="${j}">${fx(c[0])}</button>`).join('')}</div><div class="bins">${step.bins.map((b,j) => `<div class="bin" data-b="${j}" role="button" tabindex="0"><b>${b}</b><div class="bc" id="bin${j}"></div></div>`).join('')}</div>` + dock();
+  else if (t === 'fill') body = step.html() + step.lines.map(ln => `<div class="fl">${ln.map(p => Array.isArray(p) ? `<input class="fi" data-a="${p[0]}" inputmode="decimal" aria-label="пропуск" style="width:${Math.max(64, p[0].length * 16 + 24)}px">` : fx(p)).join('')}</div>`).join('') + dock(CHK);
+  else if (t === 'cipher') body = step.html() + `<div class="word">${[...step.word].map((c,j) => `<span id="wl${j}">?</span>`).join('')}</div><div class="cip" id="cip">Приклад 1 з ${step.items.length}</div>` + step.items.map((it,j) => `<div class="ci" data-c="${j}"${j ? ' hidden' : ''}><div class="qq">${j+1}) ${it.q}</div><div class="co">${shuffle(it.opts.map((o,k) => [o,k])).map(([[v],k]) => `<button class="opt sm" data-i="${j}" data-k="${k}">${tx(v)}</button>`).join('')}</div></div>`).join('') + dock();
   else if (t === 'done') {
     body = say(`Чудово! Урок «${esc(sec.title)}» пройдено. Ось як ти засвоїв правила:`) + `<table class="res">${sec.rules.map(r => `<tr><td>${r.name}</td><td>${badge(L.res[r.id])}</td></tr>`).join('')}</table>
-    <p style="font-size:15px;color:var(--mute)">✅ — з першої спроби, 💡 — з підказкою, ❌ — подивився відповідь${L.only || Object.values(L.res).includes('x') ? ', ⚡ — знав одразу (експрес-перевірка)' : ''}.</p>${say('Тепер — практика! Обери свій рівень.','happy')}<button id="lnx">До практики →</button>`;
+    <p style="font-size:15px;color:var(--mute)">✅ — з першої спроби, 💡 — з підказкою, ❌ — подивився відповідь${L.only || Object.values(L.res).includes('x') ? ', ⚡ — знав одразу (експрес-перевірка)' : ''}.</p>${say('Тепер — практика! Обери свій рівень.','happy')}` + dock(`<button id="lnx">До практики →</button>`);
     st.done = true; delete L.only; save();
   }
   app.innerHTML = head + body + '</div>';
   document.getElementById('bk').onclick = () => go('sec');
   const lnx = document.getElementById('lnx');
   if (lnx) lnx.onclick = t === 'done' ? () => go('sec') : next;
+  const pnx = document.getElementById('pnx'); if (pnx) pnx.onclick = () => { L.p = 1; save(); lessonView(); scrollTo(0,0); };
+  const ppv = document.getElementById('ppv'); if (ppv) ppv.onclick = () => { L.p = 0; save(); lessonView(); scrollTo(0,0); };
   const chk = document.getElementById('chk');
 
   if (t === 'pizza') { const on = Array(step.n).fill(0);
@@ -952,7 +1007,8 @@ function lessonView() {
   if (t === 'cipher') { let got = 0;
     app.querySelectorAll('.opt').forEach(b => b.onclick = () => { const j = +b.dataset.i, k = +b.dataset.k;
       if (k === 0) { app.querySelectorAll(`.opt[data-i="${j}"]`).forEach(x => x.disabled = true); b.classList.add('right'); const w = document.getElementById('wl' + j); w.textContent = step.word[j]; w.classList.add('on'); tone(true); got++;
-        if (got === step.items.length) success(`Слово розшифровано: <b>${step.word}</b>! 🏆`); }
+        if (got === step.items.length) { document.getElementById('cip').textContent = 'Усі приклади розв’язано!'; success(`Слово розшифровано: <b>${step.word}</b>! 🏆`); }
+        else setTimeout(() => { const c = app.querySelector(`.ci[data-c="${j}"]`), nx = app.querySelector(`.ci[data-c="${j+1}"]`); if (c && nx) { c.hidden = true; nx.hidden = false; document.getElementById('cip').textContent = `Приклад ${j+2} з ${step.items.length}`; } }, 650); }
       else { b.classList.add('wrong'); b.disabled = true; bad(b); } }); }
 }
 
@@ -963,18 +1019,16 @@ function code() {
   return (h >>> 0).toString(36).toUpperCase().padStart(7,'0').slice(-6);
 }
 function resultView() {
-  const rows = SECS.map((s,i) => { if (!s.ready || !open_(i)) return ''; const st = sst(i);
-    const sg = secGrade(i);
-    return `<tr class="sh"><td><b>${i+1}. ${s.title}</b></td><td class="sg">${sg ? `<b>${sg.b}/${LV[sg.k].max}</b><small>${LV[sg.k].name.split(' —')[0]}</small>` : '<small>не пройдено</small>'}</td></tr>
-    ${st.x ? `<tr><td class="ind">⚡ Експрес-перевірка</td><td>${st.x.c} / ${st.x.n}</td></tr>` : ''}
-    ${s.rules.map(r => `<tr><td class="ind">${r.name}</td><td>${badge(st.l.res[r.id])}</td></tr>`).join('')}
-    ${Object.keys(LV).map(k => { const t = st.tests[k], b = best(i,k); return t.length ? `<tr><td class="ind">${LV[k].name} <small>(спроб: ${t.length})</small></td><td>${b} / ${LV[k].max}</td></tr>` : ''; }).join('')}`; }).join('');
-  app.innerHTML = `<div class="card"><h2>Мій підсумок</h2>
-  <div style="font-size:20px;font-weight:700">${esc(S.name)}</div><div style="color:var(--mute)">${esc(S.cls)} · ${new Date().toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
-  <div class="starbig">⭐ ${S.stars || 0} зірок</div><table class="res" style="margin-top:12px">${rows}${S.final.length ? `<tr class="sh"><td colspan="2"><b>Підсумковий тест теми</b></td></tr><tr><td class="ind">Найкраща оцінка <small>(спроб: ${S.final.length})</small></td><td>${Math.max(...S.final.map(r => r.g))} / 12</td></tr>` : ''}</table>
-  <p style="font-size:14px;color:var(--mute)">Праворуч від назви розділу — загальна оцінка: найвищий пройдений рівень (від 60%) і найкращий бал на ньому.<br>✅ — правило засвоєно з першої спроби, 💡 — з підказкою, ❌ — подивився відповідь, ⚡ — знав одразу (експрес-перевірка).</p>
-  <div style="margin-top:8px;color:var(--mute);font-size:14px;text-align:center">Код перевірки</div><div class="code">${code()}</div>
-  <p style="font-size:15px">📸 Зроби скриншот цього екрана і додай до виконаного ДЗ разом із фото розв’язань із зошита.</p>
+  const rows = SECS.map((s,i) => { if (!s.ready || !open_(i)) return ''; const st = sst(i), sg = secGrade(i);
+    const lv_ = Object.keys(LV).filter(k => st.tests[k].length).map(k => `Р${k.slice(1)}: ${best(i,k)}/${LV[k].max}`).join(' · ');
+    return `<div class="sr"><div class="st"><b>${i+1}. ${s.title}</b><div class="bd">${s.rules.map(r => badge(st.l.res[r.id])).join('')}${st.x ? ' · ⚡ ' + st.x.c + '/' + st.x.n : ''}${lv_ ? ' · ' + lv_ : ''}</div></div><div class="sg">${sg ? `${sg.b}/${LV[sg.k].max}<small>${LV[sg.k].name.split(' —')[0]}</small>` : '<small>не пройдено</small>'}</div></div>`; }).join('');
+  inner(true); whereSet('');
+  app.innerHTML = `<div class="card"><div class="rhead"><div><h2 style="margin:0">Мій підсумок</h2>
+  <div style="font-size:18px;font-weight:700">${esc(S.name)} <span style="font-weight:400;color:var(--mute);font-size:14px">${esc(S.cls)} · ${new Date().toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</span></div>
+  <div style="font-weight:800">⭐ ${S.stars || 0} зірок</div></div><div style="text-align:center"><small style="color:var(--mute);font-size:12px">Код перевірки</small><div class="code">${code()}</div></div></div>
+  <div style="margin-top:8px">${rows}${S.final.length ? `<div class="sr"><div class="st"><b>Підсумковий тест теми</b><div class="bd">спроб: ${S.final.length}</div></div><div class="sg">${Math.max(...S.final.map(r => r.g))}/12</div></div>` : ''}</div>
+  <p style="font-size:12px;color:var(--mute);margin:8px 0 0">Праворуч — оцінка розділу (найвищий пройдений рівень). Значки — правила уроку: ✅ з першої спроби, 💡 з підказкою, ❌ подивився відповідь, ⚡ знав одразу. Р1–Р3 — найкращий бал на рівнях.</p>
+  <p style="font-size:14px;margin:6px 0 0">📸 Зроби скриншот цього екрана і додай до ДЗ разом із фото розв’язань із зошита.</p>
   <button id="m" class="sec">До розділів</button></div>`;
   document.getElementById('m').onclick = () => go('menu');
 }
