@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="../../../report.js"></script>
+<script src="../../../gate.js" data-scope="7"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геометрія 7 клас — Тема 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#0f1626);--card:light-dark(#fff,#18223a);--ink:light-dark(#14213d,#e9eef8);--mute:light-dark(#5b6782,#9fb0cf);--blue:#1f4e8c;--band:light-dark(#1f4e8c,#14305a);--acc:#f2a81d;--ok:#1f9d55;--bad:#d64545;--line:light-dark(#dde3ee,#2a3756);--soft:light-dark(#eef3fb,#1d2a47);--warm:light-dark(#fff6e3,#2d2614);--grn:light-dark(#e8f6ee,#15301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px 22px}
+header .in,main{max-width:680px;margin:0 auto}
+header h1{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:4px 0 6px;font-weight:800}
+header p{margin:0;opacity:.85;font-size:15px}
+.steps{display:flex;gap:6px;margin-top:14px}
+.steps span{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+.steps span.on{background:var(--acc)}.steps span.done{background:#fff}
+main{padding:16px 14px 60px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+h3{font-size:14px;margin:0 0 6px;color:var(--blue);font-weight:700}
+:root[data-theme=dark] h3{color:#8fb6ee}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h3{color:#8fb6ee}}
+.rules{background:var(--soft);border-left:5px solid var(--blue)}
+.rules p{margin:0 0 8px}
+.ex{background:var(--warm);border-left:5px solid var(--acc)}
+.ex ol{margin:6px 0 0;padding-left:22px}
+.try{background:var(--grn);border-left:5px solid var(--ok)}
+button,.btn{font:inherit;font-weight:500;border:0;border-radius:12px;min-height:48px;padding:10px 18px;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:10px}
+button.sec{background:var(--soft);color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:17px;width:100%;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:block;font-weight:500;margin:10px 0 4px}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1}.row button{width:auto;margin:0}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);border:2px solid transparent;margin-top:8px}
+.opt.sel{border-color:var(--blue)}
+.opt.right{background:var(--grn);border-color:var(--ok)}.opt.wrong{background:light-dark(#fde8e8,#3a1717);border-color:var(--bad)}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-weight:500}
+.fb.ok{background:var(--grn);color:var(--ok)}.fb.no{background:light-dark(#fde8e8,#3a1717);color:var(--bad)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.1;margin:0 2px}
+.fr b{font-weight:inherit;border-bottom:1.5px solid currentColor;padding:0 2px}.fr i{font-style:normal;padding:0 2px}
+.top{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--acc)}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:12px;background:var(--soft);margin-top:10px}
+.tile .g{font-size:30px;font-weight:800;color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .tile .g{color:#8fb6ee}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .g{color:#8fb6ee}}
+.tile small{display:block;color:var(--mute);font-size:14px}
+.lock{color:var(--mute);font-size:15px;margin-top:8px}
+.big{font-size:64px;font-weight:800;line-height:1;color:var(--blue);text-align:center;margin:10px 0}
+.res td{padding:7px 4px;border-bottom:1px solid var(--line);font-size:15px}.res{width:100%;border-collapse:collapse}
+.res td:last-child{text-align:right;font-weight:700}
+.chk{display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--soft);cursor:pointer}
+.chk input{width:22px;min-height:22px;height:22px}
+.pair{margin-top:10px}.pair b{display:block;margin-bottom:4px}
+.code{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:2px;text-align:center;background:var(--warm);padding:8px;border-radius:10px}
+.secnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.secnav button{width:auto;min-height:40px;padding:6px 12px;margin:0;background:var(--soft);color:var(--ink);font-size:15px}
+.secnav button.cur{background:var(--blue);color:#fff}.secnav button.ok{box-shadow:inset 0 0 0 2px var(--ok)}
+
+:root{--pz:light-dark(#f3ead9,#2b3550)}
+.kn{color:#e8590c;font-weight:700}.kd{color:#1f6fd1;font-weight:700}
+:root[data-theme=dark] .kd{color:#6fa8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kd{color:#6fa8ff}}
+.fr.big2{font-size:1.15em}.kw{font-weight:700;font-size:1.15em;margin-right:1px}
+.say{display:flex;gap:10px;align-items:flex-end;margin:12px 0}.say svg{flex:none}
+.bub{background:var(--warm);border:2px solid var(--acc);border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:16px}
+.bugb{background:light-dark(#eefbe3,#1e2f14);border-color:#7bd13f}
+.pic{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.eq{font-size:26px;display:flex;flex-direction:column;align-items:center}.eq small{font-size:13px;color:var(--mute)}
+.rule{background:var(--soft);border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px;margin:10px 0}.rule p{margin:0 0 6px}.rule p:last-child{margin:0}
+.steps2{display:flex;flex-direction:column;gap:6px;background:var(--grn);border-radius:10px;padding:10px 12px;font-size:18px}
+.l5 h3{font-size:19px;color:var(--ink);margin:4px 0 8px}
+.qq{font-size:19px;margin:6px 0}
+.cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:60px;margin:10px 0}
+.fc{width:auto;min-width:64px;min-height:64px;margin:0;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:20px;padding:6px 10px}
+.fc.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}.fc.wrongc{border-color:var(--bad);background:light-dark(#fde8e8,#3a1717)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bin{border:2px dashed var(--blue);border-radius:14px;padding:8px;min-height:120px;text-align:center;cursor:pointer;background:var(--soft)}
+.bc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.bc .fc{min-width:52px;min-height:52px;font-size:17px}
+.fl{font-size:19px;margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.fi{width:64px;min-height:44px;text-align:center;font-size:19px;padding:4px}
+.fi.good{border-color:var(--ok);background:var(--grn)}.fi.badi{border-color:var(--bad)}
+.word{display:flex;gap:8px;justify-content:center;margin:12px 0}.word span{width:46px;height:54px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--mute)}
+.word span.on{background:var(--acc);color:#14213d}
+.opt .fr{font-size:1.2em}.ci{margin:10px 0}.co{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.opt.sm{margin:0;text-align:center;font-size:18px}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.stars{display:inline-block;background:rgba(255,255,255,.15);border-radius:14px;padding:2px 10px;font-size:15px;margin-right:6px}
+.stars.pop{animation:pop .5s ease}@keyframes pop{40%{transform:scale(1.5)}}
+.mute{width:auto;min-height:32px;padding:2px 8px;margin:0;background:rgba(255,255,255,.15);font-size:16px}
+.back{width:auto;min-height:40px;padding:6px 14px;margin:0 0 10px;font-size:15px}
+.secrow{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);color:var(--ink);margin-top:8px}
+.secrow .num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800}
+.secrow.pass .num{background:var(--ok)}.secrow small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.secrow:disabled{opacity:.55}.secrow:disabled .num{background:var(--line);color:var(--ink)}
+.expr{font-size:26px;text-align:center;margin:18px 0 10px;font-weight:500}.opn{position:relative;display:inline-block;padding:0 3px}.opn sup{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:13px;background:var(--acc);color:#14213d;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pills span{background:var(--warm);border:2px solid var(--acc);border-radius:20px;padding:4px 12px;font-weight:700}
+.seq{display:flex;flex-direction:column;gap:6px;min-height:50px;margin:8px 0;padding:8px;border:2px dashed var(--line);border-radius:12px}
+.sq{display:flex;gap:8px;align-items:center;font-size:18px;animation:pop .3s}.sq em{font-style:normal;background:var(--blue);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px;flex:none}
+.ph{color:var(--mute);font-size:15px}
+.fc.chip.sel{background:var(--warm);border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.fc:disabled{opacity:.35}
+.res tr.sh td{text-align:left!important;padding-top:14px;border-bottom:2px solid var(--line)}.res td.ind{padding-left:12px;font-size:14px}
+.conf{position:fixed;left:0;right:0;top:60%;height:0;pointer-events:none;z-index:50}
+.conf i{position:absolute;top:0;width:10px;height:14px;animation:cf 1.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0)}45%{transform:translate(calc(var(--x)*.8),var(--y)) rotate(calc(var(--r)*.6))}100%{transform:translate(var(--x),calc(var(--y)*-.2 + 260px)) rotate(var(--r));opacity:0}}
+.shk{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.trophy{font-size:64px;animation:pop .8s}
+.starbig{font-size:22px;font-weight:800;margin-top:8px}
+.say svg{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.fb.ok{animation:pop .35s}
+.opt.right{animation:pop .35s}
+.comp{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}.comp td{padding:5px 6px;border-bottom:1px solid var(--line)}.comp td:first-child{font-weight:700;color:#e8590c}
+.angs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.ang{margin:0;text-align:center}.ang figcaption{font-size:14px}
+.jump{font-size:20px;text-align:center;margin:8px 0}.jump span{display:block;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.xbox{margin-top:12px;padding-top:10px;border-top:2px dashed #e3e8f2}
+.res td.sg{text-align:right;white-space:nowrap}
+.res td.sg small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.story{display:flex;gap:12px;align-items:flex-start;margin:6px 0 12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fff4d6,#ffe3ec);border:2px solid #ffd38a;animation:storyIn .6s both}
+.story .se{font-size:40px;line-height:1;flex:none;animation:wob 2.4s ease-in-out infinite}
+.story p{margin:0;font-size:16px;line-height:1.4}
+.story .sl{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#c2410c;margin-bottom:2px}
+@keyframes storyIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.story,.story .se,.rv span{animation:none!important}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+.kg{color:#1f9d55;font-weight:700}
+.fg{margin:0;text-align:center}
+
+/* v2: зручність — компактна шапка, «де я», нижня панель дій */
+body.inner header{position:sticky;top:0;z-index:30;padding:6px 12px 8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+body.inner header h1,body.inner #who{display:none}
+body.inner .steps{margin-top:6px}body.inner .steps span{height:4px}
+body.inner main{padding-top:10px}
+#where:empty{display:none}
+#where{margin-top:6px;font-size:14px}
+.wh{display:flex;align-items:center;gap:8px}.wh .wt{flex:1;min-width:0;font-weight:500;line-height:1.25}.wh .wt small{display:block;opacity:.8;font-weight:400;font-size:12px}
+.wb{width:auto;min-height:36px;padding:2px 12px;margin:0;background:rgba(255,255,255,.18);font-size:15px;flex:none}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dots i{flex:1;min-width:14px;height:20px;border-radius:6px;background:rgba(255,255,255,.18);font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;color:#fff}
+.dots i.on{background:var(--acc);color:#14213d}.dots i.ok{background:#2fb36a}.dots i.no{background:#e05555}.dots i.ps{background:rgba(255,255,255,.55);color:#14213d}
+.dock{position:sticky;bottom:0;z-index:5;background:var(--card);margin:12px -16px -16px;padding:2px 16px 12px;border-radius:0 0 14px 14px;box-shadow:0 -8px 12px -10px rgba(0,0,0,.35)}
+.dock:not(:has(*)){display:none}
+.dock #lfb,.dock #fb{max-height:46vh;overflow:auto}
+.dock .fb{margin-top:10px}.dock button{margin-top:10px}
+.dock .row button{flex:1;margin-top:10px}
+.ci[hidden]{display:none}
+.cip{text-align:center;color:var(--mute);font-size:14px}
+.sr{display:flex;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line)}
+.sr .st{flex:1;min-width:0;font-size:15px;line-height:1.25}.sr .bd{font-size:13px;color:var(--mute);margin-top:2px}
+.sr .sg{text-align:right;white-space:nowrap;font-weight:800;font-size:18px}.sr .sg small{display:block;color:var(--mute);font-size:11px;font-weight:400}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.rhead .code{font-size:18px;padding:4px 10px}
+/* геометрія: креслення та інтерактивні малюнки */
+.gf{display:block;margin:8px auto}.angs .gf{margin:8px 0}
+.tp{cursor:pointer}.tp:focus{outline:none}.tp .dot{fill:var(--ink)}.tp.sel .dot{fill:#f2a81d;stroke:#e8590c;stroke-width:4;r:9px}.tp:focus-visible .dot{stroke:var(--acc);stroke-width:4}
+.dial .gf{touch-action:none;cursor:grab}.dial input{padding:0;border:0;background:none;accent-color:#e8590c}
+.vid{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:15px}.vid small{display:block;color:var(--mute);font-size:13px}
+.dial svg{user-select:none;-webkit-user-select:none}
+.rule{font-size:16px}.l5 .say{margin:8px 0}.l5 .say svg{width:58px;height:58px}.l5 .bub{font-size:15px;padding:8px 10px}
+.rhead .code{white-space:nowrap;letter-spacing:1px}.rhead>div:last-child{flex:none}.fl .fi{max-width:58px}
+.story p{color:#14213d}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="hrow"><span style="font-size:14px;opacity:.8">Геометрія · 7 клас</span><span><b id="stars" class="stars">⭐ 0</b><button id="mute" class="mute" aria-label="Звук">🔊</button></span></div><h1>Тема 1. Елементарні геометричні фігури та їхні властивості</h1><p id="who">Розділи по черзі: пригадай → нові правила → практика</p><div class="steps" id="steps"><span></span><span></span><span></span><span></span><span></span><span></span></div><div id="where"></div></div></header>
+<main id="app"><div class="card">Завантаження…</div></main>
+<script>
+{
+window.THEME = {key:'geom7-t1-v1', hello:'Разом пройдемо першу тему геометрії: точки, прямі, промені, відрізки й кути — крок за кроком!'};
+// Безкоштовні відеоуроки Pistacja до теми
+const VIDEO = [
+  ['Точка, пряма та промінь', 'https://ua.pistacja.tv/video/gem50011-tochka-priama-ta-promin?playlist=382', '6 хв'],
+  ['Відрізок і його довжина', 'https://ua.pistacja.tv/video/gem50012-vidrizok-i-yoho-dovzyna-vymiriuvannia-vidrizkiv-vidstan-miz-dvoma-tochkamy?playlist=382', '6 хв'],
+  ['Кут та його властивості. Бісектриса', 'https://ua.pistacja.tv/video/gem50013-kut-ta-yoho-vlastyvosti-vymiriuvannia-kutiv-bisektrysa-kuta?playlist=382', '8 хв'],
+  ['Задачі на елементарні геометричні фігури', 'https://ua.pistacja.tv/video/gem50014-zadachi-na-elementarni-heometrychni-fihury?playlist=382', '5 хв'],
+];
+function bug(size = 70) {
+  return `<svg viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">
+   <path d="M40 14 L36 4 M40 14 L46 3" stroke="#3a7d1c" stroke-width="3" stroke-linecap="round"/>
+   <ellipse cx="40" cy="46" rx="26" ry="28" fill="#7bd13f" stroke="#3a7d1c" stroke-width="3"/>
+   <path d="M14 40 L4 34 M14 52 L3 56 M66 40 L76 34 M66 52 L77 56" stroke="#3a7d1c" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="31" cy="38" r="7" fill="#fff"/><circle cx="49" cy="38" r="7" fill="#fff"/><circle cx="33" cy="39" r="3" fill="#222"/><circle cx="47" cy="39" r="3" fill="#222"/>
+   <path d="M28 56 Q40 66 52 56" stroke="#222" stroke-width="3" fill="none"/><path d="M34 59 l3 5 3-4 3 4 3-5" fill="#fff"/></svg>`;
+}
+function owl(mood = 'happy', size = 86) {
+  const mouth = mood === 'happy' ? 'M37 50 L43 56 L49 50' : mood === 'think' ? 'M38 53 L48 53' : 'M37 55 L43 50 L49 55';
+  const brow = mood === 'think' ? '<path d="M22 24 L36 28 M64 24 L50 28" stroke="#5a3515" stroke-width="3" stroke-linecap="round"/>' : '';
+  return `<svg viewBox="0 0 86 86" width="${size}" height="${size}" aria-hidden="true">
+   <path d="M14 18 L24 30 M72 18 L62 30" stroke="#7a4a12" stroke-width="5" stroke-linecap="round"/>
+   <ellipse cx="43" cy="48" rx="31" ry="34" fill="#8e6cd8" stroke="#4b2e91" stroke-width="3"/>
+   <ellipse cx="43" cy="58" rx="19" ry="20" fill="#e9defc"/>
+   <path d="M34 60 q3 4 6 0 q3 4 6 0 q3 4 6 0" stroke="#8e6cd8" stroke-width="2" fill="none"/>
+   <circle cx="30" cy="36" r="11" fill="#fff" stroke="#4b2e91" stroke-width="2.5"/><circle cx="56" cy="36" r="11" fill="#fff" stroke="#4b2e91" stroke-width="2.5"/>
+   <circle cx="31" cy="37" r="4.5" fill="#222"/><circle cx="55" cy="37" r="4.5" fill="#222"/>
+   <circle cx="32.5" cy="35.5" r="1.5" fill="#fff"/><circle cx="56.5" cy="35.5" r="1.5" fill="#fff"/>${brow}
+   <path d="${mouth}" fill="#f2a81d" stroke="#b86b00" stroke-width="2" stroke-linejoin="round"/>
+   <rect x="25" y="4" width="36" height="7" rx="2" fill="#14213d"/><path d="M43 0 L70 7 L43 13 L16 7Z" fill="#14213d"/><path d="M66 8 v12" stroke="#f2a81d" stroke-width="2.5"/><circle cx="66" cy="21" r="3" fill="#f2a81d"/></svg>`;
+}
+const say = (txt, mood) => `<div class="say">${owl(mood)}<div class="bub">${txt}</div></div>`;
+const bugsay = txt => `<div class="say">${bug()}<div class="bub bugb">${txt}</div></div>`;
+function clockSvg(h, m, size = 120) {
+  let s = '<circle cx="60" cy="60" r="54" fill="#fff" stroke="#1f6fd1" stroke-width="5"/>';
+  for (let k = 1; k <= 12; k++) { const a = k * Math.PI / 6; s += `<text x="${60 + 42 * Math.sin(a)}" y="${65 - 42 * Math.cos(a)}" font-size="12" text-anchor="middle" font-weight="700" fill="#14213d">${k}</text>`; }
+  const am = m * Math.PI / 30, ah = (h % 12 + m / 60) * Math.PI / 6;
+  s += `<line x1="60" y1="60" x2="${60 + 26 * Math.sin(ah)}" y2="${60 - 26 * Math.cos(ah)}" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<line x1="60" y1="60" x2="${60 + 38 * Math.sin(am)}" y2="${60 - 38 * Math.cos(am)}" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#14213d"/>`;
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="годинник">${s}</svg>`;
+}
+const f = (a,b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+const story = (e,t) => `<div class="story"><div class="se">${e}</div><p><span class="sl">Із життя</span>${t}</p></div>`;
+const warm = (q, options, answer, hint) => ({type:'choice', warm:true, html:() => `<h3>Пригадай</h3><div class="qq">${q}</div>`, options, answer, hint});
+const chk = (rule, q, options, answer, hint) => ({type:'choice', rule, html:() => `<h3>Перевір себе</h3><div class="qq">${q}</div>`, options, answer, hint});
+const bugq = (rule, said, options, answer, hint) => ({type:'choice', rule, html:() => `<h3>Знайди помилку</h3>${bugsay(said)}<p>Що скажеш Помилкуну?</p>`, options, answer, hint});
+
+// ===== Креслення для геометрії =====
+const CO = '#e8590c', CB = '#1f6fd1', CG = '#1f9d55', CI = 'var(--ink)';
+const svgF = (w, h, s, label, max = 340) => `<svg class="gf" viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${max}px" role="img" aria-label="${label}">${s}</svg>`;
+const T = (x, y, t, c = CI, size = 17) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
+const D = (x, y, l = '', dx = 0, dy = -12, c = CI) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/>${l ? T(x + dx, y + dy, l, c) : ''}`;
+const Ln = (x1, y1, x2, y2, c = CB, w = 3) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const pol = (o, r, a) => [+(o[0] + r * Math.cos(a * Math.PI / 180)).toFixed(1), +(o[1] - r * Math.sin(a * Math.PI / 180)).toFixed(1)];
+// Кут: rays [[градуси, буква, колір]], arcs [[від, до, радіус, підпис, колір]]
+function angF({w = 300, h = 170, o = [150, 145], r = 120, rays, arcs = [], name = 'O', label = 'кут'}) {
+  let s = '';
+  arcs.forEach(([a, b, q, t, c = CO]) => {
+    const p = pol(o, q, a), k = pol(o, q, b), m = pol(o, q + 19, (a + b) / 2);
+    s += `<path d="M${p} A${q} ${q} 0 ${b - a > 180 ? 1 : 0} 0 ${k}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+    if (t) s += T(m[0], m[1] + 5, t, c, 15); });
+  rays.forEach(([a, l, c = CB]) => { const e = pol(o, r, a), t = pol(o, r - 14, a);
+    s += Ln(o[0], o[1], e[0], e[1], c);
+    if (l) { const n = a % 180 === 0 ? [t[0], t[1] - 16] : pol(t, 16, a > 90 ? a - 90 : a + 90); s += `<circle cx="${t[0]}" cy="${t[1]}" r="4" fill="${CI}"/>` + T(n[0], n[1] + 5, l, CI, 16); } });
+  return svgF(w, h, s + D(o[0], o[1], name, 0, 21), label, w);
+}
+// Точки на прямій або відрізку: pts [[x, буква]], dims [[x1, x2, підпис, рівень (1 згори, -1 знизу), колір]]
+function segF(pts, dims = [], {line = false, h = 100, label = 'відрізок'} = {}) {
+  const y = 52, a = pts[0][0], b = pts[pts.length - 1][0];
+  let s = line ? Ln(8, y, 312, y) : Ln(a, y, b, y);
+  dims.forEach(([p, q, t, lv = 1, c = CO]) => { const Y = lv > 0 ? y - 26 : y + 32, e = lv > 0 ? 7 : -7;
+    s += `<path d="M${p + 2} ${Y + e} V${Y} H${q - 2} V${Y + e}" fill="none" stroke="${c}" stroke-width="2"/>` + T((p + q) / 2, lv > 0 ? Y - 6 : Y + 17, t, c, 15); });
+  pts.forEach(([x, l]) => s += D(x, y, l, 0, 21));
+  const top = dims.some(d => (d[3] || 1) > 0) ? 0 : 30; // без підписів згори зайве місце не потрібне
+  return svgF(320, h, s, label, 360).replace(`0 0 320 ${h}`, `0 ${top} 320 ${h - top}`);
+}
+// Лінійка: відрізок від поділки p до поділки q (см)
+function rulerF(p, q, la = 'A', lb = 'B', mid = null) {
+  const X = v => +(18 + v * 29).toFixed(1);
+  let s = `<rect x="6" y="46" width="314" height="42" rx="5" fill="#f4c98b" stroke="#a8702c" stroke-width="1.5"/>`;
+  for (let k = 0; k <= 100; k++) s += `<line x1="${X(k / 10)}" y1="46" x2="${X(k / 10)}" y2="${46 + (k % 10 === 0 ? 14 : k % 5 === 0 ? 10 : 6)}" stroke="#5a3515" stroke-width="${k % 10 === 0 ? 1.6 : .8}"/>`;
+  for (let k = 0; k <= 10; k++) s += T(X(k), 78, k, '#5a3515', 14);
+  s += Ln(X(p), 38, X(q), 38, CB, 4) + D(X(p), 38, la) + D(X(q), 38, lb);
+  if (mid !== null) s += `<path d="M${X(mid)} 38 V64" stroke="${CO}" stroke-width="2"/>` + D(X(mid), 38, 'M', 0, -12, CO);
+  return svgF(326, 94, s, `лінійка, відрізок ${la}${lb}`, 420);
+}
+// Транспортир: промені під заданими кутами [[градуси, буква, колір]]
+function protF(rays, name = 'O') {
+  const o = [160, 158], R = 128;
+  let s = `<path d="M${o[0] - R} ${o[1]} A${R} ${R} 0 0 1 ${o[0] + R} ${o[1]} Z" fill="light-dark(#e3f4e8,#1b3a2a)" stroke="${CG}" stroke-width="2"/>`;
+  for (let a = 0; a <= 180; a += 5) { const p = pol(o, R, a), k = pol(o, R - (a % 10 ? 6 : 11), a);
+    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${k[0]}" y2="${k[1]}" stroke="${CI}" stroke-width="${a % 10 ? .8 : 1.4}"/>`;
+    if (a % 10 === 0) { const t = pol(o, R - 21, a); s += T(t[0], t[1] + (a % 180 ? 4 : -3), a, CI, 10.5); } }
+  rays.forEach(([a, l, c = CO]) => { const e = pol(o, R + 12, a), t = pol(o, R + 23, a);
+    s += Ln(o[0], o[1], e[0], e[1], c) + T(t[0], t[1] + (a % 180 ? 5 : -8), l, c); });
+  return svgF(320, 184, s + D(o[0], o[1], name, 0, 20), 'транспортир', 400);
+}
+// Дві прямі a і b, що перетинаються, для завдань на належність
+const LA = x => +(130 - (x - 20) * 9 / 28).toFixed(1);
+const LB = x => +(30 + (x - 20) * 11 / 28).toFixed(1);
+const XT = 160; // спільна точка прямих a і b
+const lineA = Ln(20, LA(20), 300, LA(300)) + T(308, 36, 'a', CB), lineB = Ln(20, LB(20), 300, LB(300), CO) + T(310, 150, 'b', CO);
+const figA = (on, off) => svgF(320, 160, lineA + on.map(([x, l]) => D(x, LA(x), l)).join('') + off.map(([x, y, l]) => D(x, y, l)).join(''), 'пряма a і точки');
+const figAB = (onA, onB, off = [], cross = 'T') => svgF(320, 165, lineA + lineB + D(XT, LA(XT), cross) + onA.map(([x, l]) => D(x, LA(x), l)).join('') + onB.map(([x, l]) => D(x, LB(x), l)).join('') + off.map(([x, y, l]) => D(x, y, l)).join(''), 'прямі a і b');
+const tapPts = pts => pts.map(([x, y, l], j) => `<g class="tp" data-j="${j}" role="button" tabindex="0" aria-pressed="false" aria-label="точка ${l}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="6"/>${T(x, y - 14, l)}</g>`).join('');
+
+window.SECTIONS = [
+// ---------------------------------------------------------------- 1
+{ n:1, title:'Точка і пряма', video:0,
+  rules:[{id:'r1',name:'Точка, пряма, площина'},{id:'r2',name:'Належить чи не належить'},{id:'r3',name:'Пряма через дві точки'},{id:'r4',name:'Перетин прямих'}],
+  steps:[
+   {type:'card', warm:true, html:() => say('Привіт! Я Сова Цифра. Починаємо <b>геометрію</b>: грецькою «гео» — земля, «метрео» — міряти. Колись нею ділили поля біля Нілу, а сьогодні на ній тримаються ігри, карти й архітектура.')},
+   warm('Скільки кінців має пряма?', ['жодного','один','два','чотири'], 0, 'Пряма нескінченна в обидва боки.'),
+   warm('Яким інструментом проводять прямі лінії?', ['лінійкою','циркулем','транспортиром','термометром'], 0, 'Циркуль креслить кола, транспортир вимірює кути.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Точка, пряма, площина</h3>
+     ${story('🎮','Уяви карту в грі. Мітка на карті — це <b>точка</b>. Лазер, що світить без кінця в обидва боки, — <b>пряма</b>. А сама карта без країв і без товщини — <b>площина</b>.')}
+     ${svgF(320, 110, Ln(20, 92, 300, 50) + T(300, 40, 'a', CB) + D(70, 30, 'A') + D(140, 74, 'B') + D(230, 60.5, 'C'), 'точки і пряма')}
+     <div class="rule"><p><b>Геометрія</b> — наука про властивості геометричних фігур. <b>Планіметрія</b> вивчає фігури <b>на площині</b>.</p>
+     <p><span class="kn">Точка</span> не має розмірів. Позначають <b>великою</b> латинською буквою: A, B, C.</p>
+     <p><span class="kd">Пряма</span> нескінченна й не має товщини. Позначають <b>малою</b> буквою: a, або <b>двома великими</b>: BC чи CB.</p>
+     <p><span class="kg">Площина</span> рівна, без країв і товщини.</p></div>
+     ${say('На папері ми малюємо лише <b>частину</b> прямої. Решту домальовує уява!')}`},
+   {type:'sort', rule:'r1', html:() => `<h3>Що так позначають?</h3><p>Натисни картку, а потім кошик.</p>`, bins:['Точка','Пряма'],
+    cards:[['M',0],['b',1],['KP',1],['D',0],['c',1]], hint:'Одна велика буква — точка. Мала буква або дві великі — пряма.'},
+   bugq('r1', 'Моя пряма закінчується там, де закінчується аркуш. Її довжина — <b>20 см</b>!', ['Правильно','Ні: пряма нескінченна, виміряти її не можна','Ні: треба міряти в метрах'], 1, 'На аркуші намальовано лише частину прямої.'),
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Належить чи не належить</h3>
+     ${story('🚇','Лінія метро — пряма, станції — точки. Станція <b>на лінії</b> належить їй. Зупинка автобуса збоку — не належить.')}
+     ${figA([[80,'A'],[210,'B']], [[130,50,'C']])}
+     <div class="rule"><p>Точки A і B <b>належать</b> прямій a: <span class="kg">A ∈ a, B ∈ a</span>. Кажуть також: точки лежать на прямій, пряма проходить через точки.</p>
+     <p>Точка C <b>не належить</b> прямій a: <span class="kn">C ∉ a</span>.</p>
+     <p>Яка б не була пряма, є точки, що їй належать, і точки, що їй не належать.</p></div>
+     ${say('Знак <b>∈</b> схожий на букву «є»: точка <b>є</b> на прямій! А перекреслений <b>∉</b> — немає.')}`},
+   {type:'tap', rule:'r2', html:() => `<h3>Познач на малюнку</h3><p>Натисни <b>всі</b> точки, що належать прямій a.</p>`,
+    fig:() => svgF(320, 170, lineA + tapPts([[60,LA(60),'A'],[110,48,'D'],[150,LA(150),'B'],[215,125,'E'],[250,LA(250),'C'],[45,60,'K']]), 'пряма a і шість точок', 420), answer:[0,2,4], hint:'Точка належить прямій, якщо пряма проходить точно через неї.'},
+   chk('r2', 'Як записати: «пряма m не проходить через точку P»?', ['P ∉ m','P ∈ m','m ∈ P','m = P'], 0, 'Спочатку точка, потім знак, потім пряма.'),
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Пряма через дві точки</h3>
+     ${story('🖼️','Повісь планку на <b>один</b> цвях — вона крутиться куди завгодно. Забий <b>другий</b> — і планка завмерла. Два цвяхи задають рівно одне положення!')}
+     ${svgF(320, 124, [0,36,72,108,144].map(a => { const p = pol([75,62], 54, a), q = pol([75,62], 54, a + 180); return Ln(...p, ...q, CB, 2); }).join('') + D(75, 62, 'A', 24, -5, CO) + Ln(170, 95, 310, 35, CG) + D(200, 82.1, 'A', 0, -12, CO) + D(280, 47.9, 'B', 0, -12, CO), 'прямі через одну і через дві точки')}
+     <div class="rule"><p>Через <b>одну</b> точку проходить безліч прямих.</p><p>Через <b>будь-які дві точки</b> можна провести пряму, і до того ж <b>тільки одну</b>.</p>
+     <p>З <b>трьох точок на прямій</b> одна і тільки одна лежить <b>між</b> двома іншими.</p></div>
+     ${say('Тому двох букв вистачає, щоб назвати пряму: AB — вона така одна!')}`},
+   chk('r3', 'Точки A, B і C не лежать на одній прямій. Скільки прямих проведемо через кожні дві з них?', ['3','1','2','6'], 0, 'AB, BC і AC — по одній прямій на кожну пару.'),
+   {type:'choice', rule:'r3', html:() => `<h3>Перевір себе</h3>${segF([[60,'M'],[190,'K'],[270,'P']], [], {line:true, h:85, label:'точки M, K, P на прямій'})}<div class="qq">Яка точка лежить між двома іншими?</div>`, options:['K','M','P','такої немає'], answer:0, hint:'Подивись, яка точка має сусідів з обох боків.'},
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Перетин прямих</h3>
+     ${story('🚦','Дві прямі вулиці зустрічаються на <b>одному</b> перехресті. Щоб зустрітися вдруге, хоча б одна мусить повернути. А пряма не повертає!')}
+     ${figAB([], [])}
+     <div class="rule"><p>Якщо дві прямі мають <b>спільну точку</b>, вони <b>перетинаються</b> в цій точці. На малюнку прямі a і b перетинаються в точці T.</p>
+     <p>Дві <b>різні</b> прямі мають <b>не більше однієї</b> спільної точки. Якби їх було дві, прямі збіглися б (правило 3).</p></div>`},
+   bugq('r4', 'Прямі a і b різні, а перетинаються вони у <b>двох</b> точках: M і N.', ['Правильно','Ні: через M і N проходить лише одна пряма','Ні: точок має бути три'], 1, 'Пригадай правило 3: через дві точки проходить тільки одна пряма.'),
+   {type:'fill', rule:'r4', html:() => `<h3>Порахуй частини</h3><p>Намалюй у зошиті та порахуй, на скільки частин прямі ділять площину.</p>`, lines:[['Одна пряма: ',['2']],['Дві прямі, що перетинаються: ',['4']],['Три прямі через одну точку: ',['6']]], hint:'Кожна нова пряма через ту саму точку додає дві частини.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('П’ять завдань — п’ять букв!','think')}`, word:'ТОЧКА',
+    items:[{q:'Скільки прямих проходить через дві точки?', opts:[['1'],['2'],['безліч']]},{q:'Точка A лежить на прямій c. Запис:', opts:[['A ∈ c'],['A ∉ c'],['c ∈ A']]},{q:'Пряму позначають буквою', opts:[['d'],['D'],['5']]},{q:'Скільки спільних точок у двох різних прямих, що перетинаються?', opts:[['1'],['2'],['0']]},{q:'Фігури на площині вивчає', opts:[['планіметрія'],['алгебра'],['астрономія']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 2
+{ n:2, title:'Промінь. Доповняльні промені', video:0,
+  rules:[{id:'r1',name:'Промінь і його назва'},{id:'r2',name:'Доповняльні промені'},{id:'r3',name:'Скільки променів на прямій'}],
+  steps:[
+   warm('Скільки прямих можна провести через дві точки?', ['одну','дві','безліч','жодної'], 0, 'Через будь-які дві точки проходить лише одна пряма.'),
+   warm('Що означає запис K ∈ b?', ['точка K лежить на прямій b','точка K не лежить на прямій b','пряма K лежить на b','K більше за b'], 0, 'Знак ∈ читаємо «належить».'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Промінь</h3>
+     ${story('🔦','Увімкни ліхтарик: світло <b>починається</b> в лампочці й летить в один бік без кінця. Це і є промінь: початок є, кінця немає.')}
+     ${svgF(320, 104, Ln(50, 78, 310, 22) + D(50, 78, 'O', 0, 21, CO) + D(200, 45.7, 'K'), 'промінь OK')}
+     <div class="rule"><p>Точка ділить пряму на дві частини. Кожну частину разом із цією точкою називають <b>променем</b>, а точку — <b>початком</b> променя.</p>
+     <p>Промінь позначають <b>двома великими буквами</b>: <span class="kn">перша — початок</span>, друга — якась інша точка на промені. На малюнку — промінь <b><span class="kn">O</span>K</b>.</p></div>
+     ${say('Пряма AB і BA — одне й те саме. А промені AB і BA — <b>різні</b>: у них різні початки!','think')}`},
+   {type:'choice', rule:'r1', html:() => `<h3>Перевір себе</h3>${segF([[60,'A'],[160,'B'],[260,'C']], [], {line:true, h:85, label:'точки A, B, C на прямій'})}<div class="qq">Який промінь збігається з променем AB?</div>`, options:['AC','BA','CB','BC'], answer:0, hint:'Шукай промінь з тим самим початком A і в той самий бік.'},
+   bugq('r1', 'Промені MN і NM — той самий промінь, бо букви однакові!', ['Правильно','Ні: початок MN — точка M, а початок NM — точка N','Ні: променя NM не буває'], 1, 'Перша буква в назві променя — його початок.'),
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Доповняльні промені</h3>
+     ${story('🧭','Стань на прямій дорозі. Дивишся вперед — один промінь, озирнешся назад — другий. Старт у них спільний, а разом вони — уся дорога.')}
+     ${segF([[60,'C'],[160,'B'],[260,'D']], [], {line:true, h:85, label:'доповняльні промені BC і BD'})}
+     <div class="rule"><p>Два промені, що мають <b>спільний початок</b> і <b>доповнюють</b> один одного до прямої, називають <b>доповняльними</b>.</p>
+     <p>На малюнку BC і BD — доповняльні. Їхній спільний початок — точка B.</p></div>
+     ${say('Потрібні <b>обидві</b> умови: спільний початок <b>і</b> разом — пряма. Стрілки годинника о 6:00 — так, о 3:00 — ні!')}`},
+   {type:'sort', rule:'r2', html:() => `<h3>Доповняльні чи ні?</h3>${segF([[50,'A'],[130,'B'],[200,'C'],[280,'D']], [], {line:true, h:85, label:'точки A, B, C, D на прямій'})}`, bins:['Доповняльні','Ні'],
+    cards:[['BA і BC',0],['AB і CD',1],['CB і CD',0],['BC і BD',1],['AB і BA',1]], hint:'Перевір дві речі: чи однаковий початок і чи дивляться промені в протилежні боки.'},
+   chk('r2', 'Промені OA і OB доповняльні. Де лежить точка O?', ['між точками A і B','поза прямою AB','так, що A між O і B','так, що B між O і A'], 0, 'Промені розходяться з точки O в протилежні боки.'),
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Скільки променів на прямій</h3>
+     ${story('🚌','На прямій дорозі стоять зупинки. З кожної можна поїхати <b>в два боки</b>. Отже, напрямків удвічі більше, ніж зупинок.')}
+     ${segF([[80,'A'],[160,'B'],[240,'C']], [], {line:true, h:85, label:'три точки на прямій'})}
+     <div class="rule"><p>Кожна точка на прямій — початок <b>двох</b> променів. Якщо на прямій позначено <b>n</b> точок, утворюється <span class="kn">2 · n</span> променів.</p></div>
+     <div class="steps2"><div>3 точки → 2 · 3 = <b>6 променів</b></div><div>Наприклад, з точки B: промені BA і BC</div></div>
+     ${say('А якщо через точку O проходять дві прямі? З кожної прямої по 2 промені з початком O, разом <b>4</b>.')}`},
+   {type:'fill', rule:'r3', html:() => `<h3>Порахуй промені</h3>`, lines:[['4 точки на прямій: ',['8'],' променів'],['10 точок на прямій: ',['20'],' променів'],['16 променів: ',['8'],' точок']], hint:'Променів удвічі більше, ніж точок.'},
+   {type:'choice', rule:'r3', html:() => `<h3>Перевір себе</h3>${figAB([[60,'A'],[260,'B']], [[60,'C'],[260,'D']], [], 'O')}<div class="qq">Скільки променів з початком у точці O на малюнку?</div>`, options:['4','2','8','1'], answer:0, hint:'Рахуй напрямки з точки O: до A, B, C і D.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('Шість завдань — шість букв!','think')}`, word:'СВІТЛО',
+    items:[{q:'Початок променя PK', opts:[['P'],['K'],['його немає']]},{q:'Точка ділить пряму на … промені', opts:[['2'],['3'],['4']]},{q:'Доповняльні промені разом утворюють', opts:[['пряму'],['відрізок'],['коло']]},{q:'5 точок на прямій. Скільки променів?', opts:[['10'],['5'],['25']]},{q:'Доповняльний до променя OM має початок', opts:[['O'],['M'],['будь-який']]},{q:'Довжину променя', opts:[['виміряти не можна'],['міряють у см'],['міряють у градусах']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 3
+{ n:3, title:'Відрізок. Вимірювання відрізків', video:1,
+  rules:[{id:'r1',name:'Відрізок і його кінці'},{id:'r2',name:'Довжина і відстань'},{id:'r3',name:'Основна властивість вимірювання'},{id:'r4',name:'Рівні відрізки. Середина'}],
+  steps:[
+   warm('Скільки міліметрів в 1 см?', ['10','100','1000','1'], 0, '1 см = 10 мм.'),
+   warm('Промені AB і AC доповняльні. Яка точка лежить між двома іншими?', ['A','B','C','жодна'], 0, 'Спільний початок доповняльних променів — між точками.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Відрізок</h3>
+     ${story('✂️','Візьми нескінченну стрічку-пряму й двічі клацни ножицями. Шматок між розрізами — це <b>відрізок</b>, а місця розрізів — його <b>кінці</b>.')}
+     ${segF([[50,'C'],[150,'M'],[270,'D']], [], {h:85, label:'відрізок CD і точка M на ньому'})}
+     <div class="rule"><p><b>Відрізок</b> — частина прямої між двома її точками разом із цими точками. Точки C і D — <span class="kn">кінці відрізка</span>.</p>
+     <p>Відрізок CD і відрізок DC — те саме.</p><p>Точка M лежить між кінцями. Це <span class="kd">внутрішня точка</span> відрізка.</p></div>
+     ${say('Рахуй відрізки уважно: на малюнку їх <b>три</b> — CM, MD і весь CD!')}`},
+   chk('r1', 'На відрізку AB позначили точки C і D. Скільки всього відрізків з кінцями в точках A, B, C, D?', ['6','3','4','5'], 0, 'Порядок A, C, D, B: AC, AD, AB, CD, CB, DB.'),
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Довжина відрізка</h3>
+     ${story('🏃','«Скільки до школи навпростець?» — питаєш ти карту. Карта міряє <b>відстань</b> між двома точками: твоїм домом і школою.')}
+     ${rulerF(2, 7)}
+     <div class="rule"><p>Кожний відрізок має певну довжину, <b>більшу за нуль</b>. Одиниці: 1 мм, 1 см, 1 дм, 1 м, 1 км.</p>
+     <p><b>Відстань</b> між точками A і B — це довжина відрізка AB.</p>
+     <p style="text-align:center"><b>1 см = 10 мм, 1 дм = 10 см, 1 м = 10 дм, 1 км = 1000 м</b></p></div>
+     ${say('Лінійку можна прикласти не з нуля! На малюнку AB = 7 − 2 = <b>5 см</b>, а не 7.','think')}`},
+   {type:'fill', rule:'r2', html:() => `<h3>Перевір себе</h3>${rulerF(1, 9, 'K', 'P')}`, lines:[['KP = ',['8'],' см'],['KP = ',['80'],' мм'],['KP = ',['0,8'],' дм']], hint:'Відніми: 9 − 1. Потім переведи: 1 см = 10 мм, 1 дм = 10 см.'},
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Основна властивість вимірювання відрізків</h3>
+     ${story('🚆','Поїзд іде прямою колією з A до B через станцію C. На карті від A до C — 4 см, від C до B — 2 см. Увесь шлях — <b>сума</b>: 6 см.')}
+     ${segF([[40,'A'],[200,'C'],[280,'B']], [[40,200,'4 см'],[200,280,'2 см',1,CB],[40,280,'6 см',-1,CG]], {h:112, label:'точка C ділить відрізок AB'})}
+     <div class="rule"><p>Довжина відрізка дорівнює <b>сумі довжин частин</b>, на які він розбивається будь-якою його внутрішньою точкою.</p>
+     <p style="text-align:center;font-size:20px"><span class="kg">AB</span> = <span class="kn">AC</span> + <span class="kd">CB</span></p></div>
+     <div class="steps2"><div>Ціле = частина + частина</div><div>Частина = ціле − інша частина: AC = AB − CB</div></div>`},
+   {type:'fill', rule:'r3', html:() => `<h3>Перевір себе</h3><p>Точка K лежить між точками P і Q.</p>`, lines:[['PK = 5 дм, KQ = 8 дм. PQ = ',['13'],' дм'],['PQ = 11 см, KQ = 4 см. PK = ',['7'],' см']], hint:'Ціле PQ = PK + KQ. Щоб знайти частину, від цілого відніми другу частину.'},
+   bugq('r3', 'Точка C між A і B, AB = 9 см, AC = 5 см. Отже, CB = <b>9 + 5 = 14 см</b>!', ['Правильно','Ні: AB — ціле, тому CB = 9 − 5 = 4 см','Ні: CB = 9 см'], 1, 'Частина не може бути більшою за цілий відрізок.'),
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Рівні відрізки. Середина</h3>
+     ${story('🍫','Ділиш батончик з другом чесно, щоб ніхто не образився: ламати треба рівно <b>посередині</b>.')}
+     ${svgF(320, 85, Ln(40, 52, 280, 52) + Ln(100, 44, 100, 60, CO, 2.5) + Ln(220, 44, 220, 60, CO, 2.5) + D(40, 52, 'A', 0, 21) + D(160, 52, 'C', 0, 21) + D(280, 52, 'B', 0, 21) + T(100, 34, '2 см', CO, 15) + T(220, 34, '2 см', CO, 15), 'C — середина відрізка AB')}
+     <div class="rule"><p>Два відрізки називають <b>рівними</b>, якщо рівні їхні довжини. На малюнку їх позначають <b>однаковою кількістю рисочок</b>. Більший той відрізок, чия довжина більша.</p>
+     <p><b>Середина відрізка</b> — точка відрізка, яка ділить його <b>навпіл</b>: AC = CB = AB : 2.</p>
+     <p>Якщо відрізки рівні, то й їхні половини рівні, і навпаки.</p></div>`},
+   {type:'dial', rule:'r4', html:() => `<h3>Знайди середину</h3><p>Постав точку M <b>посередині</b> відрізка AB. Тягни по малюнку або рухай повзунок.</p>`, draw:v => rulerF(1, 8, 'A', 'B', v), drag:'ruler', min:1, max:8, step:.1, start:2, need:4.5, tol:.1, name:'положення точки M', hint:'Довжина AB = 8 − 1 = 7 см, половина — 3,5 см. Відклади 3,5 см від точки A.'},
+   {type:'fill', rule:'r4', html:() => `<h3>Перевір себе</h3><p>M — середина відрізка AB.</p>`, lines:[['AB = 13 см. AM = ',['6,5'],' см'],['MB = 2,4 дм. AB = ',['4,8'],' дм']], hint:'Половина = ціле : 2. Ціле = половина · 2.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('П’ять завдань — п’ять букв!','think')}`, word:'КІНЦІ',
+    items:[{q:'3 см 7 мм = … мм', opts:[['37'],['307'],['10']]},{q:'C між A і B, AC = 6, CB = 7. AB = ?', opts:[['13'],['1'],['42']]},{q:'AB = 20 см, AC = 12 см, C між A і B. CB = ?', opts:[['8 см'],['32 см'],['6 см']]},{q:'M — середина AB = 30 см. MB = ?', opts:[['15 см'],['60 см'],['10 см']]},{q:'На відрізку позначили одну внутрішню точку. Скільки всього відрізків?', opts:[['3'],['2'],['1']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 4
+{ n:4, title:'Задачі на відрізки', video:3,
+  rules:[{id:'r1',name:'Чи лежать точки на одній прямій'},{id:'r2',name:'Задачі з рівнянням'},{id:'r3',name:'Задачі на відношення'},{id:'r4',name:'Відрізки, що накладаються'},{id:'r5',name:'Два випадки'}],
+  steps:[
+   warm('Розв’яжи: 2x + 4 = 18', ['7','11','9','14'], 0, '2x = 14, x = 7.'),
+   warm('C лежить між A і B. AB = 10 см, AC = 3 см. CB = ?', ['7 см','13 см','3 см','30 см'], 0, 'Частина = ціле − частина: 10 − 3.'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Чи лежать три точки на одній прямій</h3>
+     ${story('🗺️','Від дому до школи 6 кварталів, від школи до парку 4. Якщо навпростець від дому до парку рівно 10, то школа <b>по дорозі</b>. Якщо менше, через школу ти робиш гак!')}
+     ${svgF(320, 142, Ln(20, 30, 300, 30) + D(20, 30, 'A') + D(188, 30, 'K') + D(300, 30, 'B') + T(104, 50, '6', CO, 15) + T(244, 50, '4', CO, 15) + Ln(20, 128, 185, 84, CO) + Ln(185, 84, 300, 128, CO) + Ln(20, 128, 300, 128) + D(20, 128, 'A', 0, -13) + D(185, 84, 'K') + D(300, 128, 'B', 0, -13), 'точки на одній прямій і не на одній прямій')}
+     <div class="rule"><p>Знайди <b>найбільший</b> з трьох відрізків і порівняй його із <b>сумою двох інших</b>.</p>
+     <p><span class="kg">Рівні</span> — точки лежать на одній прямій. Між іншими лежить точка, якої <b>немає</b> в назві найбільшого відрізка.</p><p><span class="kn">Не рівні</span> — точки не лежать на одній прямій.</p></div>
+     <div class="steps2"><div>AB = 10, AK = 6, KB = 4: 10 = 6 + 4 ✓ K між A і B</div><div>AB = 9, AK = 6, KB = 5: 9 ≠ 6 + 5 ✗</div></div>`},
+   {type:'sort', rule:'r1', html:() => `<h3>На одній прямій?</h3><p>Дано довжини відрізків AB, BC і AC.</p>`, bins:['Так','Ні'],
+    cards:[['7; 5; 12',0],['7; 5; 11',1],['3; 10; 7',0],['6; 6; 6',1],['2,5; 4; 1,5',0]], hint:'Найбільше число має дорівнювати сумі двох інших.'},
+   chk('r1', 'PK = 12 см, KM = 5 см, PM = 7 см. Яка точка лежить між двома іншими?', ['M','P','K','точки не на одній прямій'], 0, 'Найбільший PK: 12 = 7 + 5. У його назві немає M.'),
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Позначаємо меншу частину через x</h3>
+     ${story('🥖','Багет 21 см розламали так, що один шматок на 5 см довший. «Зайві» 5 см відклади, решту поділи навпіл. Рівняння робить те саме!')}
+     ${segF([[40,'A'],[190,'K'],[280,'B']], [[40,190,'x + 5'],[190,280,'x',1,CB],[40,280,'21 см',-1,CG]], {h:112, label:'точка K на відрізку AB'})}
+     <div class="rule"><p><b>1)</b> Меншу частину позначаємо <span class="kd">x</span>.</p><p><b>2)</b> Другу виражаємо: «на 5 більша» — <span class="kn">x + 5</span>; «у 5 разів більша» — <span class="kn">5x</span>.</p>
+     <p><b>3)</b> Складаємо рівняння: частина + частина = ціле.</p></div>
+     <div class="steps2"><div>x + (x + 5) = 21; 2x = 16; x = 8</div><div>KB = <b>8 см</b>, AK = 8 + 5 = <b>13 см</b></div></div>
+     ${say('Перевір: 8 + 13 = 21 ✓ і 13 більше за 8 на 5 ✓')}`},
+   {type:'fill', rule:'r2', html:() => `<h3>Розв’яжи по кроках</h3><p>Точка C належить відрізку AB = 26 см. AC на 8 см більший за CB. Нехай CB = x.</p>`, lines:[['x + (x + 8) = ',['26']],['CB = x = ',['9'],' см'],['AC = ',['17'],' см']], hint:'2x = 26 − 8 = 18, тоді x = 9, а друга частина на 8 більша.'},
+   bugq('r2', 'AB = 20 см, AC <b>у 3 рази</b> більший за CB. Рівняння: x + (x + 3) = 20.', ['Правильно','Ні: «у 3 рази» — це 3x, тому x + 3x = 20','Ні: x · 3 = 20'], 1, '«На 3» — додаємо, «у 3 рази» — множимо.'),
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Відношення — це рівні частини</h3>
+     ${story('🎨','Щоб отримати свій відтінок зеленого, змішай синю й жовту фарбу 3 : 2. Це 3 однакові порції синьої та 2 такі самі порції жовтої. Разом 5 порцій.')}
+     ${svgF(320, 112, Ln(40, 52, 280, 52) + [88,136,232].map(x => Ln(x, 45, x, 59, CI, 2)).join('') + `<path d="M42 33 V26 H182 V33" fill="none" stroke="${CO}" stroke-width="2"/><path d="M186 33 V26 H278 V33" fill="none" stroke="${CB}" stroke-width="2"/><path d="M42 77 V84 H278 V77" fill="none" stroke="${CG}" stroke-width="2"/>` + T(112, 20, '3 частини', CO, 15) + T(232, 20, '2 частини', CB, 15) + T(160, 101, '16 см', CG, 15) + D(40, 52, 'A', 0, 21) + D(184, 52, 'C', 0, 21) + D(280, 52, 'B', 0, 21), 'відрізок з п’яти рівних частин')}
+     <div class="rule"><p>Якщо AC : CB = 3 : 2, то AC = <span class="kn">3x</span>, CB = <span class="kd">2x</span>, де x — одна частина.</p><p>Рівняння: 3x + 2x = AB.</p></div>
+     <div class="steps2"><div>5x = 16; x = 3,2 см</div><div>AC = 3 · 3,2 = <b>9,6 см</b>; CB = 2 · 3,2 = <b>6,4 см</b></div></div>`},
+   {type:'fill', rule:'r3', html:() => `<h3>Розв’яжи по кроках</h3><p>Точка M ділить відрізок CD = 36 см так, що CM : MD = 4 : 5.</p>`, lines:[['Усього частин: ',['9']],['Одна частина: ',['4'],' см'],['CM = ',['16'],' см, MD = ',['20'],' см']], hint:'4 + 5 = 9 частин; 36 : 9 — одна частина.'},
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Відрізки, що накладаються</h3>
+     ${story('🧣','Два шарфи, 26 см і 33 см, поклали на полицю 45 см від різних країв. Разом 59 см, а полиця лише 45. Отже, 14 см — там, де шарфи лежать <b>один на одному</b>.')}
+     ${segF([[40,'A'],[104,'D'],[179,'C'],[280,'B']], [[40,179,'26 см'],[104,280,'33 см',-1,CB]], {h:112, label:'відрізки AC і DB накладаються'})}
+     <div class="rule"><p>Точки C і D лежать на відрізку AB, а відрізки AC і BD мають <b>спільну частину</b> CD. Сума AC + BD рахує CD <b>двічі</b>, тому</p>
+     <p style="text-align:center;font-size:20px">CD = AC + BD − AB</p></div>
+     <div class="steps2"><div>AB = 45, AC = 26, BD = 33</div><div>CD = 26 + 33 − 45 = <b>14 см</b></div></div>`},
+   chk('r4', 'Точки C і D належать відрізку AB = 18 см. AC = 12 см, BD = 10 см. Знайди CD.', ['4 см','22 см','2 см','8 см'], 0, 'CD = 12 + 10 − 18.'),
+
+   {type:'card', rule:'r5', html:() => `<h3>Правило 5. Перевір обидва випадки</h3>
+     ${story('📱','Ви з другом на одній прямій вулиці. Друг за 5 кварталів від зупинки, ти — за 2. Між вами 7 кварталів, якщо ви <b>по різні боки</b> зупинки, або 3, якщо <b>по один</b>.')}
+     ${segF([[40,'A'],[190,'M'],[250,'N']], [[40,190,'5'],[190,250,'2',1,CB]], {line:true, h:80, label:'M між A і N'})}
+     ${segF([[40,'A'],[130,'N'],[190,'M']], [[40,190,'5'],[130,190,'2',-1,CB]], {line:true, h:104, label:'N між A і M'})}
+     <div class="rule"><p>Якщо в умові <b>не сказано</b>, яка точка лежить між іншими, розглянь <b>усі випадки</b>.</p>
+     <p>AM = 5, MN = 2: <b>AN = 5 + 2 = 7</b> або <b>AN = 5 − 2 = 3</b>. Задача має два розв’язки.</p></div>
+     ${say('Слова «лежать на одній прямій» без малюнка — сигнал: шукай другий випадок!','think')}`},
+   {type:'fill', rule:'r5', html:() => `<h3>Знайди обидва розв’язки</h3><p>Точки B, C і K лежать на одній прямій. BC = 9 см, CK = 4 см.</p>`, lines:[['Більше: BK = ',['13'],' см'],['Менше: BK = ',['5'],' см']], hint:'C між B і K — додаємо. K між B і C — віднімаємо.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('Шість завдань — шість букв!','think')}`, word:'ЗАДАЧА',
+    items:[{q:'AB = 8, BC = 3, AC = 11. Між іншими точка', opts:[['B'],['A'],['C']]},{q:'x + (x + 2) = 14. x = ?', opts:[['6'],['7'],['8']]},{q:'x + 4x = 35. x = ?', opts:[['7'],['5'],['8']]},{q:'2 : 5, усього 21 см. Менша частина?', opts:[['6 см'],['15 см'],['3 см']]},{q:'C і D на відрізку AB = 10. AC = 7, BD = 6. CD = ?', opts:[['3'],['13'],['1']]},{q:'Різні точки A, M, N на прямій. AM = MN = 6. AN = ?', opts:[['12'],['6'],['0']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 5
+{ n:5, title:'Кут. Вимірювання кутів', video:2,
+  rules:[{id:'r1',name:'Кут, вершина, сторони'},{id:'r2',name:'Градуси і види кутів'},{id:'r3',name:'Мінути і секунди'},{id:'r4',name:'Порівняння кутів'},{id:'r5',name:'Кути на годиннику'}],
+  steps:[
+   warm('Два промені мають спільний початок і утворюють пряму. Це промені…', ['доповняльні','рівні','паралельні','короткі'], 0, 'Доповняльні промені доповнюють один одного до прямої.'),
+   warm('Скільки хвилин в 1 годині?', ['60','100','24','30'], 0, 'Це число сьогодні ще знадобиться!'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Кут, вершина, сторони</h3>
+     ${story('💻','Відкрий ноутбук: кришка й клавіатура — дві <b>сторони</b> кута, а місце, де вони з’єднані, — його <b>вершина</b>.')}
+     ${angF({o:[60,140], r:200, h:166, rays:[[0,'A'],[38,'B']], arcs:[[0,38,34,'']], label:'кут AOB'})}
+     <div class="rule"><p><b>Кут</b> — геометрична фігура, що складається з двох променів, які виходять з однієї точки. Промені — <span class="kd">сторони кута</span>, їхній спільний початок — <span class="kn">вершина</span>.</p>
+     <p>Позначення: ∠O, або ∠AOB, або ∠BOA. Буква вершини завжди <b>посередині</b>.</p>
+     <p><b>Розгорнутий кут</b> — кут, сторони якого є доповняльними променями.</p></div>`},
+   {type:'fill', rule:'r1', html:() => `<h3>Порахуй кути</h3>${angF({rays:[[15,'A'],[70,'B'],[140,'C']], label:'три промені з точки O'})}<p>З точки O виходять три промені. Не забудь про кут, складений з двох менших.</p>`, lines:[['Усього кутів: ',['3']]], hint:'∠AOB, ∠BOC і великий ∠AOC.'},
+   chk('r1', 'Назви вершину і сторони кута MKP.', ['вершина K, сторони KM і KP','вершина M, сторони MK і MP','вершина P, сторони PK і PM','вершина K, сторони MK і PK'], 0, 'Вершина — середня буква. Обидві сторони-промені починаються у вершині.'),
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Градуси і види кутів</h3>
+     ${story('🛹','Скейтер робить розворот на 180° і їде назад. Це <b>розгорнутий</b> кут. Поділи його на 180 однакових скибочок — кожна матиме <b>1 градус</b>.')}
+     ${protF([[0,'A',CB],[50,'B']])}
+     <div class="rule"><p><b>Градус (1°)</b> — кут, що становить ${f(1,180)} розгорнутого. Кути вимірюють <b>транспортиром</b>. На малюнку ∠AOB = 50°.</p>
+     <p>Кожний кут має градусну міру, більшу за нуль.</p>
+     <table class="comp"><tr><td>гострий</td><td>менший від 90°</td></tr><tr><td>прямий</td><td>дорівнює 90°</td></tr><tr><td>тупий</td><td>більший за 90°, менший від 180°</td></tr><tr><td>розгорнутий</td><td>дорівнює 180°</td></tr></table></div>`},
+   {type:'dial', rule:'r2', html:() => `<h3>Побудуй кут 110°</h3><p>Поверни промінь OB так, щоб ∠AOB = <b>110°</b>. Тягни по малюнку або рухай повзунок.</p>`, draw:v => protF([[0,'A',CB],[v,'B']]), drag:'angle', min:5, max:175, step:1, start:40, need:110, tol:2, name:'поворот променя OB', hint:'Рахуй від променя OA (від нуля праворуч): 90° — угорі, 110° — ще 20° ліворуч.'},
+   {type:'sort', rule:'r2', html:() => `<h3>Розклади кути</h3>`, bins:['Гострий','Прямий','Тупий','Розгорнутий'],
+    cards:[['91°',2],['90°',1],['8°',0],['180°',3],['179°',2],['89°',0]], hint:'Порівнюй з 90° і 180°.'},
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Мінути і секунди</h3>
+     ${story('🛰️','Координати на карті записують у градусах, мінутах і секундах. Але це не час! Градус ділять на 60 <b>мінут</b>, а мінуту — на 60 <b>секунд</b>.')}
+     <div class="jump" style="font-size:24px"><b>1° = 60′</b>, &nbsp; <b>1′ = 60″</b></div>
+     <div class="rule"><p><b>Мінута (′)</b> — ${f(1,60)} градуса. <b>Секунда (″)</b> — ${f(1,60)} мінути.</p><p>Додаємо: <b>60 мінут міняємо на 1 градус</b>. Віднімаємо: якщо мінут бракує, <b>розмінюємо 1 градус на 60 мінут</b>.</p></div>
+     <div class="steps2"><div>5°40′ + 3°35′ = 8°75′ = <b>9°15′</b></div><div>40°10′ − 12°30′ = 39°70′ − 12°30′ = <b>27°40′</b></div></div>
+     ${say('Усе як на годиннику: 75 хвилин — це 1 година 15 хвилин!')}`},
+   {type:'fill', rule:'r3', html:() => `<h3>Перевір себе</h3>`, lines:[['4°15′ = ',['255'],'′'],['12°50′ + 6°25′ = ',['19'],'° ',['15'],'′'],['30°20′ − 11°45′ = ',['18'],'° ',['35'],'′']], hint:'4° = 240′. 50′ + 25′ = 75′ = 1°15′. 30°20′ = 29°80′.'},
+   bugq('r3', '2° = <b>200′</b>, бо треба дописати два нулі!', ['Правильно','Ні: 2° = 2 · 60 = 120′','Ні: 2° = 20′'], 1, 'В одному градусі 60 мінут, а не 100.'),
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Порівняння кутів</h3>
+     ${story('🍕','Піцу діаметром 30 см і піцу 45 см розрізали на 8 частин. Шматки різні за довжиною, а <b>кут</b> при вершині однаковий! Кут — це розхил, а не довжина сторін.')}
+     <div class="angs">${angF({w:150, h:116, o:[20,90], r:70, rays:[[0,''],[50,'']], arcs:[[0,50,22,'50°']], name:'M', label:'кут M'})}${angF({w:150, h:116, o:[14,90], r:112, rays:[[0,''],[50,'']], arcs:[[0,50,22,'50°']], name:'K', label:'кут K'})}</div>
+     <div class="rule"><p>Два кути називають <b>рівними</b>, якщо в них однакові градусні міри: ∠M = ∠K.</p><p>З двох кутів <b>більший</b> той, градусна міра якого більша.</p><p>На малюнку рівні кути позначають однаковою кількістю дужок.</p></div>`},
+   bugq('r4', 'Продовжу сторони кута 30° удвічі, і вийде кут <b>60°</b>!', ['Правильно','Ні: довжина сторін не впливає, кут лишиться 30°','Ні: вийде 15°'], 1, 'Кут вимірює розхил між променями.'),
+   {type:'order', rule:'r4', html:() => `<h3>Від найменшого до найбільшого</h3><p>Натискай кути по черзі.</p>`, items:['58°50′','59°','прямий кут','90°30′','розгорнутий кут'], hint:'58°50′ — це трохи менше ніж 59°. Прямий — 90°, розгорнутий — 180°.'},
+
+   {type:'card', rule:'r5', html:() => `<h3>Правило 5. Кути на годиннику</h3>
+     ${story('🕓','О 4:00 між стрілками 4 «годинні скибки». Повне коло — 360°, скибок 12, тож одна скибка — 30°.')}
+     <div class="pic">${clockSvg(4, 0, 130)}</div>
+     <div class="rule"><p>Між сусідніми числами на циферблаті <b>360° : 12 = 30°</b>.</p><p>О цілій годині рахуй <b>найкоротший</b> шлях між стрілками. О 4:00: 4 · 30° = <b>120°</b>. О 9:00: 3 · 30° = <b>90°</b>.</p>
+     <p>Хвилинна стрілка за 1 хв повертається на <b>6°</b>, годинна — на <b>0,5°</b>.</p></div>`},
+   {type:'fill', rule:'r5', html:() => `<h3>Перевір себе</h3><div class="pic">${clockSvg(2, 0, 110)}${clockSvg(7, 0, 110)}</div>`, lines:[['О 2:00 кут ',['60'],'°'],['О 7:00 кут ',['150'],'°']], hint:'О 7:00 коротший шлях між стрілками — 5 скибок, а не 7.'},
+   {type:'cipher', html:() => `<h3>Фінал: розшифруй слово</h3>${say('Шість завдань — шість букв!','think')}`, word:'ГРАДУС',
+    items:[{q:'Вершина ∠CDE', opts:[['D'],['C'],['E']]},{q:'Кут 134°', opts:[['тупий'],['гострий'],['прямий']]},{q:'6° = … мінут', opts:[['360'],['600'],['60']]},{q:'Кут між стрілками о 3:00', opts:[['90°'],['30°'],['45°']]},{q:'Сторони розгорнутого кута — промені', opts:[['доповняльні'],['короткі'],['що збігаються']]},{q:'20°30′ + 10°40′', opts:[['31°10′'],['30°10′'],['30°50′']]}]},
+   {type:'done'}]},
+
+// ---------------------------------------------------------------- 6
+{ n:6, title:'Властивість кутів. Бісектриса', video:2,
+  rules:[{id:'r1',name:'Основна властивість вимірювання кутів'},{id:'r2',name:'Бісектриса кута'},{id:'r3',name:'Задачі з рівнянням і відношенням'},{id:'r4',name:'Складніші задачі'}],
+  steps:[
+   warm('Скільки градусів у розгорнутому куті?', ['180°','90°','360°','100°'], 0, 'Його сторони — доповняльні промені.'),
+   warm('C лежить між A і B, AC = 4 см, CB = 6 см. AB = ?', ['10 см','2 см','24 см','6 см'], 0, 'З кутами сьогодні буде так само: ціле = частина + частина!'),
+
+   {type:'card', rule:'r1', html:() => `<h3>Правило 1. Основна властивість вимірювання кутів</h3>
+     ${story('🍰','Шматок торта з кутом 125° розрізали від центра на два: 85° і 40°. Торта більше не стало: <b>85° + 40° = 125°</b>.')}
+     ${angF({rays:[[10,'A'],[95,'M',CO],[135,'B']], arcs:[[10,95,34,'85°'],[95,135,44,'40°',CB]], label:'промінь OM ділить кут AOB'})}
+     <div class="rule"><p>Градусна міра кута дорівнює <b>сумі градусних мір кутів</b>, на які його розбиває будь-який промінь, що проходить <b>між його сторонами</b>.</p>
+     <p style="text-align:center;font-size:20px">∠AOB = ∠AOM + ∠MOB</p>
+     <p>Промінь <b>проходить між сторонами</b> кута, якщо виходить з його вершини й лежить у його внутрішній області.</p></div>
+     ${say('Упізнаєш? Це та сама властивість, що й у відрізків: <b>ціле = частина + частина</b>!')}`},
+   {type:'fill', rule:'r1', html:() => `<h3>Перевір себе</h3><p>Промінь OK проходить між сторонами кута BOC.</p>`, lines:[['∠BOK = 36°, ∠KOC = 47°. ∠BOC = ',['83'],'°'],['∠BOC = 105°, ∠BOK = 62°. ∠KOC = ',['43'],'°']], hint:'Ціле — додаємо частини. Частина — від цілого віднімаємо іншу частину.'},
+   bugq('r1', '∠ABC = 50°, ∠ABK = 65°. Промінь BK проходить <b>між сторонами</b> кута ABC.', ['Правильно','Ні: частина не може бути більшою за цілий кут','Ні: ∠ABK має бути 90°'], 1, 'Якби BK був усередині, то ∠ABK був би менший від ∠ABC.'),
+
+   {type:'card', rule:'r2', html:() => `<h3>Правило 2. Бісектриса кута</h3>
+     ${story('✈️','Складаєш паперовий літачок: згинаєш кут аркуша навпіл, і лінія згину — це <b>бісектриса</b>. Дві половинки збіглися!')}
+     ${angF({rays:[[15,'A'],[55,'P',CO],[95,'B']], o:[90,145], arcs:[[15,55,36,'40°'],[55,95,36,'40°']], label:'OP — бісектриса кута AOB'})}
+     <div class="rule"><p><b>Бісектриса кута</b> — <span class="kn">промінь</span>, який виходить з вершини кута й ділить його <b>навпіл</b>.</p>
+     <p style="text-align:center;font-size:20px">∠AOP = ∠POB = ∠AOB : 2</p><p>Якщо кути рівні, то й їхні половини рівні, і навпаки.</p></div>
+     ${say('Запам’ятовувалка: «Бісектриса — це криса, що бігає по кутах і ділить їх навпіл» 🐀')}`},
+   {type:'dial', rule:'r2', html:() => `<h3>Проведи бісектрису</h3><p>∠AOB = 130°. Поверни промінь OP так, щоб він став <b>бісектрисою</b>.</p>`, draw:v => protF([[0,'A',CB],[130,'B',CB],[v,'P']]), drag:'angle', min:5, max:125, step:1, start:20, need:65, tol:2, name:'поворот променя OP', hint:'Половина від 130° — це 65°. Знайди середину між 60 і 70.'},
+   {type:'fill', rule:'r2', html:() => `<h3>Перевір себе</h3><p>OP — бісектриса кута AOB.</p>`, lines:[['∠AOB = 74°. ∠AOP = ',['37'],'°'],['∠POB = 58°. ∠AOB = ',['116'],'°'],['∠AOB = 25°. ∠AOP = ',['12,5'],'°']], hint:'Половина = кут : 2. Весь кут = половина · 2.'},
+
+   {type:'card', rule:'r3', html:() => `<h3>Правило 3. Кути, рівняння і відношення</h3>
+     ${story('🎭','Прожектор на сцені світить під кутом 135°, а промінь лазера ділить це світло 3 : 2. Такі задачі розв’язують <b>точно так</b>, як про відрізки!')}
+     ${angF({rays:[[0,'M'],[81,'P',CO],[135,'B']], arcs:[[0,81,34,'3x'],[81,135,44,'2x',CB]], name:'Q', label:'промінь QP ділить кут MQB'})}
+     <div class="rule"><p><b>«На 20° більший»:</b> x + (x + 20) = ціле.</p><p><b>«У 4 рази більший»:</b> x + 4x = ціле.</p><p><b>«Відносяться як 3 : 2»:</b> 3x + 2x = ціле.</p></div>
+     <div class="steps2"><div>∠MQB = 135°, частини 3 : 2</div><div>5x = 135; x = 27</div><div>Кути 3 · 27 = <b>81°</b> і 2 · 27 = <b>54°</b></div></div>`},
+   {type:'fill', rule:'r3', html:() => `<h3>Розв’яжи по кроках</h3><p>Промінь AC ділить кут MAN = 100° так, що ∠MAC на 16° більший за ∠CAN.</p>`, lines:[['2x = 100 − 16 = ',['84']],['∠CAN = x = ',['42'],'°'],['∠MAC = ',['58'],'°']], hint:'Менший кут x = 84 : 2. Більший — на 16° більший.'},
+   chk('r3', 'Промінь ділить прямий кут на два, один з них удвічі більший за другий. Знайди менший.', ['30°','45°','60°','15°'], 0, 'x + 2x = 90°, 3x = 90°.'),
+
+   {type:'card', rule:'r4', html:() => `<h3>Правило 4. Два секретні прийоми</h3>
+     ${story('🔓','Складна задача — як замок із двома ключами. Один ключ — <b>накладання</b>, другий — <b>розгорнутий кут</b>.')}
+     ${angF({o:[150,140], r:125, h:165, rays:[[0,'C'],[180,'A',CG],[35,'P',CO],[70,'B']], arcs:[[0,35,46,''],[35,70,46,''],[35,180,28,'?',CG]], label:'бісектриса і продовження сторони'})}
+     <div class="rule"><p><b>Накладання.</b> Якщо ∠AOK і ∠LOB накладаються всередині ∠AOB, то спільна частина ∠LOK = ∠AOK + ∠LOB − ∠AOB.</p>
+     <p><b>Продовження сторони.</b> Сторона кута та її продовження за вершину утворюють <b>180°</b>. Тому кут між бісектрисою і продовженням сторони = 180° − половина кута.</p></div>
+     <div class="steps2"><div>∠BOC = 70°, OP — бісектриса, OA — продовження OC</div><div>∠AOP = 180° − 35° = <b>145°</b></div></div>`},
+   {type:'fill', rule:'r4', html:() => `<h3>Використай обидва прийоми</h3>`, lines:[['Розгорнутий ∠AOB поділено променями OK і OL. ∠AOK = 120°, ∠BOL = 95°. ∠LOK = ',['35'],'°'],['Кут 50°. Його бісектриса з продовженням сторони утворює ',['155'],'°']], hint:'120 + 95 − 180. Для другого: половина кута — 25°, 180 − 25.'},
+   {type:'cipher', html:() => `<h3>Фінал теми: розшифруй слово</h3>${say('Останній шифр! П’ять завдань — п’ять букв.','think')}`, word:'УСПІХ',
+    items:[{q:'Бісектриса ділить кут 90° на кути по', opts:[['45°'],['30°'],['90°']]},{q:'OC між сторонами ∠AOB. ∠AOC = 33°, ∠COB = 27°. ∠AOB = ?', opts:[['60°'],['6°'],['50°']]},{q:'Розгорнутий кут поділено 1 : 3. Менший?', opts:[['45°'],['60°'],['135°']]},{q:'Половина кута 71°. Весь кут?', opts:[['142°'],['35,5°'],['109°']]},{q:'Бісектриса кута — це', opts:[['промінь'],['відрізок'],['точка']]}]},
+   {type:'done'}]},
+];
+
+// ===== Практика. num — число, one — один варіант (перший правильний), multi — кілька, tf — правда/неправда, pairs — відповідність
+const num = (text, a, why, fig) => ({type:'num', text, answer:String(a).replace('.', ','), why, fig});
+const one = (text, options, why, fig) => ({type:'one', text, options, answer:options[0], why, fig});
+const multi = (text, yes, no, why, fig) => ({type:'multi', text, options:[...yes, ...no], answer:yes, why, fig});
+const tf = (text, v, why, fig) => ({type:'tf', text, answer:v ? 'Правда' : 'Неправда', why, fig});
+const pairs = (text, p, why, fig) => ({type:'match', text, pairs:p, answer:'', why, fig});
+const lineOf = (...l) => segF(l.map((x, i) => [45 + i * 230 / (l.length - 1), x]), [], {line:true, h:85, label:'точки на прямій'});
+const segOf = (...l) => segF(l.map((x, i) => [35 + i * 250 / (l.length - 1), x]), [], {h:85, label:'відрізок з точками'});
+const KINDS = ['гострий','прямий','тупий','розгорнутий'], kind = k => [KINDS[k], ...KINDS.filter((_, i) => i !== k)];
+const figS1 = figA([[90,'A']], [[60,60,'D'],[220,120,'E'],[250,30,'K']]);
+const figS1b = figA([[60,'A'],[160,'B'],[250,'C']], [[120,50,'M']]);
+const figX = figAB([[60,'A'],[260,'B']], [[50,'C'],[260,'D']], [[175,30,'K']]);
+const mid2 = segF([[40,'A'],[100,'D'],[160,'C'],[280,'B']], [], {h:85, label:'відрізок AB, точки D і C'});
+const mid3 = segF([[35,'A'],[160,'C'],[222.5,'K'],[285,'B']], [], {h:85, label:'відрізок AB, точки C і K'});
+
+const P = [
+{ L1:{ A:[
+  one('Що вивчає планіметрія?', ['властивості фігур на площині','властивості чисел','лише просторові тіла','розв’язування рівнянь'], 'Планіметрія — частина геометрії про фігури на площині.'),
+  one('Як позначають точку?', ['великою латинською буквою','малою латинською буквою','двома малими буквами','цифрою'], 'Точки: A, B, C. Малою буквою позначають прямі.'),
+  one('Яка з точок належить прямій a?', ['A','D','E','K'], 'Пряма a проходить лише через точку A.', figS1),
+  num('Скільки прямих можна провести через дві різні точки?', 1, 'Через будь-які дві точки проходить пряма, і тільки одна.'),
+  one('Що означає запис C ∉ AB, якщо AB — пряма?', ['точка C не лежить на прямій AB','точка C лежить на прямій AB','C — середина AB','пряма AB проходить через C'], '∉ — «не належить».'),
+  one('У якій точці перетинаються прямі a і b?', ['T','K','A','C'], 'T — спільна точка обох прямих.', figX)],
+ B:[
+  one('Як називають науку про властивості геометричних фігур?', ['геометрія','арифметика','географія','астрономія'], 'Геометрія — наука про властивості геометричних фігур.'),
+  one('Яким записом можна позначити пряму?', ['b','B','7','bcd'], 'Пряму позначають малою буквою або двома великими.'),
+  one('Яка з точок НЕ належить прямій a?', ['M','A','B','C'], 'Точка M лежить збоку від прямої.', figS1b),
+  tf('Через одну точку можна провести безліч прямих.', true, 'Пряма може «крутитися» навколо однієї точки.'),
+  one('Як записати: «точка M належить прямій b»?', ['M ∈ b','M ∉ b','b ∈ M','M = b'], 'Спочатку точка, потім ∈, потім пряма.'),
+  num('Скільки спільних точок мають дві різні прямі, що перетинаються?', 1, 'Якби їх було дві, прямі збіглися б.')]},
+ L2:{ A:[
+  multi('Познач усі точки, що належать прямій a.', ['A','B','T'], ['C','D','K'], 'Точка T належить обом прямим, тому її теж рахуємо.', figX),
+  one('Яка точка лежить між двома іншими?', ['K','M','P','жодна'], 'З обох боків від K є точки M і P.', lineOf('M','K','P')),
+  num('На прямій позначено точки A, B і C. Скількома способами можна назвати цю пряму двома буквами?', 6, 'AB, BA, AC, CA, BC, CB.'),
+  num('Точки A, B і C не лежать на одній прямій. Скільки прямих можна провести через кожні дві з них?', 3, 'AB, BC, AC.'),
+  num('На скільки частин ділять площину дві прямі, що перетинаються?', 4, 'Як знак «плюс»: чотири частини.'),
+  pairs('Зістав запис і його зміст.', [['M ∈ a','точка M лежить на прямій a'],['M ∉ a','точка M не лежить на прямій a'],['AB','пряма через точки A і B']], '∈ — належить, ∉ — не належить.')],
+ B:[
+  multi('Познач усі точки, що належать прямій b.', ['C','D','T'], ['A','B','K'], 'Точка T належить обом прямим, тому її теж рахуємо.', figX),
+  one('Яка точка лежить між двома іншими?', ['E','F','D','жодна'], 'З обох боків від E є точки F і D.', lineOf('F','E','D')),
+  num('На прямій позначено лише точки M і N. Скількома способами можна назвати її двома буквами?', 2, 'MN і NM.'),
+  num('Точки A, B і C лежать на одній прямій. Скільки різних прямих можна провести через кожні дві з них?', 1, 'AB, BC і AC — це та сама пряма.'),
+  num('На скільки частин ділить площину одна пряма?', 2, 'По один бік і по другий бік прямої.'),
+  pairs('Зістав запис і його зміст.', [['K ∈ c','пряма c проходить через точку K'],['K ∉ c','пряма c не проходить через точку K'],['KP','пряма через точки K і P']], '«Точка належить прямій» і «пряма проходить через точку» — те саме.')]},
+ L3:{ A:[
+  num('Дано 4 точки, жодні три з них не лежать на одній прямій. Скільки прямих можна провести через кожні дві?', 6, 'З кожної точки 3 прямі, але кожну пораховано двічі: 4 · 3 : 2 = 6.'),
+  num('Три прямі проходять через одну точку. На скільки частин вони ділять площину?', 6, 'Дві прямі дають 4 частини, третя через ту саму точку додає ще 2.'),
+  num('Яку найбільшу кількість точок перетину можуть мати 4 прямі?', 6, 'Кожна з 4 прямих перетинає 3 інші: 4 · 3 : 2 = 6.'),
+  num('Точки A, B, C лежать на одній прямій, а точка D — ні. Скільки різних прямих можна провести через кожні дві з цих чотирьох точок?', 4, 'Пряма AB (вона ж BC і AC) та ще DA, DB, DC: 1 + 3 = 4.'),
+  num('Проведено три різні прямі. На першій позначено 10 точок, на другій — 12, на третій — 15. Яка найменша загальна кількість позначених точок?', 34, 'Прямі можуть мати 3 точки перетину. Якщо їх позначено, кожну пораховано двічі: 10 + 12 + 15 − 3 = 34.'),
+  one('Проведено три різні прямі. Яка кількість точок перетину НЕМОЖЛИВА?', ['4','1','2','3'], 'Пар прямих лише три, кожна пара дає не більше однієї точки.')],
+ B:[
+  num('Дано 5 точок, жодні три з них не лежать на одній прямій. Скільки прямих можна провести через кожні дві?', 10, 'З кожної точки 4 прямі, але кожну пораховано двічі: 5 · 4 : 2 = 10.'),
+  num('Кожні дві з трьох прямих перетинаються, усі точки перетину різні. На скільки частин прямі ділять площину?', 7, 'Дві прямі дають 4 частини, третя перетинає обидві й додає ще 3: 4 + 3 = 7.'),
+  num('Яку найбільшу кількість точок перетину можуть мати 5 прямих?', 10, 'Кожна з 5 прямих перетинає 4 інші: 5 · 4 : 2 = 10.'),
+  num('Чотири точки лежать на одній прямій, а п’ята — ні. Скільки різних прямих можна провести через кожні дві з цих п’яти точок?', 5, 'Одна спільна пряма і ще 4 прямі з п’ятої точки: 1 + 4 = 5.'),
+  num('Проведено три різні прямі. На першій позначено 5 точок, на другій — 7, на третій — 9. Яка найменша загальна кількість позначених точок?', 18, 'Прямі можуть мати 3 точки перетину. Якщо їх позначено, кожну пораховано двічі: 5 + 7 + 9 − 3 = 18.'),
+  one('Точки A і B належать прямій l. Інша пряма m проходить через точку A. Чи може точка B належати прямій m?', ['ні, бо через дві точки проходить лише одна пряма','так, завжди','так, якщо A і B близько','так, якщо прямі довгі'], 'Якби B ∈ m, то прямі l і m збіглися б.')]}},
+
+{ L1:{ A:[
+  one('Яка точка є початком променя KM?', ['K','M','обидві','початку немає'], 'Перша буква в назві — початок.'),
+  num('Скільки початків має промінь?', 1, 'Промінь має початок і не має кінця.'),
+  num('На скільки променів точка ділить пряму?', 2, 'По одному променю в кожен бік.'),
+  one('Який промінь є доповняльним для променя BC?', ['BD','DB','CB','CD'], 'Той самий початок B, протилежний напрям.', lineOf('C','B','D')),
+  one('Що мають доповняльні промені?', ['спільний початок і разом утворюють пряму','однакову довжину','різні початки','прямий кут між собою'], 'Це означення доповняльних променів.'),
+  tf('Промені OA і OB на малюнку доповняльні.', false, 'Початок спільний, але разом вони не утворюють прямої.', angF({rays:[[20,'A'],[120,'B']], label:'промені OA і OB'}))],
+ B:[
+  one('Яка точка є початком променя PT?', ['P','T','обидві','початку немає'], 'Перша буква в назві — початок.'),
+  tf('Довжину променя можна виміряти лінійкою.', false, 'Промінь нескінченний в один бік.'),
+  tf('Промені OA і AO — це той самий промінь.', false, 'У них різні початки: O і A.'),
+  one('Який промінь є доповняльним для променя ED?', ['EF','FE','DE','DF'], 'Той самий початок E, протилежний напрям.', lineOf('F','E','D')),
+  one('Що утворюють разом два доповняльні промені?', ['пряму','відрізок','коло','прямий кут'], 'Вони доповнюють один одного до прямої.'),
+  tf('Промені OA і OB на малюнку доповняльні.', true, 'Спільний початок O, разом утворюють пряму.', lineOf('A','O','B'))]},
+ L2:{ A:[
+  num('На прямій позначили 3 точки. Скільки утворилося променів з початками в цих точках?', 6, '2 · 3 = 6.'),
+  one('Який промінь збігається з променем AB?', ['AC','BA','CB','CA'], 'Початок A, той самий напрям.', lineOf('A','B','C')),
+  multi('Познач усі назви променів з початком у точці N.', ['NM','NK','NP'], ['MN','PN','KP'], 'Початок — перша буква назви.', lineOf('M','N','K','P')),
+  num('Дві прямі перетинаються в точці O. Скільки променів з початком O утворилося?', 4, 'По 2 на кожній прямій: 2 · 2 = 4.'),
+  num('Дві прямі перетинаються в точці O. Скільки пар доповняльних променів з початком O?', 2, 'Одна пара на кожній прямій.'),
+  one('Точка A ділить пряму на два промені. Коли точки B і C цієї прямої належать різним променям?', ['A лежить між B і C','B лежить між A і C','C лежить між A і B','ніколи'], 'Різні боки від A — означає, що A між ними.')],
+ B:[
+  num('На прямій позначили 4 точки. Скільки утворилося променів з початками в цих точках?', 8, '2 · 4 = 8.'),
+  one('Який промінь збігається з променем CB?', ['CA','BC','AB','AC'], 'Початок C, той самий напрям.', lineOf('A','B','C')),
+  multi('Познач усі назви променів з початком у точці K.', ['KM','KN','KP'], ['MK','NK','PN'], 'Початок — перша буква назви.', lineOf('M','N','K','P')),
+  num('Три прямі проходять через точку O. Скільки променів з початком O утворилося?', 6, 'По 2 на кожній прямій: 3 · 2 = 6.'),
+  num('Три прямі проходять через точку O. Скільки пар доповняльних променів з початком O?', 3, 'Одна пара на кожній прямій.'),
+  one('Точка A ділить пряму на два промені. Коли різні точки B і C цієї прямої (не A) належать одному променю?', ['A не лежить між B і C','A лежить між B і C','A — середина відрізка BC','AB = AC'], 'Обидві точки мають бути з одного боку від A.')]},
+ L3:{ A:[
+  num('На прямій позначили кілька точок, і утворилося 14 променів. Скільки точок позначили?', 7, 'Променів удвічі більше: 14 : 2 = 7.'),
+  num('Дві прямі перетинаються в точці O. На кожній позначили ще по одній точці. Скільки всього променів з початками в усіх позначених точках, разом з O?', 8, 'З точки O — 4 промені, з двох інших — по 2: 4 + 2 · 2 = 8.'),
+  num('На прямій позначили 9 точок. Скільки утворилося пар доповняльних променів?', 9, 'Кожна точка — початок однієї пари.'),
+  num('Промені OA і OB доповняльні. OA = 7 см, OB = 4 см. Знайди AB (у см).', 11, 'O лежить між A і B: 7 + 4 = 11.'),
+  num('Точки A і B лежать на одному промені з початком O. OA = 12 см, OB = 5 см. Знайди AB (у см).', 7, 'B лежить між O і A: 12 − 5 = 7.'),
+  one('Що є спільною частиною променів AB і BA?', ['відрізок AB','пряма AB','точка A','точка B'], 'Промені йдуть назустріч і перекриваються між A і B.')],
+ B:[
+  num('На прямій позначили кілька точок, і утворилося 22 промені. Скільки точок позначили?', 11, 'Променів удвічі більше: 22 : 2 = 11.'),
+  num('Дві прямі перетинаються в точці O. На кожній позначили ще по дві точки. Скільки всього променів з початками в усіх позначених точках, разом з O?', 12, 'З точки O — 4 промені, з чотирьох інших — по 2: 4 + 4 · 2 = 12.'),
+  num('На прямій утворилося 12 променів з початками в позначених точках. Скільки серед них пар доповняльних?', 6, 'Точок 12 : 2 = 6, кожна дає одну пару.'),
+  num('Промені OA і OB доповняльні. OA = 5,8 см, OB = 3,6 см. Знайди AB (у см).', 9.4, 'O лежить між A і B: 5,8 + 3,6 = 9,4.'),
+  num('Точки A і B лежать на одному промені з початком O. OA = 9,5 см, OB = 4 см. Знайди AB (у см).', 5.5, 'B лежить між O і A: 9,5 − 4 = 5,5.'),
+  one('Яку фігуру утворюють разом промені AB і BA?', ['пряму AB','відрізок AB','промінь AB','точку A'], 'Кожен промінь іде нескінченно у свій бік, разом — уся пряма.')]}},
+
+{ L1:{ A:[
+  num('Точка C лежить між A і B. AC = 6 см, CB = 3 см. Знайди AB (у см).', 9, '6 + 3 = 9.', segF([[35,'A'],[200,'C'],[285,'B']], [[35,200,'6 см'],[200,285,'3 см',1,CB]], {h:85})),
+  num('Точка C лежить між A і B. AB = 14 дм, AC = 8 дм. Знайди CB (у дм).', 6, '14 − 8 = 6.'),
+  num('Скільки міліметрів у 7 см 4 мм?', 74, '7 · 10 + 4 = 74.'),
+  num('Знайди довжину відрізка AB (у см).', 5, 'Від поділки 1 до поділки 6: 6 − 1 = 5.', rulerF(1, 6)),
+  num('M — середина відрізка AB = 18 см. Знайди AM (у см).', 9, '18 : 2 = 9.'),
+  one('Відстань між точками A і B — це…', ['довжина відрізка AB','промінь AB','пряма AB','середина AB'], 'Відстань між точками — довжина відрізка з кінцями в цих точках.')],
+ B:[
+  num('Точка C лежить між A і B. AC = 4 см, CB = 8 см. Знайди AB (у см).', 12, '4 + 8 = 12.', segF([[35,'A'],[118,'C'],[285,'B']], [[35,118,'4 см'],[118,285,'8 см',1,CB]], {h:85})),
+  num('Точка C лежить між A і B. AB = 17 дм, AC = 6 дм. Знайди CB (у дм).', 11, '17 − 6 = 11.'),
+  num('Скільки міліметрів у 5 см 8 мм?', 58, '5 · 10 + 8 = 58.'),
+  num('Знайди довжину відрізка KP (у см).', 6, 'Від поділки 2 до поділки 8: 8 − 2 = 6.', rulerF(2, 8, 'K', 'P')),
+  num('M — середина відрізка AB, AM = 7 см. Знайди AB (у см).', 14, '7 · 2 = 14.'),
+  one('Як називають точки A і B у відрізку AB?', ['кінці відрізка','середини відрізка','сторони відрізка','вершини'], 'Відрізок обмежений двома кінцями.')]},
+ L2:{ A:[
+  num('Скільки відрізків з кінцями в позначених точках на малюнку?', 3, 'AB, BC і AC.', segOf('A','B','C')),
+  one('Порівняй: 4 см 5 мм … 0,5 дм', ['<','>','='], '45 мм менше ніж 50 мм.'),
+  num('Точка B лежить між A і C. AB = 7,6 см, BC = 2,8 см. Знайди AC (у см).', 10.4, '7,6 + 2,8 = 10,4.'),
+  num('C — середина AB, D — середина AC. AB = 20 см. Знайди AD (у см).', 5, 'AC = 20 : 2 = 10; AD = 10 : 2 = 5.', mid2),
+  num('Точка P лежить на відрізку KL = 7 см 5 мм, KP = 28 мм. Знайди PL (у мм).', 47, '75 − 28 = 47.'),
+  tf('Якщо AM = MB, то точка M завжди є серединою відрізка AB.', false, 'M може лежати поза прямою AB, як вершина трикутника. Середина має належати відрізку.')],
+ B:[
+  num('Скільки відрізків з кінцями в позначених точках на малюнку?', 6, 'AB, AC, AD, BC, BD, CD.', segOf('A','B','C','D')),
+  one('Порівняй: 3,2 дм … 320 мм', ['=','<','>'], '1 дм = 100 мм, тому 3,2 дм = 320 мм.'),
+  num('Точка B лежить між A і C. AB = 5,6 см, BC = 3,8 см. Знайди AC (у см).', 9.4, '5,6 + 3,8 = 9,4.'),
+  num('C — середина AB, D — середина AC. AB = 36 см. Знайди AD (у см).', 9, 'AC = 36 : 2 = 18; AD = 18 : 2 = 9.', mid2),
+  num('Точка P лежить на відрізку KL = 9 см 1 мм, KP = 56 мм. Знайди PL (у мм).', 35, '91 − 56 = 35.'),
+  tf('Якщо половини двох відрізків рівні, то й самі відрізки рівні.', true, 'Відрізок — це дві половини, тож рівні половини дають рівні відрізки.')]},
+ L3:{ A:[
+  num('На прямій позначили 5 точок. Скільки утворилося відрізків з кінцями в цих точках?', 10, 'Кожна точка з 4 іншими, кожен відрізок пораховано двічі: 5 · 4 : 2 = 10.'),
+  num('C — середина відрізка AB, K — середина CB. AK = 18 см. Знайди AB (у см).', 24, 'AK — це 3 чверті AB: 18 : 3 · 4 = 24.', mid3),
+  num('Точки A, B, C, D лежать на відрізку AD саме в такому порядку. AC = BD = 17 см, AD = 26 см. Знайди BC (у см).', 8, 'Відрізки AC і BD накладаються на BC: 17 + 17 − 26 = 8.', segF([[35,'A'],[120,'B'],[200,'C'],[285,'D']], [], {h:85})),
+  num('Уздовж прямої алеї 60 м посадили дерева через кожні 5 м, на початку і в кінці теж. Скільки дерев?', 13, 'Проміжків 60 : 5 = 12, а дерев на одне більше: 12 + 1 = 13.'),
+  num('Точка C лежить на відрізку AB = 26 см. Знайди відстань між серединами відрізків AC і CB (у см).', 13, 'Половина AC плюс половина CB — це половина AB: 26 : 2 = 13.'),
+  num('Відрізок AB поділили на 3 рівні частини. Відстань між серединами крайніх частин 10 см. Знайди AB (у см).', 15, 'Ця відстань — половина + ціла + половина, тобто 2 частини. Частина: 10 : 2 = 5; AB = 5 · 3 = 15.')],
+ B:[
+  num('На прямій позначили 6 точок. Скільки утворилося відрізків з кінцями в цих точках?', 15, 'Кожна точка з 5 іншими, кожен відрізок пораховано двічі: 6 · 5 : 2 = 15.'),
+  num('C — середина відрізка AB, K — середина CB. AK = 27 см. Знайди AB (у см).', 36, 'AK — це 3 чверті AB: 27 : 3 · 4 = 36.', mid3),
+  num('Точки A, B, C, D лежать на відрізку AD саме в такому порядку. AB = CD = 6 см, AD = 23 см. Знайди BC (у см).', 11, '23 − 6 − 6 = 11.', segF([[35,'A'],[100,'B'],[220,'C'],[285,'D']], [], {h:85})),
+  num('Уздовж прямої огорожі 80 м стоять стовпи через кожні 4 м, на початку і в кінці теж. Скільки стовпів?', 21, 'Проміжків 80 : 4 = 20, а стовпів на один більше: 20 + 1 = 21.'),
+  num('Точка C лежить на відрізку AB = 34 см. Знайди відстань між серединами відрізків AC і CB (у см).', 17, 'Половина AC плюс половина CB — це половина AB: 34 : 2 = 17.'),
+  num('Відрізок AB поділили на 3 рівні частини. Відстань між серединами крайніх частин 12 см. Знайди AB (у см).', 18, 'Ця відстань — половина + ціла + половина, тобто 2 частини. Частина: 12 : 2 = 6; AB = 6 · 3 = 18.')]}},
+
+{ L1:{ A:[
+  tf('AB = 9 см, BC = 4 см, AC = 13 см. Точки A, B і C лежать на одній прямій.', true, 'Найбільший AC: 9 + 4 = 13.'),
+  one('KL = 6 см, LM = 15 см, KM = 9 см. Яка точка лежить між двома іншими?', ['K','L','M','не на одній прямій'], 'Найбільший LM: 6 + 9 = 15. У його назві немає K.'),
+  num('Точка C ділить відрізок AB = 12 см на частини x і x + 2. Знайди x (у см).', 5, '2x + 2 = 12; 2x = 10; x = 5.'),
+  num('Точка C належить відрізку AB = 24 см, AC удвічі більший за CB. Знайди CB (у см).', 8, 'x + 2x = 24; 3x = 24; x = 8.'),
+  num('Точка C лежить між A і B, AC : CB = 2 : 3. Скільки рівних частин у відрізку AB?', 5, '2 + 3 = 5.'),
+  num('Точка C ділить відрізок AB = 15 см так, що AC : CB = 2 : 3. Знайди AC (у см).', 6, 'Частина: 15 : 5 = 3; AC = 2 · 3 = 6.')],
+ B:[
+  tf('AB = 8 см, BC = 5 см, AC = 12 см. Точки A, B і C лежать на одній прямій.', false, 'Найбільший AC = 12, а 8 + 5 = 13. Не рівні.'),
+  one('PQ = 11 см, QR = 4 см, PR = 7 см. Яка точка лежить між двома іншими?', ['R','P','Q','не на одній прямій'], 'Найбільший PQ: 4 + 7 = 11. У його назві немає R.'),
+  num('Точка C ділить відрізок AB = 20 см на частини x і x + 4. Знайди x (у см).', 8, '2x + 4 = 20; 2x = 16; x = 8.'),
+  num('Точка C належить відрізку AB = 28 см, AC утричі більший за CB. Знайди CB (у см).', 7, 'x + 3x = 28; 4x = 28; x = 7.'),
+  num('Точка C лежить між A і B, AC : CB = 4 : 3. Скільки рівних частин у відрізку AB?', 7, '4 + 3 = 7.'),
+  num('Точка C ділить відрізок AB = 21 см так, що AC : CB = 4 : 3. Знайди AC (у см).', 12, 'Частина: 21 : 7 = 3; AC = 4 · 3 = 12.')]},
+ L2:{ A:[
+  num('Точка K належить відрізку AB = 17 см, AK на 5 см більший за KB. Знайди KB (у см).', 6, '2x + 5 = 17; 2x = 12; x = 6.'),
+  num('Точка C належить відрізку AB = 20 см, AC у 4 рази менший від CB. Знайди AC (у см).', 4, 'x + 4x = 20; 5x = 20; x = 4.'),
+  num('Відрізок 32 см поділили у відношенні 5 : 3. Знайди більшу частину (у см).', 20, 'Частина: 32 : 8 = 4; 5 · 4 = 20.'),
+  num('Точки C і D належать відрізку AB = 30 см. AC = 19 см, BD = 17 см. Знайди CD (у см).', 6, '19 + 17 − 30 = 6.', segF([[35,'A'],[143,'D'],[193,'C'],[285,'B']], [], {h:85})),
+  num('Точки A, M, N лежать на одній прямій. AM = 8 см, MN = 3 см. Знайди НАЙБІЛЬШЕ можливе значення AN (у см).', 11, 'M між A і N: 8 + 3 = 11.'),
+  one('PL = 54 мм, PM = 3 см 1 мм, LM = 0,85 дм. Яка точка лежить між двома іншими?', ['P','L','M','не на одній прямій'], 'У мм: 54 + 31 = 85. Найбільший LM, у його назві немає P.')],
+ B:[
+  num('Точка K належить відрізку AB = 23 см, AK на 7 см більший за KB. Знайди KB (у см).', 8, '2x + 7 = 23; 2x = 16; x = 8.'),
+  num('Точка C належить відрізку AB = 30 см, AC у 5 разів менший від CB. Знайди AC (у см).', 5, 'x + 5x = 30; 6x = 30; x = 5.'),
+  num('Відрізок 45 см поділили у відношенні 7 : 2. Знайди більшу частину (у см).', 35, 'Частина: 45 : 9 = 5; 7 · 5 = 35.'),
+  num('Точки C і D належать відрізку AB = 44 см. AC = 30 см, BD = 25 см. Знайди CD (у см).', 11, '30 + 25 − 44 = 11.', segF([[35,'A'],[143,'D'],[205,'C'],[285,'B']], [], {h:85})),
+  num('Точки A, M, N лежать на одній прямій. AM = 9 см, MN = 4 см. Знайди НАЙМЕНШЕ можливе значення AN (у см).', 5, 'N між A і M: 9 − 4 = 5.'),
+  one('AB = 1,2 дм, BC = 45 мм, AC = 7 см 5 мм. Яка точка лежить між двома іншими?', ['C','A','B','не на одній прямій'], 'У мм: 45 + 75 = 120. Найбільший AB, у його назві немає C.')]},
+ L3:{ A:[
+  num('Точка C належить відрізку AB = 9,6 дм, AC на 1,8 дм більший за BC. Знайди BC (у дм).', 3.9, '2x = 9,6 − 1,8 = 7,8; x = 3,9.'),
+  num('Точки D і E ділять відрізок AB = 54 см так, що AD : DE : EB = 2 : 3 : 4. Знайди DE (у см).', 18, 'Частин: 2 + 3 + 4 = 9; одна: 54 : 9 = 6; DE = 3 · 6 = 18.'),
+  num('Точки C, D, M лежать на одній прямій. CM = 6,3 см, DM = 4,8 см. Знайди СУМУ всіх можливих значень CD (у см).', 12.6, '6,3 + 4,8 = 11,1 або 6,3 − 4,8 = 1,5. Разом 11,1 + 1,5 = 12,6.'),
+  num('Точка C належить відрізку AB = 35 см. AC становить 40 % від CB. Знайди AC (у см).', 10, 'CB = x, AC = 0,4x; 1,4x = 35; x = 25; AC = 0,4 · 25 = 10.'),
+  num('Точка C ділить відрізок AB так, що AC : CB = 3 : 5. Відстань від C до середини AB дорівнює 4 см. Знайди AB (у см).', 32, 'Усього 8 частин, середина після 4-ї, C після 3-ї. Одна частина — 4 см; 8 · 4 = 32.'),
+  num('C лежить на відрізку AB = 30 см, AC на 8 см більший за CB. N — середина CB. Знайди CN (у см).', 5.5, '2x + 8 = 30; CB = 11; CN = 11 : 2 = 5,5.')],
+ B:[
+  num('Точка C належить відрізку AB = 11,2 дм, AC на 2,6 дм більший за BC. Знайди BC (у дм).', 4.3, '2x = 11,2 − 2,6 = 8,6; x = 4,3.'),
+  num('Точки D і E ділять відрізок AB = 56 см так, що AD : DE : EB = 1 : 4 : 3. Знайди DE (у см).', 28, 'Частин: 1 + 4 + 3 = 8; одна: 56 : 8 = 7; DE = 4 · 7 = 28.'),
+  num('Точки C, D, M лежать на одній прямій. CM = 7,4 см, DM = 2,9 см. Знайди СУМУ всіх можливих значень CD (у см).', 14.8, '7,4 + 2,9 = 10,3 або 7,4 − 2,9 = 4,5. Разом 10,3 + 4,5 = 14,8.'),
+  num('Точка C належить відрізку AB = 45 см. AC становить 25 % від CB. Знайди AC (у см).', 9, 'CB = x, AC = 0,25x; 1,25x = 45; x = 36; AC = 36 : 4 = 9.'),
+  num('Точка C ділить відрізок AB так, що AC : CB = 2 : 5. Відстань від C до середини AB дорівнює 6 см. Знайди AB (у см).', 28, 'Усього 7 частин, від A до середини 3,5 частини, від A до C — 2. Різниця 1,5 частини — 6 см; частина: 6 : 1,5 = 4; AB = 7 · 4 = 28.'),
+  num('C лежить на відрізку AB = 26 см, AC на 6 см більший за CB. M — середина AC. Знайди MC (у см).', 8, '2x + 6 = 26; CB = 10; AC = 10 + 6 = 16; MC = 16 : 2 = 8.')]}},
+
+{ L1:{ A:[
+  one('Назви вершину кута MOP.', ['O','M','P','MO'], 'Вершина — середня буква.'),
+  one('Визнач вид кута 128°.', kind(2), 'Більший за 90° і менший від 180°.'),
+  num('Знайди градусну міру кута AOB.', 50, 'Промінь OB проходить через поділку 50.', protF([[0,'A',CB],[50,'B']])),
+  num('Скільки градусів має розгорнутий кут?', 180, 'Розгорнутий кут — 180°.'),
+  num('Скільки мінут в одному градусі?', 60, '1° = 60′.'),
+  one('Який із кутів найбільший?', ['75°','57°','70°','7°'], 'Більший той кут, градусна міра якого більша.')],
+ B:[
+  one('Назви вершину кута BLK.', ['L','B','K','LK'], 'Вершина — середня буква.'),
+  one('Визнач вид кута 64°.', kind(0), 'Менший від 90°.'),
+  num('Знайди градусну міру кута AOB.', 120, 'Промінь OB проходить через поділку 120.', protF([[0,'A',CB],[120,'B']])),
+  num('Скільки градусів має прямий кут?', 90, 'Прямий кут — 90°.'),
+  num('Скільки секунд (″) в одній мінуті (′) кута?', 60, '1′ = 60″.'),
+  one('Який із кутів тупий?', ['91°','19°','90°','180°'], 'Тупий: більший за 90°, менший від 180°.')]},
+ L2:{ A:[
+  pairs('Зістав кут і його вид.', [['38°','гострий'],['90°','прямий'],['168°','тупий'],['180°','розгорнутий']], 'Порівнюй з 90° і 180°.'),
+  num('Вирази 3° у мінутах.', 180, '3 · 60 = 180.'),
+  num('Вирази 2°25′ у мінутах.', 145, '2 · 60 + 25 = 145.'),
+  num('Який кут (у градусах) між стрілками годинника о 4:00?', 120, '4 · 30 = 120.', `<div class="pic">${clockSvg(4, 0)}</div>`),
+  num('Скільки всього кутів утворюють три промені на малюнку?', 3, '∠AOB, ∠BOC, ∠AOC.', angF({rays:[[10,'A'],[60,'B'],[125,'C']]})),
+  one('Визнач вид кута 89°45′.', kind(0), '89°45′ менше ніж 90°.')],
+ B:[
+  pairs('Зістав кут і його вид.', [['14°','гострий'],['90°','прямий'],['92°15′','тупий'],['180°','розгорнутий']], 'Порівнюй з 90° і 180°.'),
+  num('Вирази 5° у мінутах.', 300, '5 · 60 = 300.'),
+  num('Вирази 3°40′ у мінутах.', 220, '3 · 60 + 40 = 220.'),
+  num('Який кут (у градусах) між стрілками годинника о 5:00?', 150, '5 · 30 = 150.', `<div class="pic">${clockSvg(5, 0)}</div>`),
+  num('Скільки всього кутів утворюють чотири промені на малюнку?', 6, '∠AOB, ∠BOC, ∠COD, ∠AOC, ∠BOD, ∠AOD.', angF({rays:[[10,'A'],[50,'B'],[95,'C'],[150,'D']]})),
+  one('Визнач вид кута 90°10′.', kind(2), '90°10′ трохи більше ніж 90°.')]},
+ L3:{ A:[
+  one('Обчисли: 38°47′ + 24°35′', ['63°22′','62°22′','63°12′','62°12′'], '47′ + 35′ = 82′ = 1°22′; 38 + 24 + 1 = 63.'),
+  one('Обчисли: 61°14′ − 35°40′', ['25°34′','26°34′','26°26′','25°24′'], '61°14′ = 60°74′; 74 − 40 = 34; 60 − 35 = 25.'),
+  num('Який кут (у градусах) між стрілками годинника о 19:00?', 150, 'Коротший шлях — 5 проміжків: 5 · 30 = 150.'),
+  num('На скільки градусів повертається хвилинна стрілка за 20 хв?', 120, '6 · 20 = 120.'),
+  num('На скільки градусів повертається годинна стрілка за 20 хв?', 10, '0,5 · 20 = 10.'),
+  num('Який кут (у градусах) між стрілками годинника о 3:30?', 75, 'Від числа 12: хвилинна на 180°, годинна на 3,5 · 30 = 105. Різниця: 180 − 105 = 75.', `<div class="pic">${clockSvg(3, 30)}</div>`)],
+ B:[
+  one('Обчисли: 15°38′ + 41°46′', ['57°24′','56°24′','57°14′','56°14′'], '38′ + 46′ = 84′ = 1°24′; 15 + 41 + 1 = 57.'),
+  one('Обчисли: 80°05′ − 27°30′', ['52°35′','53°35′','53°25′','52°25′'], '80°05′ = 79°65′; 65 − 30 = 35; 79 − 27 = 52.'),
+  num('Який кут (у градусах) між стрілками годинника о 20:00?', 120, 'Коротший шлях — 4 проміжки: 4 · 30 = 120.'),
+  num('На скільки градусів повертається хвилинна стрілка за 25 хв?', 150, '6 · 25 = 150.'),
+  num('На скільки градусів повертається годинна стрілка за 40 хв?', 20, '0,5 · 40 = 20.'),
+  num('Який кут (у градусах) між стрілками годинника о 1:30?', 135, 'Від числа 12: хвилинна на 180°, годинна на 1,5 · 30 = 45. Різниця: 180 − 45 = 135.', `<div class="pic">${clockSvg(1, 30)}</div>`)]}},
+
+{ L1:{ A:[
+  num('Промінь OC проходить між сторонами кута AOB. Знайди ∠AOB (у градусах).', 75, '35 + 40 = 75.', angF({rays:[[10,'A'],[45,'C',CO],[85,'B']], o:[90,145], arcs:[[10,45,48,'35°'],[45,85,34,'40°',CB]]})),
+  num('Промінь OC проходить між сторонами кута AOB = 110°, ∠AOC = 70°. Знайди ∠COB (у градусах).', 40, '110 − 70 = 40.'),
+  num('OP — бісектриса кута AOB = 84°. Знайди ∠AOP (у градусах).', 42, '84 : 2 = 42.'),
+  num('OP — бісектриса кута AOB, ∠AOP = 38°. Знайди ∠AOB (у градусах).', 76, '38 · 2 = 76.'),
+  one('Бісектриса кута — це…', ['промінь','відрізок','пряма','точка'], 'Промінь, що виходить з вершини й ділить кут навпіл.'),
+  num('Промінь OM ділить розгорнутий кут COD на два кути, ∠COM = 65°. Знайди ∠MOD (у градусах).', 115, '180 − 65 = 115.')],
+ B:[
+  num('Промінь OC проходить між сторонами кута AOB. Знайди ∠AOB (у градусах).', 81, '28 + 53 = 81.', angF({rays:[[10,'A'],[38,'C',CO],[91,'B']], o:[90,145], arcs:[[10,38,54,'28°'],[38,91,34,'53°',CB]]})),
+  num('Промінь OC проходить між сторонами кута AOB = 96°, ∠AOC = 51°. Знайди ∠COB (у градусах).', 45, '96 − 51 = 45.'),
+  num('OP — бісектриса кута AOB = 130°. Знайди ∠AOP (у градусах).', 65, '130 : 2 = 65.'),
+  num('OP — бісектриса кута AOB, ∠AOP = 47°. Знайди ∠AOB (у градусах).', 94, '47 · 2 = 94.'),
+  one('Бісектриса ділить кут…', ['навпіл','на три рівні частини','у відношенні 1 : 2','на гострий і тупий'], 'Дві утворені частини рівні.'),
+  num('Промінь OM ділить розгорнутий кут COD на два кути, ∠COM = 128°. Знайди ∠MOD (у градусах).', 52, '180 − 128 = 52.')]},
+ L2:{ A:[
+  tf('∠ABC = 47°, ∠ABK = 63°. Промінь BK проходить між сторонами кута ABC.', false, 'Частина не може бути більшою за ціле.'),
+  num('OK — бісектриса кута AOB = 120°, OL — бісектриса кута KOB. Знайди ∠AOL (у градусах).', 90, '∠KOB = 120 : 2 = 60; ∠LOB = 60 : 2 = 30; 120 − 30 = 90.', angF({rays:[[10,'A'],[70,'K',CO],[100,'L',CG],[130,'B']]})),
+  num('Промінь ділить прямий кут на два кути, один на 20° більший за другий. Знайди менший (у градусах).', 35, '2x + 20 = 90; 2x = 70; x = 35.'),
+  num('Промінь ділить кут 125° на два кути, один у 4 рази більший за другий. Знайди менший (у градусах).', 25, 'x + 4x = 125; 5x = 125; x = 25.'),
+  num('Промінь ділить кут 75° на кути у відношенні 3 : 2. Знайди більший (у градусах).', 45, '75 : 5 = 15; 3 · 15 = 45.'),
+  num('Промінь OK ділить кут AOB = 85° на два кути. ∠KOB становить 40 % від ∠AOB. Знайди ∠AOK (у градусах).', 51, '0,4 · 85 = 34; 85 − 34 = 51.')],
+ B:[
+  tf('Якщо промінь BK проходить між сторонами кута ABC, то ∠ABC = ∠ABK + ∠KBC.', true, 'Це основна властивість вимірювання кутів.'),
+  num('OK — бісектриса кута AOB = 80°, OL — бісектриса кута KOB. Знайди ∠AOL (у градусах).', 60, '∠KOB = 80 : 2 = 40; ∠LOB = 40 : 2 = 20; 80 − 20 = 60.', angF({o:[90,145], rays:[[10,'A'],[50,'K',CO],[70,'L',CG],[90,'B']]})),
+  num('Промінь ділить кут 116° на два кути, один на 24° більший за другий. Знайди менший (у градусах).', 46, '2x + 24 = 116; 2x = 92; x = 46.'),
+  num('Промінь ділить кут 132° на два кути, один у 3 рази більший за другий. Знайди менший (у градусах).', 33, 'x + 3x = 132; 4x = 132; x = 33.'),
+  num('Промінь ділить кут 126° на кути у відношенні 5 : 4. Знайди більший (у градусах).', 70, '126 : 9 = 14; 5 · 14 = 70.'),
+  num('Промінь OK ділить кут AOB = 70° на два кути. ∠KOB становить 30 % від ∠AOB. Знайди ∠AOK (у градусах).', 49, '0,3 · 70 = 21; 70 − 21 = 49.')]},
+ L3:{ A:[
+  num('Розгорнутий кут AOB поділено променями OK і OL так, що ∠AOK = 130°, ∠BOL = 115°. Знайди ∠LOK (у градусах).', 65, '130 + 115 − 180 = 65.', angF({rays:[[0,'B'],[180,'A'],[50,'K',CO],[115,'L',CG]]})),
+  num('Прямий кут COD поділено променями OM і ON так, що ∠CON = 65°, ∠MOD = 75°. Знайди ∠MON (у градусах).', 50, '65 + 75 − 90 = 50.'),
+  num('Який кут (у градусах) утворює бісектриса кута 76° з продовженням однієї з його сторін за вершину?', 142, 'Половина: 76 : 2 = 38; 180 − 38 = 142.'),
+  num('Кут між бісектрисою кута і продовженням однієї з його сторін за вершину дорівнює 150°. Знайди цей кут (у градусах).', 60, 'Половина: 180 − 150 = 30; 30 · 2 = 60.'),
+  num('Промінь OC ділить кут AOB = 140° на два кути. Знайди кут між бісектрисами цих двох кутів (у градусах).', 70, 'Половина одного плюс половина другого — половина всього кута: 140 : 2 = 70.'),
+  num('OB — бісектриса кута AOC, OC — бісектриса кута BOD. ∠COB = 34°. Знайди ∠AOD (у градусах).', 102, '∠AOB = ∠BOC = ∠COD = 34°; 34 · 3 = 102.')],
+ B:[
+  num('Розгорнутий кут AOB поділено променями OK і OL так, що ∠AOK = 145°, ∠BOL = 90°. Знайди ∠LOK (у градусах).', 55, '145 + 90 − 180 = 55.', angF({rays:[[0,'B'],[180,'A'],[35,'K',CO],[90,'L',CG]]})),
+  num('Прямий кут COD поділено променями OM і ON так, що ∠CON = 80°, ∠MOD = 55°. Знайди ∠MON (у градусах).', 45, '80 + 55 − 90 = 45.'),
+  num('Який кут (у градусах) утворює бісектриса кута 112° з продовженням однієї з його сторін за вершину?', 124, 'Половина: 112 : 2 = 56; 180 − 56 = 124.'),
+  num('Кут між бісектрисою кута і продовженням однієї з його сторін за вершину дорівнює 128°. Знайди цей кут (у градусах).', 104, 'Половина: 180 − 128 = 52; 52 · 2 = 104.'),
+  num('Промінь OC ділить кут AOB = 96° на два кути. Знайди кут між бісектрисами цих двох кутів (у градусах).', 48, 'Половина одного плюс половина другого — половина всього кута: 96 : 2 = 48.'),
+  num('OB — бісектриса кута AOC, OC — бісектриса кута BOD. ∠COB = 41°. Знайди ∠AOD (у градусах).', 123, '∠AOB = ∠BOC = ∠COD = 41°; 41 · 3 = 123.')]}},
+];
+
+// Експрес-перевірка: по одному питанню на кожне правило розділу
+const X = [
+ [one('Який запис позначає точку?', ['K','k','KM','km'], 'Точку позначають однією великою буквою.'),
+  one('Точка P не лежить на прямій c. Як це записати?', ['P ∉ c','P ∈ c','c ∈ P','P = c'], '∉ — «не належить».'),
+  num('Скільки різних прямих можна провести через кожні дві з трьох точок, що не лежать на одній прямій?', 3, 'По одній на кожну пару точок.'),
+  tf('Дві різні прямі можуть мати дві спільні точки.', false, 'Через дві точки проходить лише одна пряма.')],
+ [tf('Промені CD і DC — різні.', true, 'У них різні початки: C і D.'),
+  one('Який промінь є доповняльним для променя KP?', ['KM','MK','PK','MP'], 'Початок K, протилежний напрям.', lineOf('M','K','P')),
+  num('На прямій позначили 7 точок. Скільки променів з початками в цих точках?', 14, '2 · 7 = 14.')],
+ [num('Скільки відрізків з кінцями в позначених точках?', 6, 'KL, KM, KN, LM, LN, MN.', segOf('K','L','M','N')),
+  num('Знайди довжину відрізка AB (у см).', 7, '9 − 2 = 7.', rulerF(2, 9)),
+  num('Точка C лежить між A і B. AB = 8,2 см, AC = 3,5 см. Знайди CB (у см).', 4.7, '8,2 − 3,5 = 4,7.'),
+  num('M — середина AB, MB = 3,5 см. Знайди AB (у см).', 7, '3,5 · 2 = 7.')],
+ [one('AB = 4 см, BC = 9 см, AC = 5 см. Яка точка лежить між двома іншими?', ['A','B','C','не на одній прямій'], 'BC найбільший: 4 + 5 = 9.'),
+  num('Відрізок 19 см поділили на дві частини, одна на 5 см більша. Знайди меншу (у см).', 7, '2x + 5 = 19; 2x = 14; x = 7.'),
+  num('Відрізок 28 см поділили у відношенні 3 : 4. Знайди меншу частину (у см).', 12, '28 : 7 = 4; 3 · 4 = 12.'),
+  num('Точки C і D належать відрізку AB = 25 см. AC = 18 см, BD = 16 см. Знайди CD (у см).', 9, '18 + 16 − 25 = 9.'),
+  num('Точки A, B, C лежать на одній прямій, AB = 10 см, BC = 6 см. Скільки різних значень може мати AC?', 2, '10 + 6 = 16 або 10 − 6 = 4.')],
+ [one('Які сторони має кут PKT?', ['KP і KT','PK і PT','TP і TK','PK і TK'], 'Сторони-промені починаються у вершині K.'),
+  one('Визнач вид кута 101°.', kind(2), 'Більший за 90°, менший від 180°.'),
+  num('Вирази 1°35′ у мінутах.', 95, '60 + 35 = 95.'),
+  one('Який кут більший: 45°20′ чи 45,5°?', ['45,5°','45°20′','вони рівні'], '45,5° = 45°30′.'),
+  num('Який кут (у градусах) між стрілками годинника о 10:00?', 60, '2 проміжки: 2 · 30 = 60.')],
+ [num('Промінь OC проходить між сторонами кута AOB = 92°, ∠AOC = 55°. Знайди ∠COB (у градусах).', 37, '92 − 55 = 37.'),
+  num('Бісектриса ділить кут на два кути по 29°. Знайди весь кут (у градусах).', 58, '29 · 2 = 58.'),
+  num('Промінь ділить розгорнутий кут у відношенні 4 : 5. Знайди менший кут (у градусах).', 80, '180 : 9 = 20; 4 · 20 = 80.'),
+  num('Який кут (у градусах) утворює бісектриса кута 60° з продовженням його сторони за вершину?', 150, '60 : 2 = 30; 180 − 30 = 150.')],
+];
+X.forEach((qs, i) => qs.forEach((q, j) => q.rule = window.SECTIONS[i].rules[j].id));
+window.T2 = {P, X};
+window.FINAL = { A:[
+  one('Що означає запис M ∉ k?', ['точка M не лежить на прямій k','точка M лежить на прямій k','M менше за k','прямі M і k перетинаються'], '∉ — «не належить».'),
+  num('Дано 4 точки, жодні три з них не лежать на одній прямій. Скільки прямих можна провести через кожні дві?', 6, '4 · 3 : 2 = 6.'),
+  num('На прямій позначили 6 точок. Скільки променів з початками в цих точках утворилося?', 12, '2 · 6 = 12.'),
+  one('Який промінь є доповняльним для променя NK?', ['NM','MN','KN','KM'], 'Початок N, протилежний напрям.', lineOf('M','N','K')),
+  num('Точка C лежить між A і B. AB = 12,3 см, CB = 4,7 см. Знайди AC (у см).', 7.6, '12,3 − 4,7 = 7,6.'),
+  one('KL = 13 см, LM = 8 см, KM = 5 см. Яка точка лежить між двома іншими?', ['M','K','L','не на одній прямій'], '8 + 5 = 13. У назві KL немає M.'),
+  num('Відрізок 42 см поділили точкою у відношенні 2 : 5. Знайди меншу частину (у см).', 12, '42 : 7 = 6; 2 · 6 = 12.'),
+  num('Точки C і D належать відрізку AB = 36 см. AC = 24 см, BD = 21 см. Знайди CD (у см).', 9, '24 + 21 − 36 = 9.'),
+  one('Визнач вид кута 89°59′.', kind(0), 'Менший від 90°.'),
+  num('Вирази 4°12′ у мінутах.', 252, '4 · 60 + 12 = 252.'),
+  num('Промінь ділить кут 104° на два кути, один на 18° більший за другий. Знайди менший (у градусах).', 43, '2x + 18 = 104; 2x = 86; x = 43.'),
+  num('Який кут (у градусах) утворює бісектриса кута 86° з продовженням однієї з його сторін за вершину?', 137, '86 : 2 = 43; 180 − 43 = 137.')],
+ B:[
+  one('Як записати: «пряма n проходить через точку D»?', ['D ∈ n','D ∉ n','n ∈ D','D = n'], 'Точка належить прямій.'),
+  num('Яку найбільшу кількість точок перетину можуть мати три прямі?', 3, '3 · 2 : 2 = 3.'),
+  num('На прямій утворилося 18 променів з початками в позначених точках. Скільки точок позначили?', 9, '18 : 2 = 9.'),
+  one('Який промінь збігається з променем MN?', ['MK','NM','KM','KN'], 'Початок M, той самий напрям.', lineOf('M','N','K')),
+  num('Точка C — середина AB, D — середина CB. AB = 28 см. Знайди AD (у см).', 21, 'AC = 28 : 2 = 14; CD = 14 : 2 = 7; 14 + 7 = 21.'),
+  one('AB = 6 см, BC = 9 см, AC = 14 см. Яка точка лежить між двома іншими?', ['не на одній прямій','A','B','C'], '6 + 9 = 15, а не 14.'),
+  num('Відрізок 40 см поділили точкою у відношенні 3 : 5. Знайди більшу частину (у см).', 25, '40 : 8 = 5; 5 · 5 = 25.'),
+  num('Точки A, B, C лежать на одній прямій. AB = 11 см, BC = 4 см. Знайди НАЙМЕНШЕ можливе значення AC (у см).', 7, '11 − 4 = 7.'),
+  num('Який кут (у градусах) між стрілками годинника о 8:00?', 120, 'Коротший шлях — 4 проміжки: 4 · 30 = 120.'),
+  one('Обчисли: 26°45′ + 13°30′', ['40°15′','39°15′','40°25′','39°25′'], '45′ + 30′ = 75′ = 1°15′; 26 + 13 + 1 = 40.'),
+  num('Промінь ділить кут 144° на два кути, один у 5 разів більший за другий. Знайди менший (у градусах).', 24, 'x + 5x = 144; 6x = 144; x = 24.'),
+  num('Розгорнутий кут AOB поділено променями OK і OL так, що ∠AOK = 125°, ∠BOL = 100°. Знайди ∠LOK (у градусах).', 45, '125 + 100 − 180 = 45.')]};
+
+window.SECTIONS.forEach((s,i) => { if (window.T2.P[i]) s.practice = window.T2.P[i]; });
+window.EXPRESS = window.T2.X;
+
+
+const app = document.getElementById('app');
+const TH = window.THEME;
+const KEY = TH.key, MAXTRY = 5, PASS = 0.6;
+const LV = {L1:{name:'Рівень 1 — базовий', max:6}, L2:{name:'Рівень 2 — середній', max:9}, L3:{name:'Рівень 3 — високий', max:12}};
+const FLV = {name:'Підсумковий тест теми', max:12};
+const lv = k => k === 'F' ? FLV : LV[k];
+let S;
+const fresh = () => ({name:'', cls:'', view:'start', cur:0, sec:{}, run:null, final:[], stars:0, mute:false});
+try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch(e) { S = fresh(); }
+const hot = window.claude?.hot;
+if (hot?.data && hot.data.view) S = hot.data;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} hot?.snapshot?.(() => S); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr = (a,b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+const fx = s => String(s)
+  .replace(/\[(?:(\d+) )?([^\[\]\/]+)\/([^\[\]]+)\]/g, (m,w,a,b) => (w ? w : '') + fr(a,b))
+  .replace(/(^|[^\d\s,])(\s?)(\d+) (\d+)\/(\d+)/g, (m,p,s1,w,a,b) => p + s1 + w + fr(a,b))
+  .replace(/(^|[^\d>])(\d+)\/(\d+)/g, (m,p,a,b) => p + fr(a,b));
+const tx = s => fx(esc(s));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/\s+/g,'').replace(/\./g,',').replace(/[°]/g,'');
+const grade = (c, n, max) => c ? Math.max(1, Math.round(c * max / n)) : 0;
+const SECS = window.SECTIONS;
+const sst = i => (S.sec[i] = S.sec[i] || {l:{i:0, res:{}}, done:false, tests:{L1:[],L2:[],L3:[]}});
+const tests = (i,k) => k === 'F' ? S.final : sst(i).tests[k];
+const best = (i,k) => { const t = tests(i,k); return t.length ? Math.max(...t.map(r => r.g)) : null; };
+const secPassed = i => { const s = sst(i); return s.done && Object.keys(LV).some(k => (best(i,k) ?? 0) >= LV[k].max * PASS); };
+const secGrade = i => { for (const k of ['L3','L2','L1']) { const b = best(i,k); if (b !== null && b >= LV[k].max * PASS) return {k, b}; } return null; };
+const open_ = i => i === 0 || (secPassed(i - 1) );
+const badge = v => v === 'x' ? '⚡' : v === 'ok' ? '✅' : v === 'hint' ? '💡' : v === 'no' ? '❌' : '—';
+
+
+// ---------- ефекти
+let AC;
+function tone(ok) { if (S.mute) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t0 = AC.currentTime;
+  (ok ? [[660,0],[880,.09],[1320,.18]] : [[220,0],[180,.12]]).forEach(([f,d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ok ? 'triangle' : 'sawtooth'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t0+d); g.gain.exponentialRampToValueAtTime(ok ? .18 : .08, t0+d+.02); g.gain.exponentialRampToValueAtTime(.0001, t0+d+.22); o.connect(g).connect(AC.destination); o.start(t0+d); o.stop(t0+d+.25); }); } catch(e) {} }
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n = 40, big = false) { if (RM) return; const cols = ['#f2a81d','#e8590c','#1f6fd1','#1f9d55','#d64545','#9b59b6'];
+  const box = document.createElement('div'); box.className = 'conf'; document.body.appendChild(box);
+  for (let i = 0; i < n; i++) { const p = document.createElement('i'); const x = (Math.random() - .5) * (big ? 900 : 420), y = -(Math.random() * (big ? 700 : 380) + 120);
+    p.style.cssText = `background:${cols[i % cols.length]};left:${big ? 50 : 50 + (Math.random()-.5)*20}%;--x:${x}px;--y:${y}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s;${Math.random() < .3 ? 'border-radius:50%' : ''}`; box.appendChild(p); }
+  setTimeout(() => box.remove(), 1900); }
+function shake(el) { if (RM || !el) return; el.classList.remove('shk'); void el.offsetWidth; el.classList.add('shk'); }
+function addStar(n = 1) { S.stars = (S.stars || 0) + n; save(); const st = document.getElementById('stars'); if (st) { st.textContent = '⭐ ' + S.stars; st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop'); } }
+function good(el) { tone(true); confetti(26); if (el) { el.classList.add('bump'); } }
+function bad(el) { tone(false); shake(el || document.querySelector('.card')); if (navigator.vibrate) try { navigator.vibrate(60); } catch(e) {} }
+
+function hdr() {
+  const st = document.getElementById('stars'); if (st) st.textContent = '⭐ ' + (S.stars || 0);
+  const mu = document.getElementById('mute'); if (mu) { mu.textContent = S.mute ? '🔇' : '🔊'; mu.onclick = () => { S.mute = !S.mute; save(); hdr(); }; }
+  document.querySelectorAll('#steps span').forEach((e,i) => e.className = secPassed(i) ? 'done' : (S.view !== 'start' && S.view !== 'menu' && S.cur === i) ? 'on' : '');
+  document.getElementById('who').textContent = S.name ? `${S.name}${S.cls ? ', ' + S.cls : ''}` : SECS.length + ' розділів · кожен: пригадай → нові правила → практика';
+}
+function go(v) { S.view = v; save(); render(); scrollTo(0,0); }
+function inner(on) { document.body.classList.toggle('inner', !!on); }
+function whereSet(h) { const w = document.getElementById('where'); if (w) w.innerHTML = h || ''; }
+function splitCard(html) {
+  const d = document.createElement('div'); d.innerHTML = html;
+  const kids = [...d.childNodes].filter(e => e.nodeType === 1 || e.textContent.trim());
+  const ri = kids.findIndex(e => e.nodeType === 1 && e.classList.contains('rule'));
+  if (ri < 2) return [html];
+  const o = e => e.nodeType === 1 ? e.outerHTML : e.textContent;
+  const h3 = kids[0].nodeType === 1 && kids[0].tagName === 'H3' ? kids[0].outerHTML : '';
+  return [kids.slice(0, ri).map(o).join(''), h3 + kids.slice(ri).map(o).join('')];
+}
+function render() {
+  inner(S.name && !['start','menu'].includes(S.view)); whereSet('');
+  if (!S.name || S.view === 'start') return startView();
+  ({menu:menuView, sec:secView, lesson:lessonView, quiz:quizView, result:resultView}[S.view] || menuView)();
+  hdr();
+}
+
+function startView() {
+  hdr();
+  app.innerHTML = `<div class="card">${say('Привіт! Я Сова Цифра. ' + TH.hello)}
+  <ol><li>Тема складається з <b>${SECS.length} розділів</b>. Проходь їх <b>по черзі</b>.</li>
+  <li>У кожному розділі: <b>пригадай</b> → <b>нові правила</b> з картинками й завданнями → <b>практика</b> на обраному рівні.</li>
+  <li>Наступний розділ відкривається, коли в практиці набереш хоча б 60% балів рівня.</li>
+  <li>Наприкінці зроби скриншот «Мого підсумку» для ДЗ.</li></ol>
+  <form id="f"><label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="name" required value="${esc(S.name)}">
+  <label for="cl">Клас</label><input id="cl" placeholder="наприклад, 7-А" value="${esc(S.cls)}">
+  <button type="submit">Почати</button></form></div>`;
+  document.getElementById('f').onsubmit = e => { e.preventDefault(); const n = document.getElementById('nm').value.trim(); if (!n) return; S.name = n; S.cls = document.getElementById('cl').value.trim(); go('menu'); };
+}
+
+function menuView() {
+  app.innerHTML = `<div class="card"><h2>Розділи теми</h2>${SECS.map((s,i) => {
+    const o = open_(i), p = secPassed(i), st = sst(i);
+    const sub = p ? 'Пройдено' : o ? (st.done ? 'Урок пройдено, далі — практика' : st.l.i ? 'Продовжити урок' : 'Відкрито') : 'Відкриється після розділу ' + i;
+    return `<button class="secrow ${p ? 'pass' : ''}" data-i="${i}" ${o ? '' : 'disabled'}><span class="num">${p ? '✓' : o ? i + 1 : '🔒'}</span><span><b>${s.title}</b><small>${sub}</small></span></button>`; }).join('')}</div>
+  <div class="card"><h2>Підсумковий тест теми</h2>${(() => { const allp = SECS.every((_,i) => secPassed(i)), b = S.final.length ? Math.max(...S.final.map(r => r.g)) : null;
+    return `<div class="tile"><div><b>12 питань з усіх розділів</b><small>${allp ? 'Відкрито' : '🔒 Відкриється, коли пройдеш усі ' + SECS.length + ' розділів'} · спроб ${S.final.length} з ${MAXTRY}</small></div><div class="g">${b === null ? '—' : b + '<span style="font-size:16px;color:var(--mute)">/12</span>'}</div></div><button id="fin" ${allp && S.final.length < MAXTRY ? '' : 'disabled'}>${S.final.length ? 'Пройти ще раз' : 'Почати'}</button>`; })()}</div>
+  <button id="sum" style="background:var(--acc);color:#14213d">Мій підсумок для ДЗ</button><button class="sec" id="chg">Змінити ім’я</button>`;
+  document.getElementById('fin').onclick = () => startQuiz('F');
+  app.querySelectorAll('.secrow').forEach(b => b.onclick = () => { S.cur = +b.dataset.i; go('sec'); });
+  document.getElementById('sum').onclick = () => go('result');
+  document.getElementById('chg').onclick = () => go('start');
+}
+
+function secView() {
+  const i = S.cur, s = SECS[i], st = sst(i);
+  const tile = k => { const t = st.tests[k], b = best(i,k), left = MAXTRY - t.length;
+    return `<div class="tile"><div><b>${LV[k].name}</b><small>${s.practice[k].A.length} завдань · до ${LV[k].max} балів · спроб ${t.length} з ${MAXTRY}</small></div><div class="g">${b === null ? '—' : b + '<span style="font-size:16px;color:var(--mute)">/' + LV[k].max + '</span>'}</div></div>
+    <button data-k="${k}" ${!st.done || left <= 0 ? 'disabled' : ''}>${left <= 0 ? 'Спроби вичерпано' : t.length ? 'Пройти ще раз' : 'Почати'}</button>`; };
+  app.innerHTML = `<button class="sec back" id="bk">← До розділів</button>
+  <div class="card"><div class="top"><span>Розділ ${i+1} з ${SECS.length}</span></div><h2>${s.title}</h2>
+  <div class="tile"><div><b>Крок 1. Урок</b><small>Пригадай → правила → завдання</small></div><div class="g">${st.done ? '✓' : Math.round(st.l.i / s.steps.length * 100) + '%'}</div></div>
+  <button id="ls">${st.done ? 'Повторити урок' : st.l.only ? 'Продовжити урок (правила з помилками)' : st.l.i ? 'Продовжити урок' : 'Почати урок'}</button>
+  ${!st.done && !st.x && !st.l.only ? `<div class="xbox">${say('Вже добре знаєш ці правила? Пройди <b>експрес-перевірку</b>: по одному питанню на кожне правило. Усе правильно — одразу до практики. Є помилки — повториш тільки ті правила. Спроба лише <b>одна</b>!','think')}<button id="xp" style="background:var(--acc);color:#14213d">⚡ Я це знаю — перевір мене</button></div>` : ''}
+  <a class="vid" href="${VIDEO[s.video][1]}" target="_blank" rel="noopener"><span aria-hidden="true">▶️</span><span>Відео: ${VIDEO[s.video][0]}<small>Pistacja · ${VIDEO[s.video][2]} · за бажанням</small></span></a>
+  ${st.x ? `<div style="font-size:14px;color:var(--mute);margin-top:8px">⚡ Експрес-перевірка: ${st.x.c} з ${st.x.n} правильно</div>` : ''}</div>
+  <div class="card"><h2>Крок 2. Практика — обери рівень</h2>${st.done ? '<div style="font-size:15px;color:var(--mute);margin-bottom:6px">Обирай сам: упевнений у собі — починай одразу з Рівня 3.</div>' : '<div class="lock">🔒 Відкриється після уроку або експрес-перевірки.</div>'}${tile('L1')}${tile('L2')}${tile('L3')}
+  ${secPassed(i) && i < SECS.length - 1 ? `<div class="fb ok">Розділ пройдено! Відкрито наступний розділ.</div>` : st.done ? `<div class="lock">Щоб відкрити наступний розділ, набери на будь-якому рівні хоча б 60% (Р1 — 4, Р2 — 6, Р3 — 8 балів).</div>` : ''}</div>`;
+  document.getElementById('bk').onclick = () => go('menu');
+  document.getElementById('ls').onclick = () => { if (st.done) st.l = {i:0, res:st.l.res}; go('lesson'); };
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => startQuiz(b.dataset.k));
+  const xp = document.getElementById('xp'); if (xp) xp.onclick = startExpress;
+}
+function startExpress() {
+  const st = sst(S.cur); if (st.x || st.done) return;
+  const qs = shuffle(window.EXPRESS[S.cur]).map(q => ({...q, options: q.options ? shuffle(q.options) : undefined}));
+  S.run = {k:'X', qs, i:0, c:0, res:{}}; go('quiz');
+}
+function endExpress() {
+  const R = S.run, st = sst(S.cur), sec = SECS[S.cur], n = R.qs.length;
+  const bad_ = sec.rules.filter(r => !R.res[r.id]).map(r => r.id);
+  window.ysReport?.({subject:'math', nick:S.name, grade:S.cls, trainer:document.title, section:`Розділ ${S.cur+1}. ${sec.title} · Експрес-перевірка`, score:R.c, max:n});
+  st.x = {c:R.c, n, at:new Date().toLocaleString('uk-UA', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  const res = {}; sec.rules.forEach(r => { if (R.res[r.id]) res[r.id] = 'x'; });
+  if (!bad_.length) { st.l = {i:sec.steps.length - 1, res}; st.done = true; }
+  else { st.l = {i:0, res, only:bad_}; }
+  S.run = null; save(); hdr();
+  if (!bad_.length) { confetti(90, true); tone(true); addStar(3); } else bad();
+  app.innerHTML = `<div class="card" style="text-align:center"><div class="top"><span>Розділ ${S.cur+1} · Експрес-перевірка</span></div>
+  ${!bad_.length ? '<div class="trophy">⚡</div>' : ''}<div class="big">${R.c}<span style="font-size:24px;color:var(--mute)"> / ${n}</span></div>
+  <table class="res" style="text-align:left">${sec.rules.map(r => `<tr><td>${r.name}</td><td>${R.res[r.id] ? '✅' : '❌'}</td></tr>`).join('')}</table>
+  ${!bad_.length ? say('Блискуче! Ти справді знаєш усі правила. Практика відкрита — обирай рівень!','happy') + '<button id="m">До практики →</button>'
+   : say(`Майже! Повтори ${bad_.length === 1 ? 'одне правило' : bad_.length + ' правила'}, де була помилка, — решту я вже зарахував.`,'think') + '<button id="m">Повторити правила →</button>'}</div>`;
+  document.getElementById('m').onclick = () => go(bad_.length ? 'lesson' : 'sec');
+}
+
+// ---------- практика
+function startQuiz(k) {
+  const P = k === 'F' ? window.FINAL : SECS[S.cur].practice[k];
+  const qs = shuffle(P.A.map((q,i) => Math.random() < .5 ? q : P.B[i])).map(q => { const o = {...q};
+    if (q.options) o.options = q.options.every(x => /^[<>=]$/.test(x)) ? q.options : shuffle(q.options);
+    if (q.pairs) o.right = shuffle(q.pairs.map(p => p[1])); return o; });
+  S.run = {k, qs, i:0, c:0}; go('quiz');
+}
+function quizView() {
+  const R = S.run; if (!R) return go('sec');
+  const q = R.qs[R.i], n = R.qs.length;
+  let body = '';
+  if (q.type === 'one' || q.type === 'tf') body = (q.type === 'tf' ? ['Правда','Неправда'] : q.options).map(o => `<button class="opt" data-o="${esc(o)}">${tx(o)}</button>`).join('');
+  else if (q.type === 'multi') body = q.options.map(o => `<label class="chk"><input type="checkbox" value="${esc(o)}"> ${tx(o)}</label>`).join('') + `<button id="ok">Відповісти</button>`;
+  else if (q.type === 'match') body = q.pairs.map((p,j) => `<div class="pair"><b>${tx(p[0])}</b><select id="m${j}"><option value="">— обери —</option>${q.right.map(r => `<option>${esc(r)}</option>`).join('')}</select></div>`).join('') + `<button id="ok">Відповісти</button>`;
+  else body = `<label for="num">Відповідь</label><input id="num" inputmode="decimal" autocomplete="off" placeholder="Лише число"><button id="ok">Відповісти</button>`;
+  const okb = /<button id="ok">[^<]*<\/button>$/.exec(body); if (okb) body = body.slice(0, okb.index);
+  inner(true); R.a = R.a || [];
+  whereSet(`<div class="wh"><div class="wt">${R.k === 'F' ? FLV.name : R.k === 'X' ? 'Розділ ' + (S.cur+1) + ' · ⚡ Експрес-перевірка' : 'Розділ ' + (S.cur+1) + ' · ' + LV[R.k].name}<small>Завдання ${R.i+1} з ${n}</small></div></div>
+  <div class="dots">${R.qs.map((_,j) => `<i class="${j === R.i ? 'on' : R.a[j] === true ? 'ok' : R.a[j] === false ? 'no' : j < R.i ? 'ps' : ''}">${j === R.i ? j+1 : R.a[j] === true ? '✓' : R.a[j] === false ? '✗' : j+1}</i>`).join('')}</div>`);
+  app.innerHTML = `<div class="card">
+  <div class="qq">${tx(q.text)}</div>${q.fig || ''}<div id="ans">${body}</div><div class="dock"><div id="fb"></div>${okb ? okb[0] : ''}</div></div>`;
+  const finish = ok_ => { const good_ = ok_;
+    if (good_) { R.c++; tone(true); confetti(18); } else bad();
+    if (R.res && q.rule) R.res[q.rule] = good_;
+    R.a = R.a || []; R.a[R.i] = good_; const dt = document.querySelectorAll('#where .dots i')[R.i]; if (dt) { dt.className = good_ ? 'ok' : 'no'; dt.textContent = good_ ? '✓' : '✗'; }
+    document.getElementById('ok')?.remove();
+    const good = good_;
+    app.querySelectorAll('#ans button, #ans input, #ans select').forEach(e => e.disabled = true);
+    const right = q.type === 'match' ? q.pairs.map(p => p[0] + ' — ' + p[1]).join('; ') : Array.isArray(q.answer) ? q.answer.join(', ') : q.answer;
+    document.getElementById('fb').innerHTML = `<div class="fb ${good ? 'ok' : 'no'}">${good ? 'Правильно!' : 'Неправильно. Правильна відповідь: ' + tx(right)}${!good && q.why ? '<br><span style="font-weight:400">' + tx(q.why) + '</span>' : ''}</div><button id="nx">${R.i < n - 1 ? 'Наступне →' : 'Завершити'}</button>`;
+    document.getElementById('nx').onclick = () => { if (R.i < n - 1) { R.i++; save(); quizView(); scrollTo(0,0); } else endQuiz(); };
+    document.getElementById('nx').focus(); save();
+  };
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => { const g = b.dataset.o === q.answer; b.classList.add(g ? 'right' : 'wrong'); if (!g) app.querySelectorAll('.opt').forEach(x => x.dataset.o === q.answer && x.classList.add('right')); finish(g); });
+  const ok = document.getElementById('ok');
+  if (ok) ok.onclick = () => { let g;
+    if (q.type === 'multi') { const sel = [...app.querySelectorAll('.chk input:checked')].map(e => e.value); if (!sel.length) return; g = sel.length === q.answer.length && sel.every(x => q.answer.includes(x)); }
+    else if (q.type === 'match') { const v = q.pairs.map((p,j) => document.getElementById('m'+j).value); if (v.some(x => !x)) return; g = q.pairs.every((p,j) => p[1] === v[j]); }
+    else { const v = document.getElementById('num').value; if (!v.trim()) return; g = norm(v) === norm(q.answer); }
+    finish(g); };
+  const num = document.getElementById('num'); if (num) num.onkeydown = e => { if (e.key === 'Enter') ok.click(); };
+}
+function endQuiz() {
+  whereSet(''); scrollTo(0,0);
+  if (S.run.k === 'X') return endExpress();
+  const R = S.run, n = R.qs.length, g = grade(R.c, n, lv(R.k).max), st = sst(S.cur), was = secPassed(S.cur);
+  tests(S.cur, R.k).push({c:R.c, n, g, at:new Date().toLocaleString('uk-UA', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});
+  window.ysReport?.({subject:'math', nick:S.name, grade:S.cls, trainer:document.title, section: R.k === 'F' ? FLV.name : `Розділ ${S.cur+1}. ${SECS[S.cur].title} · ${LV[R.k].name.split(' —')[0]}`, score:g, max:lv(R.k).max});
+  const k = R.k; S.run = null; save(); hdr();
+  const now = secPassed(S.cur);
+  const fail_ = k !== 'F' && g < lv(k).max * PASS;
+  const again = fail_ && tests(S.cur,k).length < MAXTRY;
+  const lower = fail_ ? ['L1','L2'].filter(x => x < k && st.tests[x].length < MAXTRY) : [];
+  const nk = {L1:'L2', L2:'L3'}[k], up = g >= lv(k).max * PASS && nk && !st.tests[nk].length ? nk : null;
+  if (g >= lv(k).max * .75) { confetti(90, true); tone(true); addStar(3); } else if (g >= lv(k).max * PASS) { confetti(40); addStar(1); }
+  app.innerHTML = `<div class="card" style="text-align:center"><div class="top"><span>${k === 'F' ? FLV.name : 'Розділ ' + (S.cur+1) + ' · ' + LV[k].name}</span><span>Спроба ${tests(S.cur,k).length} з ${MAXTRY}</span></div>
+  ${g >= lv(k).max * .75 ? '<div class="trophy">🏆</div>' : ''}<div style="color:var(--mute)">Твоя оцінка</div><div class="big">${g}<span style="font-size:24px;color:var(--mute)"> / ${lv(k).max}</span></div>
+  <div>Правильних: <b>${R.c} з ${n}</b></div>
+  ${k === 'F' ? '' : now && !was ? say('Супер! Розділ пройдено — наступний відкрито!') : !now ? say(lower.length ? 'Не засмучуйся! Можеш пройти цей рівень ще раз або обрати нижчий — вирішуй сам.' : 'Повтори правила в уроці й спробуй ще раз — у тебе вийде!','think') : ''}
+  ${again ? `<button id="again" style="background:var(--acc);color:#14213d">Пройти ${LV[k].name.split(' —')[0]} ще раз</button>` : ''}
+  ${lower.map(x => `<button class="sec" data-lo="${x}">Обрати ${LV[x].name.toLowerCase()}</button>`).join('')}
+  ${up ? say(`А може, спробуєш <b>${LV[up].name}</b>? Там цікавіші завдання і більше балів — до ${LV[up].max}!`,'think') + `<button id="up" style="background:var(--acc);color:#14213d">Спробувати ${LV[up].name.split(' —')[0]}</button>` : ''}
+  <button id="m" class="${up ? 'sec' : ''}">${up ? 'Ні, далі' : 'Назад до розділу'}</button></div>`;
+  document.getElementById('m').onclick = () => go(k === 'F' ? 'menu' : 'sec');
+  if (up) document.getElementById('up').onclick = () => startQuiz(up);
+  const ag = document.getElementById('again'); if (ag) ag.onclick = () => startQuiz(k);
+  app.querySelectorAll('[data-lo]').forEach(b => b.onclick = () => startQuiz(b.dataset.lo));
+}
+
+// ---------- урок
+function lessonView() {
+  const i = S.cur, sec = SECS[i], st = sst(i), L = st.l, STEPS = sec.steps, n = STEPS.length;
+  if (L.only) while (L.i < n - 1 && !(STEPS[L.i].rule && L.only.includes(STEPS[L.i].rule)) && STEPS[L.i].type !== 'done') L.i++;
+  const step = STEPS[Math.min(L.i, n - 1)];
+  const ruleN = step.rule ? sec.rules.findIndex(r => r.id === step.rule) + 1 : 0;
+  const head = `<div class="card l5">`;
+  const firstRule = STEPS.findIndex(s_ => s_.rule);
+  const segOf = s_ => s_.rule ? sec.rules.findIndex(r => r.id === s_.rule) + 1 : s_.type === 'done' || (firstRule >= 0 && STEPS.indexOf(s_) > firstRule) ? sec.rules.length + 1 : 0;
+  const curSeg = segOf(step), hasWarm = STEPS.some(s_ => segOf(s_) === 0);
+  const segs = [...(hasWarm ? [0] : []), ...sec.rules.map((_,k) => k + 1), sec.rules.length + 1];
+  const inSeg = STEPS.map((s_,k) => [s_,k]).filter(([s_]) => segOf(s_) === curSeg), posIn = inSeg.findIndex(([,k]) => k === Math.min(L.i, n-1)) + 1;
+  const cardP = step.type === 'card' ? splitCard(step.html()) : null, pg = cardP ? Math.min(L.p || 0, cardP.length - 1) : 0;
+  inner(true);
+  whereSet(`<div class="wh"><button class="wb" id="bk" aria-label="До розділу">←</button><div class="wt">Розділ ${i+1} · ${ruleN ? 'Правило ' + ruleN + ' з ' + sec.rules.length : step.type === 'done' ? 'Підсумок уроку' : curSeg ? 'Фінал уроку' : 'Пригадай'}<small>${ruleN ? esc(sec.rules[ruleN-1].name) + ' · ' : ''}${step.type === 'done' ? esc(sec.title) : 'крок ' + posIn + ' з ' + inSeg.length}${cardP && cardP.length > 1 ? (pg ? ' · правило' : ' · приклад') : ''}</small></div></div>
+  <div class="dots">${segs.map(g_ => `<i class="${g_ === curSeg ? 'on' : g_ < curSeg ? 'ok' : ''}">${g_ === 0 ? 'П' : g_ > sec.rules.length ? '★' : g_}</i>`).join('')}</div>`);
+  const RANK = {ok:0, hint:1, no:2};
+  const mark = (ok, hinted) => { if (!step.rule) return; const v = !ok ? 'no' : hinted ? 'hint' : 'ok'; const cur = L.res[step.rule]; if (cur === undefined || RANK[v] > RANK[cur]) L.res[step.rule] = v; save(); };
+  const next = () => { L.i++; delete L.p; save(); lessonView(); scrollTo(0,0); };
+  const dock = acts => `<div class="dock"><div id="lfb"></div>${acts ? '<div id="acts">' + acts + '</div>' : ''}</div>`;
+  const CHK = `<button id="chk">Перевірити</button>`;
+  let tries = 0;
+  const success = msg => { good(); if (tries === 0 && step.rule) addStar(); document.getElementById('acts')?.remove(); document.getElementById('lfb').innerHTML = `<div class="fb ok">${msg || 'Правильно! 🎉'}</div>${step.after ? '<div class="steps2">' + step.after + '</div>' : ''}<button id="lnx">Далі →</button>`; document.getElementById('lnx').onclick = next; document.getElementById('lnx').focus(); };
+  const fail = show => { bad(); tries++; document.getElementById('lfb').innerHTML = `<div class="fb no">${tries === 1 ? 'Майже! Підказка: ' : 'Ще раз уважно: '}${step.hint}</div>` + (tries >= 2 ? `<button class="sec" id="show">Показати відповідь</button>` : ''); const b = document.getElementById('show'); if (b) b.onclick = () => { mark(false); show(); success('Розберися з відповіддю і йди далі.'); }; };
+  let body = '';
+  const t = step.type;
+  if (t === 'card') body = cardP[pg] + dock(cardP.length > 1 && pg === 0 ? `<button id="pnx">Далі: правило →</button>` : cardP.length > 1 ? `<div class="row"><button class="sec" id="ppv">← Приклад</button><button id="lnx">Далі →</button></div>` : `<button id="lnx">${L.i === 0 ? 'Почнімо!' : 'Зрозуміло, далі →'}</button>`);
+  else if (t === 'tap') body = step.html() + step.fig() + dock(CHK);
+  else if (t === 'dial') body = step.html() + `<div class="dial"><div id="dlf"></div><input type="range" id="dlr" min="${step.min}" max="${step.max}" step="${step.step}" value="${step.start}" aria-label="${step.name}"></div>` + dock(CHK);
+  else if (t === 'choice') body = step.html() + shuffle(step.options.map((o,j) => [o,j])).map(([o,j]) => `<button class="opt" data-j="${j}">${tx(o)}</button>`).join('') + dock();
+  else if (t === 'chips') body = step.html() + `<div class="cards">${step.items.map((o,j) => `<button class="fc chip" data-j="${j}" aria-pressed="false">${tx(o)}</button>`).join('')}</div>` + dock(CHK);
+  else if (t === 'order') body = step.html() + `<div class="cards" id="pool">${shuffle(step.items.map((o,j) => [o,j])).map(([o,j]) => `<button class="fc" data-j="${j}">${tx(o)}</button>`).join('')}</div><div class="seq" id="seq"></div>` + dock(`<div class="row"><button class="sec" id="clr">Почати знову</button><button id="chk">Перевірити</button></div>`);
+  else if (t === 'sort') body = step.html() + `<div class="cards" id="cards">${shuffle(step.cards.map((c,j) => [c,j])).map(([c,j]) => `<button class="fc" data-j="${j}">${fx(c[0])}</button>`).join('')}</div><div class="bins">${step.bins.map((b,j) => `<div class="bin" data-b="${j}" role="button" tabindex="0"><b>${b}</b><div class="bc" id="bin${j}"></div></div>`).join('')}</div>` + dock();
+  else if (t === 'fill') body = step.html() + step.lines.map(ln => `<div class="fl">${ln.map(p => Array.isArray(p) ? `<input class="fi" data-a="${p[0]}" inputmode="decimal" aria-label="пропуск" style="width:${Math.max(64, p[0].length * 16 + 24)}px">` : fx(p)).join('')}</div>`).join('') + dock(CHK);
+  else if (t === 'cipher') body = step.html() + `<div class="word">${[...step.word].map((c,j) => `<span id="wl${j}">?</span>`).join('')}</div><div class="cip" id="cip">Приклад 1 з ${step.items.length}</div>` + step.items.map((it,j) => `<div class="ci" data-c="${j}"${j ? ' hidden' : ''}><div class="qq">${j+1}) ${it.q}</div><div class="co">${shuffle(it.opts.map((o,k) => [o,k])).map(([[v],k]) => `<button class="opt sm" data-i="${j}" data-k="${k}">${tx(v)}</button>`).join('')}</div></div>`).join('') + dock();
+  else if (t === 'done') {
+    body = say(`Чудово! Урок «${esc(sec.title)}» пройдено. Ось як ти засвоїв правила:`) + `<table class="res">${sec.rules.map(r => `<tr><td>${r.name}</td><td>${badge(L.res[r.id])}</td></tr>`).join('')}</table>
+    <p style="font-size:15px;color:var(--mute)">✅ — з першої спроби, 💡 — з підказкою, ❌ — подивився відповідь${L.only || Object.values(L.res).includes('x') ? ', ⚡ — знав одразу (експрес-перевірка)' : ''}.</p>${say('Тепер — практика! Обери свій рівень.','happy')}` + dock(`<button id="lnx">До практики →</button>`);
+    st.done = true; delete L.only; save();
+  }
+  app.innerHTML = head + body + '</div>';
+  document.getElementById('bk').onclick = () => go('sec');
+  const lnx = document.getElementById('lnx');
+  if (lnx) lnx.onclick = t === 'done' ? () => go('sec') : next;
+  const pnx = document.getElementById('pnx'); if (pnx) pnx.onclick = () => { L.p = 1; save(); lessonView(); scrollTo(0,0); };
+  const ppv = document.getElementById('ppv'); if (ppv) ppv.onclick = () => { L.p = 0; save(); lessonView(); scrollTo(0,0); };
+  const chk = document.getElementById('chk');
+
+  if (t === 'tap') { const pts = [...app.querySelectorAll('.tp')], set = (p, on) => { p.classList.toggle('sel', on); p.setAttribute('aria-pressed', on); };
+    let off = false;
+    pts.forEach(p => { p.onclick = () => { if (!off) set(p, !p.classList.contains('sel')); }; p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onclick(); } }; });
+    chk.onclick = () => { if (pts.every((p,j) => p.classList.contains('sel') === step.answer.includes(j))) { mark(true, tries > 0); off = true; success(); } else fail(() => { off = true; pts.forEach((p,j) => set(p, step.answer.includes(j))); }); }; }
+  if (t === 'dial') { const box = document.getElementById('dlf'), rng = document.getElementById('dlr'); let v = step.start, off = false, hold = false;
+    const draw = () => { box.innerHTML = step.draw(v); rng.value = v; };
+    const put = x => { if (off) return; v = +(Math.min(step.max, Math.max(step.min, Math.round(x / step.step) * step.step))).toFixed(2); draw(); };
+    // дотик -> кут від центра транспортира (160; 158) або поділка лінійки (див. protF і rulerF)
+    const at = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(box.querySelector('svg').getScreenCTM().inverse());
+      if (step.drag === 'ruler') return put((p.x - 18) / 29);
+      const a = Math.atan2(158 - p.y, p.x - 160) * 180 / Math.PI; put(a < -90 ? 180 : a); };
+    box.onpointerdown = e => { hold = true; box.setPointerCapture(e.pointerId); at(e); };
+    box.onpointermove = e => { if (hold) at(e); };
+    box.onpointerup = box.onpointercancel = () => { hold = false; };
+    rng.oninput = () => put(+rng.value);
+    const lock = () => { off = true; rng.disabled = true; };
+    draw();
+    chk.onclick = () => { if (Math.abs(v - step.need) <= step.tol + 1e-9) { mark(true, tries > 0); lock(); success(); } else fail(() => { v = step.need; draw(); lock(); }); }; }
+  if (t === 'choice') app.querySelectorAll('.opt').forEach(b => b.onclick = () => { const j = +b.dataset.j;
+    if (j === step.answer) { b.classList.add('right'); app.querySelectorAll('.opt').forEach(x => x.disabled = true); mark(true, tries > 0); success(); }
+    else { b.classList.add('wrong'); b.disabled = true; fail(() => app.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.j === step.answer) x.classList.add('right'); })); } });
+  if (t === 'chips') { app.querySelectorAll('.chip').forEach(c => c.onclick = () => { const p = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', p); c.classList.toggle('sel', p); });
+    chk.onclick = () => { const sel = [...app.querySelectorAll('.chip.sel')].map(c => +c.dataset.j).sort(); const ans = step.answer.slice().sort();
+      if (sel.join() === ans.join()) { mark(true, tries > 0); success(); } else fail(() => app.querySelectorAll('.chip').forEach(c => { const on = step.answer.includes(+c.dataset.j); c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on); })); }; }
+  if (t === 'order') { const seq = [];
+    const drawSeq = () => document.getElementById('seq').innerHTML = seq.length ? seq.map((j,k) => `<span class="sq"><em>${k+1}</em>${tx(step.items[j])}</span>`).join('') : '<span class="ph">Натискай картки по черзі…</span>';
+    drawSeq();
+    app.querySelectorAll('#pool .fc').forEach(c => c.onclick = () => { seq.push(+c.dataset.j); c.disabled = true; drawSeq(); });
+    document.getElementById('clr').onclick = () => { seq.length = 0; app.querySelectorAll('#pool .fc').forEach(c => c.disabled = false); drawSeq(); };
+    chk.onclick = () => { if (seq.length < step.items.length) return; if (seq.every((j,k) => j === k)) { mark(true, tries > 0); success(); }
+      else { fail(() => { seq.length = 0; step.items.forEach((_,k) => seq.push(k)); app.querySelectorAll('#pool .fc').forEach(c => c.disabled = true); drawSeq(); }); seq.length = 0; app.querySelectorAll('#pool .fc').forEach(c => c.disabled = false); drawSeq(); } }; }
+  if (t === 'sort') { let sel = null; const placed = {};
+    const put = b => { if (sel === null) return; placed[sel] = +b.dataset.b; const el = app.querySelector(`.fc[data-j="${sel}"]`); el.classList.remove('sel'); document.getElementById('bin' + b.dataset.b).appendChild(el); sel = null;
+      if (Object.keys(placed).length === step.cards.length) { const wrong = step.cards.map((c,j) => placed[j] !== c[1] ? j : -1).filter(j => j >= 0);
+        if (!wrong.length) { mark(true, tries > 0); success(); }
+        else { wrong.forEach(j => { delete placed[j]; const e = app.querySelector(`.fc[data-j="${j}"]`); e.classList.add('wrongc'); document.getElementById('cards').appendChild(e); setTimeout(() => e.classList.remove('wrongc'), 900); });
+          fail(() => step.cards.forEach((c,j) => { placed[j] = c[1]; document.getElementById('bin' + c[1]).appendChild(app.querySelector(`.fc[data-j="${j}"]`)); })); } } };
+    app.querySelectorAll('.fc').forEach(c => c.onclick = e => { e.stopPropagation(); const inBin = c.closest('.bin'); if (sel !== null && sel !== +c.dataset.j && inBin) return put(inBin); app.querySelectorAll('.fc').forEach(x => x.classList.remove('sel')); sel = +c.dataset.j; c.classList.add('sel'); });
+    app.querySelectorAll('.bin').forEach(b => { b.onclick = () => put(b); b.onkeydown = e => { if (e.key === 'Enter') put(b); }; }); }
+  if (t === 'fill') chk.onclick = () => { const ins = [...app.querySelectorAll('.fi')]; let all = true;
+    ins.forEach(x => { const g = norm(x.value) === norm(x.dataset.a); x.classList.toggle('good', g); x.classList.toggle('badi', !g); if (!g) all = false; });
+    if (all) { mark(true, tries > 0); success(); } else fail(() => ins.forEach(x => { x.value = x.dataset.a; x.classList.add('good'); x.classList.remove('badi'); })); };
+  if (t === 'cipher') { let got = 0;
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => { const j = +b.dataset.i, k = +b.dataset.k;
+      if (k === 0) { app.querySelectorAll(`.opt[data-i="${j}"]`).forEach(x => x.disabled = true); b.classList.add('right'); const w = document.getElementById('wl' + j); w.textContent = step.word[j]; w.classList.add('on'); tone(true); got++;
+        if (got === step.items.length) { document.getElementById('cip').textContent = 'Усі приклади розв’язано!'; success(`Слово розшифровано: <b>${step.word}</b>! 🏆`); }
+        else setTimeout(() => { const c = app.querySelector(`.ci[data-c="${j}"]`), nx = app.querySelector(`.ci[data-c="${j+1}"]`); if (c && nx) { c.hidden = true; nx.hidden = false; document.getElementById('cip').textContent = `Приклад ${j+2} з ${step.items.length}`; } }, 650); }
+      else { b.classList.add('wrong'); b.disabled = true; bad(b); } }); }
+}
+
+// ---------- підсумок
+function code() {
+  const s = JSON.stringify([S.name, S.cls, S.final, S.stars, SECS.map((_,i) => [sst(i).done, sst(i).l.res, sst(i).tests, sst(i).x || 0])]);
+  let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36).toUpperCase().padStart(7,'0').slice(-6);
+}
+function resultView() {
+  const rows = SECS.map((s,i) => { if (!open_(i)) return ''; const st = sst(i), sg = secGrade(i);
+    const lv_ = Object.keys(LV).filter(k => st.tests[k].length).map(k => `Р${k.slice(1)}: ${best(i,k)}/${LV[k].max}`).join(' · ');
+    return `<div class="sr"><div class="st"><b>${i+1}. ${s.title}</b><div class="bd">${s.rules.map(r => badge(st.l.res[r.id])).join('')}${st.x ? ' · ⚡ ' + st.x.c + '/' + st.x.n : ''}${lv_ ? ' · ' + lv_ : ''}</div></div><div class="sg">${sg ? `${sg.b}/${LV[sg.k].max}<small>${LV[sg.k].name.split(' —')[0]}</small>` : '<small>не пройдено</small>'}</div></div>`; }).join('');
+  inner(true); whereSet('');
+  app.innerHTML = `<div class="card"><div class="rhead"><div><h2 style="margin:0">Мій підсумок</h2>
+  <div style="font-size:18px;font-weight:700">${esc(S.name)} <span style="font-weight:400;color:var(--mute);font-size:14px">${esc(S.cls)} · ${new Date().toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</span></div>
+  <div style="font-weight:800">⭐ ${S.stars || 0} зірок</div></div><div style="text-align:center"><small style="color:var(--mute);font-size:12px">Код перевірки</small><div class="code">${code()}</div></div></div>
+  <div style="margin-top:8px">${rows}${S.final.length ? `<div class="sr"><div class="st"><b>Підсумковий тест теми</b><div class="bd">спроб: ${S.final.length}</div></div><div class="sg">${Math.max(...S.final.map(r => r.g))}/12</div></div>` : ''}</div>
+  <p style="font-size:12px;color:var(--mute);margin:8px 0 0">Праворуч — оцінка розділу (найвищий пройдений рівень). Значки — правила уроку: ✅ з першої спроби, 💡 з підказкою, ❌ подивився відповідь, ⚡ знав одразу. Р1–Р3 — найкращий бал на рівнях.</p>
+  <p style="font-size:14px;margin:6px 0 0">📸 Зроби скриншот цього екрана і додай до ДЗ разом із фото розв’язань із зошита.</p>
+  <button id="m" class="sec">До розділів</button></div>`;
+  document.getElementById('m').onclick = () => go('menu');
+}
+window.__t = {get S(){return S}, SECS};
+render();
+}
+</script>
+</body>
+</html>
