@@ -54,6 +54,12 @@
         var list = granted();
         add.forEach(function (s) { if (list.indexOf(s) < 0) list.push(s); });
         try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (x) {}
+        // Код класу потрібен ще й для списку учнів (sync.js), щоб не вводити його двічі.
+        try {
+          var cs = JSON.parse(localStorage.getItem('yasna-codes-v1')) || {};
+          add.forEach(function (s) { if (s !== 'all') cs[s] = norm(inp.value); });
+          localStorage.setItem('yasna-codes-v1', JSON.stringify(cs));
+        } catch (x) {}
         if (!ok(list)) { err.textContent = 'Цей код для іншого класу.'; return; }
         g.remove();
         document.documentElement.classList.remove('ys-locked');
