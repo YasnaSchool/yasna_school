@@ -217,6 +217,14 @@ button:disabled{opacity:.4;cursor:default}
 .it.lock{opacity:.5}.it.dn{border-color:var(--pri)}
 .small{font-size:13px}
 </style>
+<style>
+/* квадратні клітинки за будь-якого масштабу */
+.board{grid-template-rows:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.sq{aspect-ratio:1/1;min-width:0;min-height:0;overflow:hidden}
+.sq.tg.cap::after{box-sizing:border-box}
+.tag{font-size:15px;color:var(--ink);background:rgba(255,235,200,.14);border:1px solid var(--line);padding:5px 12px}
+.ptop h2{font-size:26px}
+</style>
 
 <div id="toast" class="toast hide" role="status" aria-live="polite"></div>
 
@@ -2092,7 +2100,7 @@ function draw(){const app=CTX.app;
  const t=T;const kk=t.showKeys&&t.pos.p!=null?keys(t.pos.p):[];
  app.innerHTML=(t.game?backBtn()+gameHead():backBtn()+steps())+'<div class="lesson"><div class="bcol"><div class="board'+(t.my&&!t.done&&!t.fail?' clk':'')+'" id="bd">'+boardHtml(t.pos,{key:kk,last:t.last,sel:t.sel,tg:t.tg,hint:t.hint,bad:t.badSq,imp:t.imp})+'</div></div>'+
  '<div class="side"><div class="cap '+(t.fail?'r':t.done?'b':'g')+'" id="cap">'+(t.game?'':'<p class="mut small" style="margin:0 0 6px">Тепер зроби сам · завдання '+(t.i+1)+' з '+TASKS.length+' · граєш за білих</p>')+'<div class="ct">'+t.msg+'</div></div>'+
- '<div class="ctl">'+(t.game?((t.done||t.fail)?'<button id="gnx" class="pri">Далі ▶</button>':''):(t.fail?'<button id="undo" class="pri">↶ Повернути хід</button>':'')+(t.done?(t.i<TASKS.length-1?'<button id="nx" class="pri">Наступне завдання ▶</button>':'<button id="sh2" class="pri">Переглянути показ ще раз</button>'):''))+
+ '<div class="ctl">'+(t.game?((t.done||t.fail)?'<button id="gnx" class="pri">Далі ▶</button>':''):(t.fail?'<button id="undo" class="pri">↶ Повернути хід</button>':'')+(t.done?(t.i<TASKS.length-1?'<button id="nx" class="pri">Наступне завдання ▶</button>':(CTX.onNext?'<button id="gnx" class="pri">Далі ▶</button>':'')+'<button id="sh2">Переглянути показ ще раз</button>'):''))+
  (t.game?'':'<button id="rs">⟲ Почати завдання знову</button>')+'<button id="kt" class="ghost">'+(t.showKeys?'Сховати':'Показати')+' ключові поля</button>'+(t.game?'':'<button id="bk2" class="ghost">◀ До показу</button>')+'</div>'+LEG+'</div></div>';
  animate(t.last&&t.anim?t.last:null);t.anim=false;requestAnimationFrame(()=>place(t.focus));$('#kpBack').onclick=()=>CTX.onExit();
  $('#bd').onclick=onBoard;if($('#rs'))$('#rs').onclick=()=>startTask(t.i);$('#kt').onclick=()=>{t.showKeys=!t.showKeys;draw()};if($('#bk2'))$('#bk2').onclick=()=>{mode='show';fi=0;draw()};if($('#gnx'))$('#gnx').onclick=()=>CTX.onNext?CTX.onNext():newGame();
@@ -2197,34 +2205,36 @@ function home(){const due=testDue(),first=!S.test;
  if(S.test&&S.test.hist&&S.test.hist.length)h+='<div class="sec"><h2>ЯСНИЙ ТЕСТ: мої результати</h2><div class="tlog">'+S.test.hist.slice().reverse().map(t=>'<div><b>'+t.d+'</b> · '+t.ok+' з 9 · '+BK.map(b=>BLK[b].name+' '+t.per[b]+'/3').join(' · ')+' · час '+mmss(t.sec)+'</div>').join('')+'</div></div>';
  h+='<p class="note">Задачі з відкритої бази Lichess (ліцензія CC0). Кожна задача має рейтинг складності: рівна задача +8/−8, легша на 200 +4/−12, складніша на 200 +12/−4. Рейтинг блоку складається з рейтингів його тем, загальний рейтинг — з усіх тем. Щоб блоки росли рівномірно, блок, який випередив найслабший на '+GAP+' задач, тимчасово закривається.</p>';
  app.innerHTML=h;
- app.querySelectorAll('.blk[data-b]').forEach(el=>el.onclick=()=>{const b=el.dataset.b;if(first)return toast('Спершу пройди ЯСНИЙ ТЕСТ');if(locked(b))return toast('Спершу наздожени «'+BLK[weakest()].name+'»');if(b==='end')return go({view:'end'});startBlock(b)});
+ app.querySelectorAll('.blk[data-b]').forEach(el=>el.onclick=()=>{const b=el.dataset.b;if(first)return toast('Спершу пройди ЯСНИЙ ТЕСТ');if(locked(b))return toast('Спершу наздожени «'+BLK[weakest()].name+'»');startBlock(b)});
  $('#tst').onclick=()=>{if(!testDue())return toast('Тест відкриється через '+left+' задач');startTest()};
  $('#ctl').onclick=()=>go({view:'ctlsetup'});$('#ms').onclick=()=>go({view:'mist'});$('#sw').onclick=()=>{S=null;go({view:'home'})}}
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 /* Ендшпіль: уроки */
-function itemOpen(code){const order=['Е1.1','Е1.2','Е2.1','Е4.1'];const i=order.indexOf(code.startsWith('Е4')?'Е4.1':code);if(i<=0)return true;const prev=order[i-1];return prev==='Е2.1'?!!S.les['Е2.1']:((S.c[prev]||{}).ok>0)}
-function endView(){let h='<button class="back" id="bk">← На головну</button><div class="row" style="justify-content:space-between;align-items:center"><h2 style="font-size:26px">Ендшпіль</h2><button class="pri" id="tr">Тренуватися ▶</button></div><p class="mut">Уроки за книгою Ю. Авербаха «Шаховий ендшпіль». Наступний крок відкривається, коли впораєшся з попереднім.</p><div class="lessons2">';
+function itemOpen(code){if(code.startsWith('Е4')||code==='Е1.1')return true;if(code==='Е1.2')return (S.c['Е1.1']||{}).ok>0;if(code==='Е2.1')return (S.c['Е1.2']||{}).ok>0;return false}
+const GOAL={'М1.5':'Постав мат в 1 хід.','М2.6':'Постав мат у 2 ходи.','М3.7':'Постав мат у 3 ходи.','М2.5':'Постав мат на останній горизонталі.'};
+function goal(code,u){const who=u==='w'?'Білі':'Чорні';if(GOAL[code])return '<b>'+who+' починають.</b> '+GOAL[code];if(BOF[code]==='end')return '<b>'+who+' починають.</b> Знайди хід, що веде до виграшу в ендшпілі.';return '<b>'+who+' починають.</b> Знайди хід, що виграє матеріал або дає вирішальну атаку.'}
+function endView(){let h='<button class="back" id="bk">← На головну</button><div class="row" style="justify-content:space-between;align-items:center"><h2 style="font-size:26px">Ендшпіль</h2><button class="pri" id="tr">Тренуватися ▶</button></div><div class="lessons2">';
  LESSONS.forEach(([ln,items],li)=>{h+='<div class="les2"><h3>'+(li+1)+'. '+esc(ln)+'</h3><div class="its">';for(const [c,n] of items){if(!c){h+='<span class="it soon">'+esc(n)+' <small>скоро</small></span>';continue}
   const op=itemOpen(c),x=S.c[c];const dn=c==='Е2.1'?S.les['Е2.1']:(x&&x.ok>0);h+='<button class="it'+(op?'':' lock')+(dn?' dn':'')+'" data-c="'+c+'">'+(dn?'✓ ':op?'':'🔒 ')+esc(n)+'</button>'}h+='</div></div>'});
  app.innerHTML=h+'</div>';
  $('#bk').onclick=()=>go({view:'home'});$('#tr').onclick=()=>startBlock('end');
  app.querySelectorAll('.it[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(!itemOpen(c))return toast('Спершу впорайся з попереднім кроком');openItem(c,false)})}
-function openItem(c,inBlock){if(MATE[c])return startMate(c,inBlock);if(c==='Е2.1'){if(!S.les['Е2.1']||!inBlock)return kpLesson();return kpGame(inBlock)}P={mode:'train',blk:inBlock?'end':null,code:c,ok:0,n:0};nextPuzzle();V={view:'play'};render()}
-function kpLesson(){V={view:'kp'};P=null;header();KP.lesson({app,backLabel:'До Ендшпілю',onExit:()=>go({view:'end'}),onDone:()=>{S.les['Е2.1']=1;store()}})}
-function kpGame(inBlock){V={view:'kp'};P=null;header();KP.game({app,backLabel:inBlock?'На головну':'До Ендшпілю',info:()=>'Рейтинг теми '+R(cr('Е2.1').r),onExit:()=>go({view:inBlock?'home':'end'}),
+function openItem(c,inBlock){if(MATE[c])return startMate(c,inBlock);if(c==='Е2.1'){if(!S.les['Е2.1'])return kpLesson();return kpGame(inBlock)}P={mode:'train',blk:inBlock?'end':null,code:c,ok:0,n:0};nextPuzzle();V={view:'play'};render()}
+function kpLesson(){V={view:'kp'};P=null;header();KP.lesson({app,backLabel:'На головну',onExit:()=>go({view:'home'}),onDone:()=>{S.les['Е2.1']=1;store()},onNext:()=>nextAfterKP()})}
+function kpGame(inBlock){V={view:'kp'};P=null;header();KP.game({app,backLabel:'На головну',info:()=>'Рейтинг теми '+R(cr('Е2.1').r),onExit:()=>go({view:'home'}),
  onResult:ok=>{rate('Е2.1',KPDIFF,ok);acc('end',ok);header();afterOne('end')},onNext:inBlock?()=>nextAfterKP():null})}
 /* Тренування блоку: Тренажер сам обирає тему (ту, де найменше спроб) */
 function chooseCode(b){let cs=BLK[b].codes.map(x=>x[0]);if(b==='end')cs=cs.filter(itemOpen);const n=c=>(S.c[c]||{}).n||0;const m=Math.min(...cs.map(n));const pool=cs.filter(c=>n(c)<=m+2);return pool[Math.floor(Math.random()*pool.length)]}
 function startBlock(b){if(locked(b)){toast('Спершу наздожени «'+BLK[weakest()].name+'»');return go({view:'home'})}
  const c=chooseCode(b);if(b==='end'&&(MATE[c]||c==='Е2.1'))return openItem(c,true);P={mode:'train',blk:b,code:c,ok:0,n:0};nextPuzzle();V={view:'play'};render()}
 function afterOne(b){if(b&&locked(b))toast('Блок «'+BLK[b].name+'» випередив інші. Далі — «'+BLK[weakest()].name+'»')}
-function nextInBlock(){const b=P&&P.blk;if(!b)return;if(locked(b)){const w=weakest();toast('Тепер черга «'+BLK[w].name+'»');return w==='end'?go({view:'end'}):startBlock(w)}startBlock(b)}
+function nextInBlock(){const b=P&&P.blk;if(!b)return;if(locked(b)){const w=weakest();toast('Тепер черга «'+BLK[w].name+'»');return startBlock(w)}startBlock(b)}
 function nextAfterKP(){if(locked('end')){const w=weakest();toast('Тепер черга «'+BLK[w].name+'»');return startBlock(w)}startBlock('end')}
 /* вибір задачі біля рейтингу учня */
 function pick(code,avoid){const L=PZ[code]||[];const r=cr(code).r;const un=L.filter(p=>!S.seen[p[0]]&&!(avoid&&avoid.has(p[0])));const pool=un.length>=5?un:L.filter(p=>!(avoid&&avoid.has(p[0])));
  const s=pool.slice().sort((a,b)=>Math.abs(a[3]-r)-Math.abs(b[3]-r)).slice(0,6);return s[Math.floor(Math.random()*s.length)]}
 function loadPuzzle(pz){const g=new Chess(pz[1]);const mv=pz[2].split(' ');Object.assign(P,{pz,g,mv,ply:0,sel:null,tg:null,last:null,busy:true,solved:false,failed:false,msg:'Дивись на хід суперника…',cls:''});
- P.user=g.turn()==='w'?'b':'w';setTimeout(()=>{if(!P||P.pz!==pz)return;play(mv[0]);P.busy=false;P.msg='Твій хід. Знайди найкраще продовження.';drawPlay()},600)}
+ P.user=g.turn()==='w'?'b':'w';setTimeout(()=>{if(!P||P.pz!==pz)return;play(mv[0]);P.busy=false;P.msg=goal(P.code,P.user);drawPlay()},600)}
 function play(u){const r=P.g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(r){P.ply++;P.last=[r.from,r.to]}return r}
 function userMove(from,to){const g=P.g;const exp=P.mv[P.ply];const piece=g.get(from);let promo=(piece&&piece.type==='p'&&(to[1]==='8'||to[1]==='1'))?((exp&&exp.slice(0,4)===from+to&&exp[4])||'q'):undefined;
  const r=g.move({from,to,promotion:promo});P.sel=null;P.tg=null;if(!r)return drawPlay();P.last=[r.from,r.to];
@@ -2257,7 +2267,7 @@ function next(){if(P.mode==='train'){if(P.blk)return nextInBlock();return nextPu
 function finishSet(){const p=P;if(p.mode==='ctl'){const main=p.codes[0];window.ysReport?.({subject:'chess',nick:S.name,grade:'',trainer:'Тренажер',section:'Контроль · '+main+' '+NAME[main]+' · 10 + 2 старі',score:p.ok,max:p.list.length});S.log.push({d:new Date().toISOString().slice(0,10),t:'ctl',c:main,ok:p.ok,n:p.list.length});store()}
  V={view:'done',p};P=null;render()}
 function doneView(){const p=V.p;app.innerHTML='<div class="sec" style="max-width:560px"><h2>'+(p.mode==='ctl'?'Контроль завершено':'Готово')+'</h2><p class="big">'+p.ok+' / '+p.n+'</p><p class="mut">'+(p.mode==='ctl'?'Результат уже в таблиці тренера. Помилкові позиції додано в «Мої помилки».':'')+'</p><p><button class="pri" id="hm">На головну</button></p></div>';$('#hm').onclick=()=>go({view:'home'})}
-function exitPlay(){if(P&&P.mode==='test'&&!confirmExit())return;const back=P&&!P.blk&&P.code&&BOF[P.code]==='end'&&P.mode!=='ctl'&&P.mode!=='mist'&&P.mode!=='test'?'end':'home';go({view:back})}
+function exitPlay(){if(P&&P.mode==='test'&&!confirmExit())return;go({view:'home'})}
 function confirmExit(){if(P._ex)return true;P._ex=1;toast('Тест не збережеться. Натисни ще раз, щоб вийти.');return false}
 /* контроль: 10 позицій основної теми + 2 старі */
 function ctlSetup(){const q=new URLSearchParams(location.search);const opts=ALLC.filter(c=>!MATE[c]).map(c=>'<option value="'+c+'">'+c+' '+esc(NAME[c])+'</option>').join('');
