@@ -163,9 +163,9 @@ input,textarea{background:var(--card);border-color:var(--line)}
 .code{border:1px solid var(--line)}
 </style><style>
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
-.steps span{padding:6px 12px;border-radius:999px;border:2px solid var(--line);font-size:14px}
-.steps span.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
-.steps span.off{opacity:.55}.steps small{font-size:11px}
+.steps .stp{min-height:36px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);font-size:14px}
+.steps .stp.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.steps .stp.off{opacity:.55}.steps small{font-size:11px}
 .lesson{display:grid;grid-template-columns:minmax(0,560px) minmax(280px,1fr);gap:22px;align-items:start}
 .bcol{min-width:0}
 .board{position:relative}
@@ -193,6 +193,7 @@ input,textarea{background:var(--card);border-color:var(--line)}
 button:disabled{opacity:.4;cursor:default}
 @media (max-width:760px){.lesson{grid-template-columns:1fr;gap:12px}.side{display:contents}.cap{order:-1;margin-top:0!important;font-size:16px}.bcol{order:0}.ctl,.leg,.side>p{order:1}}
 </style>
+<style>.sq.sqr::before{content:"";position:absolute;inset:0;background:rgba(61,155,255,.35);box-shadow:inset 0 0 0 2px rgba(61,155,255,.8)}.steps .stp{font-size:14px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:500}</style>
 <style>
 .sel{font-size:16px;width:100%;min-height:48px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin-top:6px}
@@ -220,7 +221,7 @@ button:disabled{opacity:.4;cursor:default}
 <style>
 /* квадратні клітинки за будь-якого масштабу */
 .board{grid-template-rows:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
-.sq{aspect-ratio:1/1;min-width:0;min-height:0;overflow:hidden}
+.sq{aspect-ratio:1/1;min-width:0;min-height:0}
 .sq.tg.cap::after{box-sizing:border-box}
 .tag{font-size:15px;color:var(--ink);background:rgba(255,235,200,.14);border:1px solid var(--line);padding:5px 12px}
 .ptop h2{font-size:26px}
@@ -2037,11 +2038,29 @@ const V=(w,b,p,t)=>KPK.V[KPK.idx(w,b,p,t)];
 const P0={wk:S('e4'),bk:S('f6'),p:S('c5')};
 const mv=(pos,o)=>Object.assign({},pos,o);
 const A=(a,b,c)=>({a:S(a),b:S(b),c});
-const FR=[];
-let cur=P0;
-function fr(o){FR.push(Object.assign({pos:cur,key:true,arrows:[],imp:[],bad:[],kind:'g'},o));}
+let FR=[],TASKS=[],STEP=1,BUILD=null;let cur=P0;
+function fr(o){BUILD.push(Object.assign({pos:cur,key:true,arrows:[],imp:[],bad:[],kind:'g'},o));}
+function quadR(p){if(p==null)return[];const f=p&7;let r=p>>3;if(r===1)r=2;const n=7-r;const o=[];const side=f<=3?1:-1;for(let R=r;R<=7;R++)for(let k=0;k<=n;k++){const F=f+side*k;if(F>=0&&F<8)o.push(F+8*R)}return o}
+const LS=[];
 function M(o,text,extra){const prev=cur;cur=mv(cur,o);let from,to;if(o.wk!==undefined){from=prev.wk;to=o.wk}else if(o.bk!==undefined){from=prev.bk;to=o.bk}else if(o.p!==undefined){from=prev.p;to=o.p}else if(o.q!==undefined){from=prev.p;to=o.q}
  fr(Object.assign({pos:cur,last:[from,to],focus:to,text},extra||{}))}
+function step(name,memo,showKeys,build,tasks){BUILD=[];cur=null;build();LS.push({name,memo,showKeys,fr:BUILD,tasks})}
+/* 1. Критична позиція (Авербах, діаграма 45) */
+step('Критична позиція','Зайви хід королем, щоб хід був у чорних.',false,()=>{
+cur={wk:S('d6'),bk:S('c8'),p:S('c7')};
+fr({text:'<b>Критична позиція.</b> Усе вирішує, чий хід.',key:false,imp:[S('c8')],focus:S('c8')});
+fr({text:'<b>Хід білих:</b> 1.Крc6 — пат. Інші ходи віддають пішака. <b>Нічия.</b>',key:false,kind:'r',arrows:[A('d6','c6','r')],focus:S('c6')});
+fr({text:'<b>Хід чорних:</b> король мусить відступити.',key:false,kind:'g',arrows:[A('c8','b7','r')],focus:S('c8')});
+M({bk:S('b7')},'<b>1…Крb7</b> — єдиний хід.',{key:false,kind:'r'});
+M({wk:S('d7')},'<b>2.Крd7!</b> Король стереже c8.',{key:false,imp:[S('c8')]});
+M({bk:S('a6')},'<b>2…Крa6</b>',{key:false,kind:'r'});
+M({q:S('c8'),p:null},'<b>3.c8Ф</b> Ферзь!',{key:false,kind:'b'});
+cur={wk:S('c6'),bk:S('c8'),p:S('c7')};
+fr({text:'<b>Пам\u2019ятка:</b> якщо хід «невдалий», зайви його королем: 1.Крd6!',key:false,kind:'b',arrows:[A('c6','d6','g')],focus:S('d6')});
+},[{wk:S('c6'),bk:S('c8'),p:S('c7'),t:'Проведи пішака у ферзі.'},{wk:S('f5'),bk:S('d8'),p:S('e6'),t:'Проведи пішака у ферзі.'},{wk:S('e5'),bk:S('e8'),p:S('f6'),t:'Проведи пішака у ферзі.'}]);
+/* 2. Ключові поля */
+step('Ключові поля','Спершу король на ключове поле ✕.',true,()=>{cur=P0;
+
 fr({text:'<b>Ключові поля</b> пішака c5 позначено ✕. Король на них гарантує ферзя.',focus:S('c6')});
 fr({text:'Чорні хочуть стати перед пішаком.',kind:'r',arrows:[A('f6','e7','r'),A('e7','d7','r')],focus:S('e7')});
 M({p:S('c6')},'<b>1.c6?</b> Поспішати пішаком — помилка.',{kind:'r'});
@@ -2062,18 +2081,64 @@ M({bk:S('d7')},'<b>5…Крd7</b>',{kind:'r'});
 M({q:S('c8'),p:null},'<b>6.c8Ф+</b> Ферзь!',{kind:'b',key:false});
 cur={wk:S('d4'),bk:S('c7'),p:S('c5')};
 fr({text:'<b>Пам\u2019ятка:</b> спершу король на ключове поле, потім пішак.',kind:'b',focus:S('c6')});
-/* ---------- завдання ---------- */
-const TASKS=[
+},[
  {wk:S('f5'),bk:S('d8'),p:S('d5'),t:'Проведи пішака у ферзі.'},
  {wk:S('d4'),bk:S('f6'),p:S('d5'),t:'Проведи пішака у ферзі.'},
- {wk:S('e3'),bk:S('f5'),p:S('d5'),t:'Король далеко. Проведи пішака у ферзі.'}];
+ {wk:S('e3'),bk:S('f5'),p:S('d5'),t:'Король далеко. Проведи пішака у ферзі.'}]);
+/* 3. Опозиція (діаграми 47–48) */
+step('Опозиція','Стань навпроти чорного короля через поле.',true,()=>{
+cur={wk:S('d5'),bk:S('d7'),p:S('d4')};
+fr({text:'Королі навпроти через поле. Це <b>опозиція</b>.',imp:[S('d6')],focus:S('d6')});
+fr({text:'<b>Хід чорних</b> — вони мусять поступитися.',kind:'g',focus:S('d7')});
+M({bk:S('c7')},'<b>1…Крc7</b>',{kind:'r'});
+M({wk:S('e6')},'<b>2.Кре6!</b> Обхід — ключове поле зайняте.',{kind:'b',imp:[S('e6')]});
+cur={wk:S('d5'),bk:S('d7'),p:S('d4')};
+fr({text:'<b>Хід білих</b> — опозиція в чорних.',kind:'r',focus:S('d5')});
+M({wk:S('c5')},'<b>1.Крc5</b>',{kind:'r'});
+M({bk:S('c7')},'<b>1…Крc7!</b> Знову опозиція. <b>Нічия.</b>',{kind:'r',bad:[S('b6'),S('c6'),S('d6')]});
+cur={wk:S('e4'),bk:S('e6'),p:S('e2')};
+fr({text:'Пішак позаду дає <b>запасний темп</b>.',focus:S('e2'),arrows:[A('e2','e3','g')]});
+M({p:S('e3')},'<b>1.e3!</b> Тепер хід чорних.');
+M({bk:S('d6')},'<b>1…Крd6</b>',{kind:'r'});
+M({wk:S('f5')},'<b>2.Крf5!</b> Ключове поле.',{kind:'b',imp:[S('f5')]});
+fr({text:'<b>Пам\u2019ятка:</b> займи опозицію — і чорний король поступиться.',kind:'b',focus:S('f5')});
+},[{wk:S('g3'),bk:S('f6'),p:S('e3'),t:'Проведи пішака у ферзі.'},{wk:S('c4'),bk:S('b6'),p:S('b3'),t:'Проведи пішака у ферзі.'},{wk:S('e3'),bk:S('e6'),p:S('c3'),t:'Проведи пішака у ферзі.'}]);
+/* 4. Крайній пішак (діаграми 49–50) */
+step('Крайній пішак','Не пускай чорного короля в кут.',true,()=>{
+cur={wk:S('b6'),bk:S('a8'),p:S('a6')};
+fr({text:'Чорний король у куті. <b>1.a7</b> — пат. <b>Нічия.</b>',kind:'r',imp:[S('a8')],focus:S('a8')});
+fr({text:'З крайнім пішаком ключові поля — <b>b7 і b8</b>.',focus:S('b7')});
+cur={wk:S('b5'),bk:S('d6'),p:S('a4')};
+fr({text:'Чорні біжать у кут.',kind:'r',arrows:[A('d6','c7','r'),A('c7','b8','r')],focus:S('c7')});
+M({wk:S('b6')},'<b>1.Крb6!</b> Перекриває дорогу.',{arrows:[A('b6','b7','g')]});
+M({bk:S('d7')},'<b>1…Крd7</b>',{kind:'r'});
+M({wk:S('b7')},'<b>2.Крb7!</b> Ключове поле.',{kind:'b',imp:[S('b7')]});
+M({bk:S('d6')},'<b>2…Крd6</b>',{kind:'r'});
+M({p:S('a5')},'<b>3.a5</b> Далі пішак іде сам.');
+fr({text:'<b>Пам\u2019ятка:</b> відріж чорного короля від кута.',kind:'b',focus:S('b7')});
+},[{wk:S('a6'),bk:S('b4'),p:S('a5'),t:'Проведи пішака у ферзі.'},{wk:S('a6'),bk:S('d7'),p:S('a4'),t:'Проведи пішака у ферзі.'},{wk:S('h5'),bk:S('e6'),p:S('h4'),t:'Проведи пішака у ферзі.'}]);
+/* 5. Правило квадрата (діаграма 51) */
+step('Правило квадрата','Король поза квадратом — пішак іде вперед.',false,()=>{
+cur={wk:S('h1'),bk:S('g6'),p:S('b4')};
+fr({text:'<b>Квадрат пішака</b> b4–b8–f8–f4.',key:false,sq:quadR(S('b4')),focus:S('d6')});
+fr({text:'<b>Хід чорних:</b> король входить у квадрат — доганяє.',key:false,kind:'r',sq:quadR(S('b4')),arrows:[A('g6','f5','r')],focus:S('f5')});
+fr({text:'<b>Хід білих:</b> 1.b5! — квадрат зменшився.',key:false,sq:quadR(S('b5')),arrows:[A('b4','b5','g')],focus:S('d6')});
+M({p:S('b5')},'<b>1.b5!</b> Король поза квадратом.',{key:false,sq:quadR(S('b5'))});
+M({bk:S('f6')},'<b>1…Крf6</b>',{key:false,kind:'r',sq:quadR(S('b5'))});
+M({p:S('b6')},'<b>2.b6</b>',{key:false,sq:quadR(S('b6'))});
+M({bk:S('e7')},'<b>2…Кре7</b>',{key:false,kind:'r',sq:quadR(S('b6'))});
+M({p:S('b7')},'<b>3.b7</b> Не доганяє.',{key:false,sq:quadR(S('b7'))});
+fr({text:'<b>Пам\u2019ятка:</b> пішак із 2-ї горизонталі — квадрат рахуй від 3-ї.',key:false,kind:'b',focus:S('d6')});
+},[{wk:S('g6'),bk:S('d3'),p:S('b4'),t:'Проведи пішака у ферзі.'},{wk:S('h8'),bk:S('g2'),p:S('c3'),t:'Проведи пішака у ферзі.'},{wk:S('h2'),bk:S('e2'),p:S('b3'),t:'Проведи пішака у ферзі.'}]);
+function useStep(i){STEP=i;FR=LS[i].fr;TASKS=LS[i].tasks}
+useStep(1);
 /* ---------- стан ---------- */
 let mode='show',fi=0,auto=null,T=null;
 function promoOk(w,b,q){return KPK.promoWins(w,b,q)}
 function defMove(w,b,p){const ms=KPK.bmoves(w,b,p);if(!ms.length)return null;const front=p+8;const sc=m=>{if(m.cap)return -1e7;const v=V(w,m.bk,p,0);return (v===0?-1e6:0)+dist(m.bk,front)*100-v};ms.sort((x,y)=>sc(x)-sc(y));return ms[0]}
 /* ---------- малювання ---------- */
 function boardHtml(pos,o){let h='';for(let rr=0;rr<8;rr++)for(let cc=0;cc<8;cc++){const r=7-rr,sq=cc+8*r;const cls=['sq'];if((rr+cc)%2)cls.push('d');
- if(o.key&&o.key.includes(sq))cls.push('key');const mk=(o.key&&o.key.includes(sq)&&!(pos.wk===sq||pos.bk===sq||pos.p===sq||pos.q===sq))?'<span class="mk">✕</span>':'';if(o.bad&&o.bad.includes(sq))cls.push('bad');if(o.imp&&o.imp.includes(sq))cls.push('imp');if(o.hint&&o.hint.includes(sq))cls.push('hint');
+ if(o.sq&&o.sq.includes(sq))cls.push('sqr');if(o.key&&o.key.includes(sq))cls.push('key');const mk=(o.key&&o.key.includes(sq)&&!(pos.wk===sq||pos.bk===sq||pos.p===sq||pos.q===sq))?'<span class="mk">✕</span>':'';if(o.bad&&o.bad.includes(sq))cls.push('bad');if(o.imp&&o.imp.includes(sq))cls.push('imp');if(o.hint&&o.hint.includes(sq))cls.push('hint');
  if(o.last&&o.last.includes(sq))cls.push('last');if(o.sel===sq)cls.push('sel');if(o.tg&&o.tg.includes(sq))cls.push('tg');
  let pc='';if(pos.wk===sq)pc='wK';else if(pos.bk===sq)pc='bK';else if(pos.p===sq)pc='wP';else if(pos.q===sq)pc='wQ';
  h+='<div class="'+cls.join(' ')+'" data-sq="'+sq+'">'+(pc?'<div class="pc '+pc+'" data-pc="'+pc+'"></div>':'')+mk+(rr===7?'<span class="co f">'+F[cc]+'</span>':'')+(cc===0?'<span class="co r">'+(r+1)+'</span>':'')+'</div>'}
@@ -2085,16 +2150,17 @@ function place(focus){const cap=$('#cap'),bd=$('#bd');if(!cap||!bd)return;if(win
  const h=bd.offsetHeight,sq=h/8,row=7-(focus>>3);let top=row*sq+sq/2-cap.offsetHeight/2;top=Math.max(0,Math.min(top,h-cap.offsetHeight));cap.style.marginTop=top+'px'}
 function backBtn(){return '<button class="back" id="kpBack">← '+(CTX.backLabel||'Назад')+'</button>'}
 function gameHead(){return '<div class="ptop"><div><h2>Ендшпіль</h2><span class="tag">Гра проти захисника</span> <span class="tag">'+(CTX.info?CTX.info():'')+'</span> <span class="tag">Ти граєш білими</span></div></div>'}
-function steps(){return '<nav class="steps" aria-label="Кроки теми">'+['Критична позиція','Ключові поля','Опозиція','Крайній пішак','Правило квадрата'].map((n,i)=>'<span class="'+(i===1?'on':'off')+'">'+(i+1)+'. '+n+(i===1?'':' <small>скоро</small>')+'</span>').join('')+'</nav>'}
+function steps(){const mx=CTX&&CTX.maxStep!=null?CTX.maxStep:LS.length-1;return '<nav class="steps" aria-label="Кроки теми">'+LS.map((l,i)=>'<button class="stp '+(i===STEP?'on':i<=mx?'':'off')+'" data-st="'+i+'"'+(i<=mx?'':' disabled')+'>'+(i+1)+'. '+l.name+'</button>').join('')+'</nav>'}
+function bindSteps(){document.querySelectorAll('.stp[data-st]').forEach(b=>b.onclick=()=>{if(b.disabled)return;stop();useStep(+b.dataset.st);mode='show';fi=0;draw()})}
 const LEG='<p class="leg"><span><i class="kg"></i>ідея, ключові поля</span><span><i class="kr"></i>загроза, поле під боєм</span><span><i class="kb"></i>важливе поле</span></p>';
 function draw(){const app=CTX.app;
  if(mode==='show'){const f=FR[fi];
-  app.innerHTML=backBtn()+steps()+'<div class="lesson"><div class="bcol"><div class="board" id="bd">'+boardHtml(f.pos,{key:f.key?keys(f.pos.p):[],bad:f.bad,imp:f.imp,last:f.last,arrows:f.arrows})+'</div></div>'+
+  app.innerHTML=backBtn()+steps()+'<div class="lesson"><div class="bcol"><div class="board" id="bd">'+boardHtml(f.pos,{key:f.key?keys(f.pos.p):[],bad:f.bad,imp:f.imp,last:f.last,arrows:f.arrows,sq:f.sq})+'</div></div>'+
   '<div class="side"><div class="cap '+f.kind+'" id="cap"><div class="ct">'+f.text+'</div></div>'+
   '<div class="ctl"><button id="b0" title="Спочатку">⟲</button><button id="bp" '+(fi?'':'disabled')+'>◀ Назад</button><button id="ba">'+(auto?'⏸ Пауза':'▶ Авто')+'</button><button id="bn" class="pri" '+(fi<FR.length-1?'':'disabled')+'>Далі ▶</button></div>'+
   '<p class="mut small">Показ: '+(fi+1)+' з '+FR.length+'</p>'+LEG+
   (fi===FR.length-1?'<p><button class="pri big2" id="go">Тепер зроби сам</button></p>':'<p><button class="ghost" id="go">Пропустити показ і зробити самому</button></p>')+'</div></div>';
-  animate(f.last);requestAnimationFrame(()=>place(f.focus));$('#kpBack').onclick=()=>{stop();CTX.onExit()};
+  animate(f.last);requestAnimationFrame(()=>place(f.focus));$('#kpBack').onclick=()=>{stop();CTX.onExit()};bindSteps();
   $('#b0').onclick=()=>{stop();fi=0;draw()};$('#bp').onclick=()=>{stop();if(fi)fi--;draw()};$('#bn').onclick=()=>{stop();next()};$('#ba').onclick=()=>{auto?stop():start();draw()};$('#go').onclick=()=>{stop();startTask(0)};
   return}
  // завдання
@@ -2103,7 +2169,7 @@ function draw(){const app=CTX.app;
  '<div class="side"><div class="cap '+(t.fail?'r':t.done?'b':'g')+'" id="cap">'+(t.game?'':'<p class="mut small" style="margin:0 0 6px">Тепер зроби сам · завдання '+(t.i+1)+' з '+TASKS.length+' · граєш за білих</p>')+'<div class="ct">'+t.msg+'</div></div>'+
  '<div class="ctl">'+(t.game?((t.done||t.fail)?'<button id="gnx" class="pri">Далі ▶</button>':''):(t.fail?'<button id="undo" class="pri">↶ Повернути хід</button>':'')+(t.done?(t.i<TASKS.length-1?'<button id="nx" class="pri">Наступне завдання ▶</button>':(CTX.onNext?'<button id="gnx" class="pri">Далі ▶</button>':'')+'<button id="sh2">Переглянути показ ще раз</button>'):''))+
  (t.game?'':'<button id="rs">⟲ Почати завдання знову</button>')+'<button id="kt" class="ghost">'+(t.showKeys?'Сховати':'Показати')+' ключові поля</button>'+(t.game?'':'<button id="bk2" class="ghost">◀ До показу</button>')+'</div>'+LEG+'</div></div>';
- animate(t.last&&t.anim?t.last:null);t.anim=false;requestAnimationFrame(()=>place(t.focus));$('#kpBack').onclick=()=>CTX.onExit();
+ animate(t.last&&t.anim?t.last:null);t.anim=false;requestAnimationFrame(()=>place(t.focus));$('#kpBack').onclick=()=>CTX.onExit();bindSteps();
  $('#bd').onclick=onBoard;if($('#rs'))$('#rs').onclick=()=>startTask(t.i);$('#kt').onclick=()=>{t.showKeys=!t.showKeys;draw()};if($('#bk2'))$('#bk2').onclick=()=>{mode='show';fi=0;draw()};if($('#gnx'))$('#gnx').onclick=()=>CTX.onNext?CTX.onNext():newGame();
  if($('#undo'))$('#undo').onclick=()=>{Object.assign(t,t.back);t.fail=false;t.hint=t.failHint;t.badSq=null;t.msg='Правильні ходи — жовті.';draw()};
  if($('#nx'))$('#nx').onclick=()=>startTask(t.i+1);if($('#sh2'))$('#sh2').onclick=()=>{mode='show';fi=0;draw()}}
@@ -2111,7 +2177,7 @@ function next(){if(fi<FR.length-1){fi++;draw()}else stop()}
 function start(){auto=1;tick()}function stop(){clearTimeout(auto);auto=null}
 function tick(){if(!auto)return;const f=FR[fi];const ms=2600+f.text.replace(/<[^>]+>/g,'').length*45;auto=setTimeout(()=>{if(fi<FR.length-1){fi++;draw();tick()}else{stop();draw()}},ms)}
 /* ---------- гра ---------- */
-function startTask(i){mode='task';const d=TASKS[i];T={i,pos:{wk:d.wk,bk:d.bk,p:d.p},msg:d.t,my:true,sel:null,tg:null,last:null,showKeys:true,reached:false,focus:d.p};draw()}
+function startTask(i){mode='task';const d=TASKS[i];T={i,pos:{wk:d.wk,bk:d.bk,p:d.p},msg:d.t,my:true,sel:null,tg:null,last:null,showKeys:LS[STEP].showKeys,reached:false,focus:d.p};draw()}
 function onBoard(e){const c=e.target.closest('.sq');const t=T;if(!c||!t||!t.my||t.done||t.fail)return;const sq=+c.dataset.sq;const pos=t.pos;
  if(t.sel!=null&&t.tg&&t.tg.includes(sq))return doMove(t.sel,sq);
  if(sq===pos.wk||sq===pos.p){t.sel=sq;t.tg=KPK.wmoves(pos.wk,pos.bk,pos.p).filter(m=>sq===pos.wk?(m.p===pos.p&&m.promo===undefined):(m.p!==pos.p||m.promo!==undefined)).map(m=>m.promo!==undefined?m.promo:(sq===pos.wk?m.wk:m.p));draw();return}
@@ -2124,11 +2190,11 @@ function doMove(from,to){const t=T,pos=t.pos;t.back={pos:Object.assign({},pos),l
  const ok=wins.includes(to)&&(from===pos.wk?true:true);
  if(!ok&&t.game){t.fail=true;t.pos=t.back.pos;t.last=t.back.last;t.anim=false;t.hint=wins;t.badSq=[to];t.msg='<b>Нічия.</b> Правильні ходи — жовті.';CTX.onResult&&CTX.onResult(false);return draw()}
  if(!ok){t.pos=np;t.fail=true;t.badSq=[to];t.failHint=wins;
-  t.msg='<b>Нічия.</b> Спершу король на ключове поле ✕.';return draw()}
+  t.msg='<b>Нічия.</b> '+LS[STEP].memo;return draw()}
  t.pos=np;
  if(promo&&t.game){t.done=true;t.imp=[to];t.msg='<b>Ферзь! Виграно.</b>';CTX.onResult&&CTX.onResult(true);return draw()}
- if(promo){t.done=true;t.imp=[to];if(t.i===TASKS.length-1&&CTX.onDone)CTX.onDone();t.msg='<b>Ферзь! Виконано.</b>'+(t.i===TASKS.length-1?' Усі три завдання розв\u2019язано.':'');return draw()}
- let extra='';if(!t.reached&&from===np.wk&&keys(np.p).includes(np.wk)){t.reached=true;t.imp=[np.wk];extra='<b>Ключове поле!</b> '}
+ if(promo){t.done=true;t.imp=[to];if(t.i===TASKS.length-1&&CTX.onDone)CTX.onDone(STEP);t.msg='<b>Ферзь! Виконано.</b>'+(t.i===TASKS.length-1?' Усі три завдання розв\u2019язано.':'');return draw()}
+ let extra='';if((t.game||STEP===1||STEP===2||STEP===3)&&!t.reached&&from===np.wk&&keys(np.p).includes(np.wk)){t.reached=true;t.imp=[np.wk];extra='<b>Ключове поле!</b> '}
  t.msg=extra+'Чорні думають…';t.my=false;draw();
  setTimeout(()=>{const m=defMove(np.wk,np.bk,np.p);if(!m){t.done=true;t.msg='Чорні не мають ходів.';return draw()}
   const fromB=np.bk;t.pos=Object.assign({},np,{bk:m.bk});t.last=[fromB,m.bk];t.anim=true;t.focus=m.bk;t.my=true;
@@ -2137,7 +2203,7 @@ window.addEventListener('resize',()=>{if(!CTX||!document.getElementById('cap'))r
 function randPos(){for(let k=0;k<5000;k++){const p=(1+Math.floor(Math.random()*4))*8+1+Math.floor(Math.random()*6);const w=Math.floor(Math.random()*64),b=Math.floor(Math.random()*64);const i=KPK.idx(w,b,p,0);if(!KPK.L[i])continue;const v=KPK.V[i];if(v<9||v>31)continue;if(keys(p).includes(w))continue;if(dist(b,p+8)>3)continue;
   const wins=winMoves({wk:w,bk:b,p});if(wins.length>2)continue;return {wk:w,bk:b,p}}return {wk:S('e4'),bk:S('f6'),p:S('c5')}}
 function newGame(){mode='task';const pos=randPos();T={i:-1,game:true,pos,msg:'Проведи пішака у ферзі.',my:true,sel:null,tg:null,last:null,showKeys:false,reached:false,focus:pos.p};draw()}
-return {lesson(ctx){CTX=ctx;stop();mode='show';fi=0;draw()},game(ctx){CTX=ctx;stop();newGame()},stop(){stop()}};
+return {LS,lesson(ctx){CTX=ctx;stop();useStep(ctx.step!=null?ctx.step:1);mode='show';fi=0;draw()},game(ctx){CTX=ctx;stop();newGame()},stop(){stop()}};
 })();
 
 </script>
@@ -2220,8 +2286,8 @@ function endView(){let h='<button class="back" id="bk">← На головну</
  app.innerHTML=h+'</div>';
  $('#bk').onclick=()=>go({view:'home'});$('#tr').onclick=()=>startBlock('end');
  app.querySelectorAll('.it[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(!itemOpen(c))return toast('Спершу впорайся з попереднім кроком');openItem(c,false)})}
-function openItem(c,inBlock){if(MATE[c])return startMate(c,inBlock);if(c==='Е2.1'){if(!S.les['Е2.1'])return kpLesson();return kpGame(inBlock)}P={mode:'train',blk:inBlock?'end':null,code:c,ok:0,n:0};nextPuzzle();V={view:'play'};render()}
-function kpLesson(){V={view:'kp'};P=null;header();KP.lesson({app,backLabel:'На головну',onExit:()=>go({view:'home'}),onDone:()=>{S.les['Е2.1']=1;store()},onNext:()=>nextAfterKP()})}
+function openItem(c,inBlock){if(MATE[c])return startMate(c,inBlock);if(c==='Е2.1'){if((S.les.kp||0)<KP.LS.length)return kpLesson(S.les.kp||0);return kpGame(inBlock)}P={mode:'train',blk:inBlock?'end':null,code:c,ok:0,n:0};nextPuzzle();V={view:'play'};render()}
+function kpLesson(st){V={view:'kp'};P=null;header();KP.lesson({app,step:st,maxStep:st,backLabel:'На головну',onExit:()=>go({view:'home'}),onDone:s=>{S.les.kp=Math.max(S.les.kp||0,s+1);store()},onNext:()=>nextAfterKP()})}
 function kpGame(inBlock){V={view:'kp'};P=null;header();KP.game({app,backLabel:'На головну',info:()=>'Рейтинг теми '+R(cr('Е2.1').r),onExit:()=>go({view:'home'}),
  onResult:ok=>{rate('Е2.1',KPDIFF,ok);acc('end',ok);header();afterOne('end')},onNext:inBlock?()=>nextAfterKP():null})}
 /* Тренування блоку: Тренажер сам обирає тему (ту, де найменше спроб) */
