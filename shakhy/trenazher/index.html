@@ -225,6 +225,7 @@ button:disabled{opacity:.4;cursor:default}
 .tag{font-size:15px;color:var(--ink);background:rgba(255,235,200,.14);border:1px solid var(--line);padding:5px 12px}
 .ptop h2{font-size:26px}
 </style>
+<style>.sw{max-width:560px;margin:30px auto;text-align:center;background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:28px 22px}.swico{font-size:54px;color:var(--gold);letter-spacing:6px}.sw h2{font-size:26px;margin:10px 0 4px}.big2t{font-size:20px;margin:0 0 10px}.sw .big2{font-size:19px;padding:12px 30px}</style>
 
 <div id="toast" class="toast hide" role="status" aria-live="polite"></div>
 
@@ -2227,9 +2228,13 @@ function kpGame(inBlock){V={view:'kp'};P=null;header();KP.game({app,backLabel:'�
 function chooseCode(b){let cs=BLK[b].codes.map(x=>x[0]);if(b==='end')cs=cs.filter(itemOpen);const n=c=>(S.c[c]||{}).n||0;const m=Math.min(...cs.map(n));const pool=cs.filter(c=>n(c)<=m+2);return pool[Math.floor(Math.random()*pool.length)]}
 function startBlock(b){if(locked(b)){toast('Спершу наздожени «'+BLK[weakest()].name+'»');return go({view:'home'})}
  const c=chooseCode(b);if(b==='end'&&(MATE[c]||c==='Е2.1'))return openItem(c,true);P={mode:'train',blk:b,code:c,ok:0,n:0};nextPuzzle();V={view:'play'};render()}
-function afterOne(b){if(b&&locked(b))toast('Блок «'+BLK[b].name+'» випередив інші. Далі — «'+BLK[weakest()].name+'»')}
-function nextInBlock(){const b=P&&P.blk;if(!b)return;if(locked(b)){const w=weakest();toast('Тепер черга «'+BLK[w].name+'»');return startBlock(w)}startBlock(b)}
-function nextAfterKP(){if(locked('end')){const w=weakest();toast('Тепер черга «'+BLK[w].name+'»');return startBlock(w)}startBlock('end')}
+function afterOne(b){}
+function nextInBlock(){const b=P&&P.blk;if(!b)return;if(locked(b))return showSwitch(b);startBlock(b)}
+const ORUD={mat:'Матах',mit:'Мітельшпілі',end:'Ендшпілі'},NAZ={mat:'Матів',mit:'Мітельшпілю',end:'Ендшпілю'};
+function showSwitch(from){KP.stop();const to=weakest();V={view:'switch'};P=null;header();
+ app.innerHTML='<div class="sw"><div class="swico" aria-hidden="true">'+BLK[from].ico+' → '+BLK[to].ico+'</div><h2>Чудово попрацював у '+ORUD[from]+'!</h2><p class="big2t">Тепер черга блоку «'+BLK[to].name+'».</p><p class="mut">Щоб рости рівномірно, блоки чергуються: жоден не може випередити інші більш ніж на '+GAP+' задач.</p><p><button class="pri big2" id="swgo">Далі ▶</button></p><p><button class="ghost" id="swhm">На головну</button></p></div>';
+ $('#swgo').onclick=()=>startBlock(to);$('#swhm').onclick=()=>go({view:'home'});window.scrollTo(0,0)}
+function nextAfterKP(){if(locked('end'))return showSwitch('end');startBlock('end')}
 /* вибір задачі біля рейтингу учня */
 function pick(code,avoid){const L=PZ[code]||[];const r=cr(code).r;const un=L.filter(p=>!S.seen[p[0]]&&!(avoid&&avoid.has(p[0])));const pool=un.length>=5?un:L.filter(p=>!(avoid&&avoid.has(p[0])));
  const s=pool.slice().sort((a,b)=>Math.abs(a[3]-r)-Math.abs(b[3]-r)).slice(0,6);return s[Math.floor(Math.random()*s.length)]}
